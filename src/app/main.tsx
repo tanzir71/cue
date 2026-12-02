@@ -1,5 +1,5 @@
 // The console app (/app/).
-import { effect } from '@preact/signals';
+import { computed, effect } from '@preact/signals';
 import { render } from 'preact';
 import { registerSW } from 'virtual:pwa-register';
 import '../styles/app.css';
@@ -7,13 +7,17 @@ import * as engine from '../engine/audio/engine';
 import { prerender } from '../engine/audio/factory';
 import { configureMic, setCleanup, setDuck, setMicGain, setMonitor, setVoice } from '../engine/audio/mic';
 import { loadIndex, loadLang } from '../engine/audio/phrases';
+import { cameraState, configureCamera, setLook, startCamera, stopCamera } from '../engine/video/camera';
+import { hexToRgb, loadMomentFonts, readColors, type MomentColors } from '../engine/video/moments';
 import { site } from '../site.config';
-import { installPrompt, live, muted, prefs, saved } from '../state/store';
+import { installPrompt, live, muted, prefs, saved, size } from '../state/store';
 import { micOn } from './actions';
 import { App } from './App';
 import { board } from './data';
 import { watchDevices } from './devices';
 import { attachKeyboard } from './keyboard';
+import { momentsFrame } from './moments';
+import { startObsLink } from './obsLink';
 
 render(<App />, document.getElementById('app')!);
 attachKeyboard(document);
@@ -51,11 +55,13 @@ async function resumeMic() {
   addEventListener('keydown', go, true);
 }
 void resumeMic();
+// The output toggles live in the Desk footer; in the Pill and the Deck every output is on.
 effect(() => {
   const o = prefs.value.outputs;
-  engine.setOutput('headphones', o.headphones);
-  engine.setOutput('recording', o.recording);
-  engine.setOutput('call', o.call);
+  const desk = size.value === 'desk';
+  engine.setOutput('headphones', !desk || o.headphones);
+  engine.setOutput('recording', !desk || o.recording);
+  engine.setOutput('call', !desk || o.call);
 });
 effect(() => {
   const d = saved.value.devices;
@@ -66,6 +72,43 @@ effect(() => {
 effect(() => {
   if (board.value === 'phrases') void loadLang(prefs.value.lang);
 });
+
+// The camera (the Desk): moments and colours follow the finish; the look follows the context.
+if (site.deskReady) {
+  const finish = computed(() => saved.value.finish);
+  const wantCamera = computed(() => saved.value.cameraOn);
+  let colors: MomentColors = readColors(document, finish.value);
+  let backdrop = hexToRgb(colors.chassisBase);
+  effect(() => {
+    colors = readColors(document, finish.value);
+    backdrop = hexToRgb(colors.chassisBase);
+  });
+  configureCamera({ moments: momentsFrame, colors: () => colors, backdrop: () => backdrop });
+  void loadMomentFonts();
+  effect(() => setLook(prefs.value.look));
+  // The camera runs only while the Desk is on screen. If it was on last time and the browser
+  // still allows it, it comes back by itself (a camera needs no press, unlike audio).
+  effect(() => {
+    const desk = size.value === 'desk';
+    const want = wantCamera.value;
+    if (!desk) {
+      if (cameraState.peek() !== 'off') stopCamera();
+      return;
+    }
+    if (want && cameraState.peek() === 'off') void resumeCamera();
+  });
+  startObsLink();
+}
+
+async function resumeCamera() {
+  try {
+    const p = await navigator.permissions?.query({ name: 'camera' as PermissionName });
+    if (p?.state !== 'granted') return;
+  } catch {
+    return;
+  }
+  if (size.peek() === 'desk' && cameraState.peek() === 'off') void startCamera(saved.peek().devices.camera);
+}
 
 // Render the factory sounds while the page is idle, so the first press plays at once.
 prerender();

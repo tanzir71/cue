@@ -47,6 +47,12 @@ export interface Saved {
   micOn: boolean;
   /** The Monitor hint has been shown once. */
   monitorHintSeen: boolean;
+  /** The camera was on last time, so it comes back on with the first press on the Desk. */
+  cameraOn: boolean;
+  /** The Name tag moment (edited in Settings). */
+  nameTag: { name: string; role: string };
+  /** OBS WebSocket: address, password, and whether to connect when the app opens. */
+  obs: { address: string; password: string; auto: boolean };
   pads: PadMeta[];
   devices: { headphones: string; call: string; mic: string; camera: string };
 }
@@ -63,6 +69,7 @@ const contextDefaults = (): ContextPrefs => ({
 });
 
 export const FACTORY_VOLUME = 85;
+export const OBS_ADDRESS = 'ws://127.0.0.1:4455';
 
 export function factoryPads(): PadMeta[] {
   return FACTORY_PADS.map((p) => ({
@@ -91,6 +98,9 @@ export function defaults(): Saved {
     monitor: 0,
     micOn: false,
     monitorHintSeen: false,
+    cameraOn: false,
+    nameTag: { name: 'Your name', role: '' },
+    obs: { address: OBS_ADDRESS, password: '', auto: false },
     pads: factoryPads(),
     devices: { headphones: '', call: '', mic: '', camera: '' },
   };
@@ -100,8 +110,12 @@ const CONTEXT_IDS: ContextId[] = ['standup', 'client', 'podcast', 'stream'];
 const FINISH_IDS: Finish[] = ['cobalt', 'graphite', 'putty'];
 const LANG_IDS: LangCode[] = ['ar', 'fr', 'es', 'zh', 'ms'];
 const CATEGORY_IDS: CategoryId[] = ['idioms', 'proverbs', 'reactions', 'words'];
+const LOOK_IDS: LookId[] = ['natural', 'soft', 'blur', 'backdrop'];
+/** Banks A to C, plus 3 for the OBS bank while OBS is connected. */
+export const OBS_BANK = 3;
 
 const knob = (v: unknown, fallback: number) => (typeof v === 'number' && v >= 0 && v <= 100 ? v : fallback);
+const text = (v: unknown, fallback: string, max = 200) => (typeof v === 'string' ? v.slice(0, max) : fallback);
 
 /** Reads `cue.v1`, keeping anything valid and filling the rest from the defaults. */
 export function load(): Saved {
@@ -122,6 +136,8 @@ export function load(): Saved {
       if (!LANG_IDS.includes(x.lang)) x.lang = 'ar';
       if (!CATEGORY_IDS.includes(x.category)) x.category = 'idioms';
       if (x.board !== 'sounds' && x.board !== 'phrases') x.board = 'sounds';
+      if (!LOOK_IDS.includes(x.look)) x.look = 'natural';
+      if (![0, 1, 2, OBS_BANK].includes(x.bank)) x.bank = 0;
       contexts[id] = x;
     }
   }
@@ -138,6 +154,9 @@ export function load(): Saved {
     monitor: knob(r.monitor, d.monitor),
     micOn: typeof r.micOn === 'boolean' ? r.micOn : d.micOn,
     monitorHintSeen: typeof r.monitorHintSeen === 'boolean' ? r.monitorHintSeen : d.monitorHintSeen,
+    cameraOn: typeof r.cameraOn === 'boolean' ? r.cameraOn : d.cameraOn,
+    nameTag: { name: text(r.nameTag?.name, d.nameTag.name, 60), role: text(r.nameTag?.role, d.nameTag.role, 80) },
+    obs: { address: text(r.obs?.address, d.obs.address) || d.obs.address, password: text(r.obs?.password, d.obs.password), auto: typeof r.obs?.auto === 'boolean' ? r.obs.auto : d.obs.auto },
     pads: Array.isArray(r.pads) ? r.pads.filter((p) => p && typeof p.slot === 'number' && typeof p.bank === 'number') : d.pads,
     devices: { ...d.devices, ...r.devices },
   };

@@ -1,4 +1,5 @@
 // Settings (console.md: not designed; a 340-wide scrollable sheet with the pad editor's fields).
+import { useState } from 'preact/hooks';
 import { brand } from '../brand';
 import { Key, Knob } from '../ui/controls';
 import { Field, Sheet } from './Sheet';
@@ -18,9 +19,35 @@ export interface MicSettings {
   tooLoud: boolean;
 }
 
+export interface CameraSettings {
+  value: string;
+  options: DeviceOption[];
+  state: 'off' | 'starting' | 'on' | 'denied' | 'none';
+}
+
+export interface ObsSettings {
+  address: string;
+  password: string;
+  state: 'off' | 'connecting' | 'connected' | 'retrying' | 'failed';
+  error: '' | 'auth' | 'unreachable';
+}
+
 export interface SettingsProps {
   version: string;
   mic: MicSettings;
+  /** The Desk shows the mic knobs itself, so Settings leaves them out there. */
+  knobsHere: boolean;
+  camera?: CameraSettings;
+  onCamera?: (id: string) => void;
+  onCameraOn?: () => void;
+  onCameraOff?: () => void;
+  onOpenCameraPicker?: () => void;
+  nameTag?: { name: string; role: string };
+  onNameTag?: (patch: Partial<{ name: string; role: string }>) => void;
+  obs?: ObsSettings;
+  onObs?: (patch: Partial<{ address: string; password: string }>) => void;
+  onObsConnect?: (connected: boolean) => void;
+  onCopySource?: (el: HTMLElement) => Promise<boolean>;
   onMic: (id: string) => void;
   onMicOn: () => void;
   onMicOff: () => void;
@@ -48,14 +75,14 @@ export const SHORTCUTS: [string, string][] = [
   ['Shift + a pad key', 'Edit that pad'],
 ];
 
-function DevicePicker({ id, value, options, onChange, onOpen, emptyLabel }: { id: string; value: string; options: DeviceOption[]; onChange: (v: string) => void; onOpen: () => void; emptyLabel: string }) {
+function DevicePicker({ id, value, options, onChange, onOpen, emptyLabel, noun = 'Output' }: { id: string; value: string; options: DeviceOption[]; onChange: (v: string) => void; onOpen: () => void; emptyLabel: string; noun?: string }) {
   const known = !value || options.some((o) => o.id === value);
   return (
     <select id={id} class="input" value={known ? value : ''} onChange={(e) => onChange((e.currentTarget as HTMLSelectElement).value)} onPointerDown={onOpen} onFocus={onOpen}>
       <option value="">{emptyLabel}</option>
       {options.map((o, i) => (
         <option key={o.id} value={o.id}>
-          {o.label || `Output ${i + 1}`}
+          {o.label || `${noun} ${i + 1}`}
         </option>
       ))}
     </select>
@@ -82,13 +109,15 @@ function MicControls({ p }: { p: SettingsProps }) {
   if (m.state !== 'on') return <Key label="Turn on mic" wide onClick={p.onMicOn} disabled={m.state === 'asking'} />;
   return (
     <>
+      {p.knobsHere ? (
       <div class="sheet__knobs">
         <Knob label="Clean-up" value={m.knobs.cleanup} onChange={(v) => p.onKnob('cleanup', v)} defaultValue={60} />
         <Knob label="Gain" value={m.knobs.gain} onChange={(v) => p.onKnob('gain', v)} defaultValue={33} />
         <Knob label="Monitor" value={m.knobs.monitor} onChange={(v) => p.onKnob('monitor', v)} defaultValue={0} />
       </div>
-      {m.monitorHint ? <p class="field__hint">Monitor sends your voice to your headphones. Use headphones to avoid echo.</p> : null}
-      {m.tooLoud ? (
+      ) : null}
+      {m.monitorHint && p.knobsHere ? <p class="field__hint">Monitor sends your voice to your headphones. Use headphones to avoid echo.</p> : null}
+      {m.tooLoud && p.knobsHere ? (
         <p class="field__hint field__hint--ink" role="status">
           Too loud
         </p>
@@ -100,13 +129,113 @@ function MicControls({ p }: { p: SettingsProps }) {
   );
 }
 
+function CameraControls({ p, c }: { p: SettingsProps; c: CameraSettings }) {
+  if (c.state === 'denied' || c.state === 'none')
+    return (
+      <div class="sheet__mic-note">
+        <p class="field__hint">{c.state === 'denied' ? 'Camera blocked. Allow it in the address bar, then try again.' : 'No camera found. Plug one in and try again.'}</p>
+        <Key label="Try again" onClick={p.onCameraOn} />
+      </div>
+    );
+  if (c.state !== 'on') return <Key label="Turn on camera" wide onClick={p.onCameraOn} disabled={c.state === 'starting'} />;
+  return (
+    <button type="button" class="text-button" onClick={p.onCameraOff}>
+      Turn off camera
+    </button>
+  );
+}
+
+const OBS_KEY = { off: 'Connect', failed: 'Connect', connecting: 'Connecting', retrying: 'Connecting', connected: 'Connected' } as const;
+
+function ObsField({ p, o }: { p: SettingsProps; o: ObsSettings }) {
+  const [copied, setCopied] = useState<'' | 'yes' | 'no'>('');
+  const connected = o.state === 'connected';
+  return (
+    <Field label="OBS" id="set-obs">
+      <input
+        id="set-obs"
+        class="input"
+        type="text"
+        inputMode="url"
+        spellcheck={false}
+        autoComplete="off"
+        value={o.address}
+        aria-label="OBS address"
+        onInput={(e) => p.onObs?.({ address: (e.currentTarget as HTMLInputElement).value })}
+      />
+      <input
+        class="input"
+        type="password"
+        autoComplete="off"
+        placeholder="Password"
+        value={o.password}
+        aria-label="OBS password"
+        onInput={(e) => p.onObs?.({ password: (e.currentTarget as HTMLInputElement).value })}
+      />
+      <Key label={OBS_KEY[o.state]} wide toggle on={connected} onClick={() => p.onObsConnect?.(connected)} />
+      {o.state === 'retrying' ? (
+        <p class="field__hint field__hint--ink" role="status">
+          Can’t reach OBS. Trying again.
+        </p>
+      ) : o.error === 'auth' ? (
+        <p class="field__hint field__hint--ink" role="status">
+          OBS didn’t accept the password.
+        </p>
+      ) : null}
+      <p class="field__hint">In OBS, turn on Tools &gt; WebSocket Server Settings. Your browser may ask to allow access to devices on your local network; allow it so {brand.name} can reach OBS.</p>
+      <Key
+        label="Copy browser source URL"
+        wide
+        onClick={async (el) => {
+          const ok = (await p.onCopySource?.(el)) ?? false;
+          setCopied(ok ? 'yes' : 'no');
+        }}
+      />
+      {copied ? (
+        <p class="field__hint" role="status">
+          {copied === 'yes' ? 'Copied.' : 'Can’t copy here. Select the text and copy it instead.'}
+        </p>
+      ) : null}
+      <p class="field__hint">Sounds you added yourself reach OBS through your browser’s audio. On Windows, add an Application Audio Capture source for Chrome or Edge.</p>
+    </Field>
+  );
+}
+
 export function Settings(p: SettingsProps) {
   return (
     <Sheet title="Settings" onDone={p.onDone} class="sheet--scroll">
       <Field label="Microphone" id="set-mic">
-        <DevicePicker id="set-mic" value={p.mic.value} options={p.mic.options} onChange={p.onMic} onOpen={p.onOpenPicker} emptyLabel="System default" />
+        <DevicePicker id="set-mic" value={p.mic.value} options={p.mic.options} onChange={p.onMic} onOpen={p.onOpenPicker} emptyLabel="System default" noun="Microphone" />
         <MicControls p={p} />
       </Field>
+      {p.camera ? (
+        <Field label="Camera" id="set-camera">
+          <DevicePicker id="set-camera" value={p.camera.value} options={p.camera.options} onChange={(id) => p.onCamera?.(id)} onOpen={() => p.onOpenCameraPicker?.()} emptyLabel="System default" noun="Camera" />
+          <CameraControls p={p} c={p.camera} />
+        </Field>
+      ) : null}
+      {p.nameTag ? (
+        <Field label="Name tag" id="set-tag-name">
+          <input
+            id="set-tag-name"
+            class="input"
+            type="text"
+            maxLength={60}
+            value={p.nameTag.name}
+            aria-label="Name"
+            onInput={(e) => p.onNameTag?.({ name: (e.currentTarget as HTMLInputElement).value })}
+          />
+          <input
+            class="input"
+            type="text"
+            maxLength={80}
+            placeholder="Role"
+            value={p.nameTag.role}
+            aria-label="Role"
+            onInput={(e) => p.onNameTag?.({ role: (e.currentTarget as HTMLInputElement).value })}
+          />
+        </Field>
+      ) : null}
       {p.headphones.available ? (
         <Field label="Headphones" id="set-headphones">
           <DevicePicker id="set-headphones" value={p.headphones.value} options={p.headphones.options} onChange={p.onHeadphones} onOpen={p.onOpenPicker} emptyLabel="System default" />
@@ -121,6 +250,7 @@ export function Settings(p: SettingsProps) {
           <DevicePicker id="set-call" value={p.call.value} options={p.call.options} onChange={p.onCall} onOpen={p.onOpenPicker} emptyLabel="Not set" />
         </Field>
       ) : null}
+      {p.obs ? <ObsField p={p} o={p.obs} /> : null}
       <Field label="Keyboard">
         <dl class="shortcuts">
           {SHORTCUTS.map(([k, v]) => (

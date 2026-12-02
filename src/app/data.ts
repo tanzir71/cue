@@ -2,13 +2,17 @@
 import { computed, signal } from '@preact/signals';
 import { PAD_KEYS } from '../content/factory';
 import { items, pack } from '../content/phrases';
-import { level, playing } from '../engine/audio/engine';
+import { level, musicLevel, playing } from '../engine/audio/engine';
 import { micLabel, micLevel, micState, tooLoud } from '../engine/audio/mic';
 import { langState, recorded } from '../engine/audio/phrases';
 import { recordSaved, recordTime, recording } from '../engine/audio/recorder';
+import { cameraLabel, cameraState } from '../engine/video/camera';
 import { site } from '../site.config';
-import { bleeping, boardOverride, live, muted, padId, prefs, saved, size } from '../state/store';
+import { OBS_BANK } from '../state/persist';
+import { bleeping, boardOverride, editing, live, muted, padId, prefs, saved, size } from '../state/store';
 import type { Board, ConsoleData, MicState, PadView, PhraseView } from '../views/types';
+import { momentKeys, previewTag, timerLabel } from './moments';
+import { activeBank, obsConnected, obsPadViews } from './obsLink';
 
 /** Shown for 5 s the first time Monitor goes above 0. */
 export const monitorHint = signal(false);
@@ -31,6 +35,16 @@ export function padView(bank: number, slot: number, sounding: Record<string, 'pl
 /** The board on screen. The Pill has no phrase board. */
 export const board = computed<Board>(() => (size.value === 'pill' || !site.phrasesReady ? 'sounds' : (boardOverride.value ?? prefs.value.board)));
 
+/** The loop pad playing on the music bus (the Desk's Music bed row). */
+function musicBedName(sounding: Record<string, 'playing' | 'looping'>): string | null {
+  for (const [id, state] of Object.entries(sounding)) {
+    if (state !== 'looping') continue;
+    const meta = saved.value.pads.find((p) => padId(p.bank, p.slot) === id);
+    if (meta?.mode === 'loop') return meta.name;
+  }
+  return null;
+}
+
 function phraseViews(sounding: Record<string, 'playing' | 'looping'>): PhraseView[] {
   const { lang, category } = prefs.value;
   const p = pack(lang);
@@ -42,13 +56,14 @@ function phraseViews(sounding: Record<string, 'playing' | 'looping'>): PhraseVie
 export const consoleData = computed<ConsoleData>(() => {
   const p = prefs.value;
   const sounding = playing.value;
-  const pads = Array.from({ length: 16 }, (_, slot) => padView(p.bank, slot, sounding));
+  const bank = activeBank.value;
+  const pads = bank === OBS_BANK ? obsPadViews() : Array.from({ length: 16 }, (_, slot) => padView(bank, slot, sounding));
   return {
     live: live.value,
     context: saved.value.context,
     board: board.value,
-    bank: p.bank,
-    bankLabels: BANK_LABELS,
+    bank,
+    bankLabels: obsConnected.value ? [...BANK_LABELS, 'OBS'] : BANK_LABELS,
     pads,
     pillPads: pads.slice(0, 4),
     muted: muted.value,
@@ -61,21 +76,23 @@ export const consoleData = computed<ConsoleData>(() => {
     tooLoud: tooLoud.value,
     knobs: { cleanup: p.cleanup, gain: saved.value.gain, monitor: saved.value.monitor },
     monitorHint: monitorHint.value,
-    musicBed: { name: null, level: 0 },
+    musicBed: { name: musicBedName(sounding), level: musicLevel.value },
     lang: p.lang,
     category: p.category,
     meanings: saved.value.meanings,
     sayIt: saved.value.sayIt,
     phrases: board.value === 'phrases' ? phraseViews(sounding) : [],
     phraseError: board.value === 'phrases' && langState.value[p.lang] === 'error',
-    camera: { device: '', on: false },
+    camera: { device: cameraLabel.value, on: cameraState.value === 'on' },
     look: p.look,
-    moments: { nametag: false, brb: false, timer: false, confetti: false },
-    timerText: '5:00',
-    nameTag: { name: '', role: '' },
+    moments: momentKeys.value,
+    previewTag: previewTag.value,
+    timerText: timerLabel.value,
+    nameTag: saved.value.nameTag,
     recording: { on: recording.value, time: recordTime.value, saved: recordSaved.value },
     outputs: p.outputs,
     size: size.value,
+    editing: editing.value,
     deskAvailable: site.deskReady,
     phrasesAvailable: site.phrasesReady,
     wordmarkLive: live.value,

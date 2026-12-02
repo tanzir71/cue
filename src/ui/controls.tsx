@@ -198,7 +198,7 @@ export function Pad({ pad, onDown, onUp, onMenu, onDrop }: PadProps) {
         {empty ? null : <Glyph mode={pad.mode} />}
         <span>{pad.shortcut}</span>
       </span>
-      <span class="pad__label">{empty ? 'Add sound' : pad.label}</span>
+      <span class="pad__label">{pad.blank ? '' : empty ? 'Add sound' : pad.label}</span>
     </span>
   );
   const style = pad.remaining !== undefined ? ({ '--remaining': String(pad.remaining) } as CSSProperties) : undefined;
@@ -231,7 +231,7 @@ export function Pad({ pad, onDown, onUp, onMenu, onDrop }: PadProps) {
       data-pad={pad.id}
       style={style}
       disabled={pad.disabled}
-      aria-label={empty ? `Add sound, pad ${pad.shortcut}` : `${pad.label}, ${MODE_WORDS[pad.mode]}`}
+      aria-label={pad.ariaLabel ?? (pad.blank ? `Empty, pad ${pad.shortcut}` : empty ? `Add sound, pad ${pad.shortcut}` : `${pad.label}, ${MODE_WORDS[pad.mode]}`)}
       aria-pressed={pad.mode === 'loop' || pad.mode === 'toggle' ? pad.state === 'looping' || pad.state === 'playing' : undefined}
       aria-keyshortcuts={pad.shortcut}
       {...handlers}

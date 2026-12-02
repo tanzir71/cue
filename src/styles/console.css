@@ -557,6 +557,15 @@ select.input {
   background: var(--key-base);
   appearance: auto;
 }
+/* A standalone text field (Settings) looks like the pad editor's Name field. */
+input.input {
+  padding: 0 12px;
+  background: var(--key-base);
+}
+input.input::placeholder {
+  color: var(--key-ink-soft);
+  opacity: 1;
+}
 /* Standalone fields sit on the chassis, so they set the key ink rather than inherit the chassis ink. */
 input.input,
 select.input {
@@ -801,6 +810,23 @@ select.input {
   position: absolute;
   left: 12px;
   bottom: 12px;
+}
+/* The preview's first-run and error states, and the mic's blocked state, in the Desk. */
+.desk__camera-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+}
+.desk__mic-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 .desk__footer {
   display: flex;

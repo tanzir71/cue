@@ -1,4 +1,4 @@
-// The app tab: the console (Pill or Deck) centred on the page, with any open sheet beside it.
+// The app tab: the console (Pill, Deck or Desk) centred on the page, with any open sheet beside it.
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { findItem } from '../content/phrases';
 import { bufferFor, canPickCall, canPickHeadphones } from '../engine/audio/engine';
@@ -6,15 +6,22 @@ import { recorded } from '../engine/audio/phrases';
 import { site } from '../site.config';
 import { floating, installPrompt, padAt, saved, sheet, update, type Sheet } from '../state/store';
 import { Deck } from '../views/Deck';
+import { Desk } from '../views/Desk';
 import { PadEditor } from '../views/PadEditor';
 import { PhraseMenu } from '../views/PhraseMenu';
 import { Pill } from '../views/Pill';
 import { Settings } from '../views/Settings';
 import { WordmarkMenu } from '../views/WordmarkMenu';
 import { canRecord } from '../engine/audio/recorder';
+import { obsError, obsState } from '../engine/obs/obs';
+import { attachPreview, cameraState } from '../engine/video/camera';
+import { Key } from '../ui/controls';
 import {
   actions,
+  cameraOff,
+  cameraOn,
   closeSheet,
+  copyBrowserSource,
   copyPhrase,
   loadSound,
   micOff,
@@ -29,11 +36,15 @@ import {
   setPadAllow,
   setPadMode,
   setPadVolume,
+  setCameraDevice,
+  setNameTag,
+  setObs,
   setSize,
+  toggleObs,
   toggleRecord,
 } from './actions';
 import { consoleData } from './data';
-import { inputDevices, outputDevices, refreshOutputs } from './devices';
+import { cameraDevices, inputDevices, outputDevices, refreshCameras, refreshOutputs } from './devices';
 import { CONSOLE_SIZE, fitFloat, float } from './float';
 
 declare const __APP_VERSION__: string;
@@ -121,7 +132,7 @@ function SheetView({ s }: { s: Sheet }) {
           installPrompt.value = null;
           await p.prompt();
         }}
-        recording={canRecord() ? consoleData.value.recording : undefined}
+        recording={canRecord() && consoleData.value.size !== 'desk' ? consoleData.value.recording : undefined}
         onRecord={toggleRecord}
       />
     );
@@ -134,6 +145,18 @@ function SheetView({ s }: { s: Sheet }) {
       onMicOn={() => void micOn()}
       onMicOff={micOff}
       onKnob={setKnob}
+      knobsHere={d.size !== 'desk'}
+      camera={site.deskReady ? { value: devices.camera, options: cameraDevices.value, state: cameraState.value } : undefined}
+      onCamera={setCameraDevice}
+      onCameraOn={() => void cameraOn()}
+      onCameraOff={cameraOff}
+      onOpenCameraPicker={() => void refreshCameras()}
+      nameTag={site.deskReady ? saved.value.nameTag : undefined}
+      onNameTag={setNameTag}
+      obs={site.deskReady ? { address: saved.value.obs.address, password: saved.value.obs.password, state: obsState.value, error: obsError.value } : undefined}
+      onObs={setObs}
+      onObsConnect={(c) => void toggleObs(c)}
+      onCopySource={copyBrowserSource}
       version={__APP_VERSION__}
       base={import.meta.env.BASE_URL}
       headphones={{ value: devices.headphones, options: outputDevices.value, available: canPickHeadphones() }}
@@ -143,6 +166,24 @@ function SheetView({ s }: { s: Sheet }) {
       onHeadphones={(id) => update((x) => ({ ...x, devices: { ...x.devices, headphones: id } }))}
       onCall={(id) => update((x) => ({ ...x, devices: { ...x.devices, call: id } }))}
     />
+  );
+}
+
+/** The Desk's camera preview: the camera picture with the look and moments, or its first-run and error states. */
+function CameraPreview() {
+  const state = cameraState.value;
+  if (state === 'on') return <canvas ref={(el) => attachPreview(el)} width={680} height={384} aria-label="Camera preview" role="img" />;
+  if (state === 'denied' || state === 'none')
+    return (
+      <div class="desk__camera-note">
+        <p class="ui-label">{state === 'denied' ? 'Camera blocked. Allow it in the address bar, then try again.' : 'No camera found. Plug one in and try again.'}</p>
+        <Key label="Try again" onClick={() => void cameraOn()} />
+      </div>
+    );
+  return (
+    <div class="desk__camera-note">
+      <Key label="Turn on camera" onClick={() => void cameraOn()} disabled={state === 'starting'} />
+    </div>
   );
 }
 
@@ -156,7 +197,7 @@ export function Stage() {
   });
   return (
     <div ref={ref} class={`stage stage--${d.size}${s ? ' has-sheet' : ''}`} data-finish={saved.value.finish}>
-      {d.size === 'pill' ? <Pill d={d} a={actions} /> : <Deck d={d} a={actions} />}
+      {d.size === 'pill' ? <Pill d={d} a={actions} /> : d.size === 'desk' ? <Desk d={d} a={actions} preview={<CameraPreview />} /> : <Deck d={d} a={actions} />}
       {s ? <SheetView s={s} /> : null}
     </div>
   );
@@ -171,7 +212,8 @@ function Fit() {
     if (!el) return;
     const fit = () => {
       const vw = document.documentElement.clientWidth;
-      const gutter = vw < 500 ? 9 : 32;
+      // The Desk scales down as a whole below 1232 px (console.md, "Sizes").
+      const gutter = size === 'desk' ? 16 : vw < 500 ? 9 : 32;
       const w = CONSOLE_SIZE[size].w;
       const z = Math.min(1, (vw - gutter * 2) / w);
       el.style.setProperty('zoom', z < 1 ? z.toFixed(3) : '');

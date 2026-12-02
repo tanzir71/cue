@@ -1,7 +1,8 @@
 // Keyboard map (console.md, "Keyboard"). Attached to the app tab and to the floating window.
-import { prefs, sheet, live } from '../state/store';
+import { sheet, live } from '../state/store';
 import { bleepDown, bleepUp, closeSheet, editPad, padDown, padUp, phraseAt, setBank, setLive, stepCategory, stopAll, toggleBoard, toggleMute, voiceDown, voiceUp } from './actions';
 import { board } from './data';
+import { activeBank } from './obsLink';
 import { VOICES } from '../views/types';
 
 /** Physical keys, so the grid keeps its shape on any keyboard layout. */
@@ -70,11 +71,11 @@ function onKeyDown(e: KeyboardEvent) {
     e.preventDefault();
     const step = code === 'BracketLeft' ? -1 : 1;
     if (phrases) stepCategory(step);
-    else setBank(prefs.value.bank + step);
+    else setBank(activeBank.value + step);
   } else if (phrase >= 0) {
     phraseAt(phrase);
   } else if (slot >= 0) {
-    const bank = prefs.value.bank;
+    const bank = activeBank.value;
     if (e.shiftKey) editPad(slot, null, bank);
     else {
       heldPads.set(code, { bank, slot });

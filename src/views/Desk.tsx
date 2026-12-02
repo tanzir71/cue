@@ -31,7 +31,10 @@ export function Desk({ d, a, preview }: { d: ConsoleData; a?: ConsoleActions; pr
             {d.mic === 'on' ? (
               <Meter level={d.level} label="Mic level" />
             ) : d.mic === 'denied' ? (
-              <p class="ui-label">Mic blocked. Allow it in the address bar, then try again.</p>
+              <div class="desk__mic-note">
+                <p class="ui-label">Mic blocked. Allow it in the address bar, then try again.</p>
+                <Key label="Try again" onClick={a?.micOn} />
+              </div>
             ) : d.mic === 'none' ? (
               <p class="ui-label">No microphone found. Plug one in and try again.</p>
             ) : (
@@ -98,7 +101,7 @@ export function Desk({ d, a, preview }: { d: ConsoleData; a?: ConsoleActions; pr
                 <Bleep d={d} a={a} height={88} fill />
                 <div class="desk__side">
                   <Key label="Stop all sounds" wide onClick={a?.stopAll} keyshortcuts="Escape" />
-                  <Key label="Edit pads" wide onClick={a?.editPads} />
+                  <Key label="Edit pads" wide toggle on={!!d.editing} onClick={a?.editPads} disabled={d.bank > 2} />
                 </div>
               </div>
             </>
@@ -126,7 +129,7 @@ export function Desk({ d, a, preview }: { d: ConsoleData; a?: ConsoleActions; pr
             <TitleRow title="Camera" detail={d.camera.device} />
             <div class="desk__preview">
               {preview}
-              {d.moments.nametag && d.camera.on ? <NameTag class="desk__nametag" name={d.nameTag.name} role={d.nameTag.role} /> : null}
+              {(d.previewTag ?? d.moments.nametag) && d.camera.on ? <NameTag class="desk__nametag" name={d.nameTag.name} role={d.nameTag.role} /> : null}
             </div>
           </section>
           <section class="desk__group" aria-label="Looks">
@@ -161,7 +164,7 @@ export function Desk({ d, a, preview }: { d: ConsoleData; a?: ConsoleActions; pr
           <span class="ui-readout" role="timer" aria-label="Recording time">
             {d.recording.time}
           </span>
-          {d.recording.saved ? <span class="ui-label soft">Saved on this computer</span> : null}
+          {d.recording.on || d.recording.saved ? <span class="ui-label soft">Saved on this computer</span> : null}
         </div>
         <div class="desk__footer-right" role="group" aria-label="Pads and voice go to">
           <span class="ui-label soft desk__outputs-label">Pads and voice go to</span>

@@ -53,3 +53,22 @@ body.float .stage {
 body.float .stage--pill {
   flex-wrap: nowrap;
 }
+
+/* The Desk fills the window, so a sheet takes the camera column's place (the same 340 px) until it
+   closes, rather than opening beside the console. The camera keeps running underneath. */
+.stage--desk {
+  position: relative;
+}
+.stage--desk.has-sheet .desk__camera {
+  visibility: hidden;
+}
+.stage--desk > .sheet {
+  position: absolute;
+  top: 72px;
+  right: 16px;
+  max-height: 616px;
+  padding: 0;
+  border-radius: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

@@ -1,6 +1,7 @@
 // The app's state as signals. Persisted parts live in `saved` and are written back to cue.v1.
 import { computed, effect, signal } from '@preact/signals';
 import type { Board, ContextId, Size } from '../views/types';
+import { site } from '../site.config';
 import { load, save, type ContextPrefs, type PadMeta, type Saved } from './persist';
 
 export const saved = signal<Saved>(load());
@@ -20,6 +21,8 @@ addEventListener('pagehide', () => {
 export const live = signal(false);
 export const muted = signal(false);
 export const bleeping = signal(false);
+/** Edit pads (the Desk): pressing a pad opens its editor instead of playing it. */
+export const editing = signal(false);
 
 export type Sheet =
   | { kind: 'menu' }
@@ -32,17 +35,17 @@ export const floating = signal<null | 'pip' | 'popup'>(null);
 /** The install prompt, while the browser offers one. */
 export const installPrompt = signal<{ prompt(): Promise<unknown> } | null>(null);
 
-/** `?size=pill|deck` shows a size without saving it (screenshots, links). */
+/** `?size=pill|deck|desk` shows a size without saving it (screenshots, links). */
 const params = new URLSearchParams(location.search);
 const sizeParam = params.get('size');
-export const sizeOverride = signal<Size | null>(sizeParam === 'pill' || sizeParam === 'deck' ? sizeParam : null);
+export const sizeOverride = signal<Size | null>(sizeParam === 'pill' || sizeParam === 'deck' || sizeParam === 'desk' ? sizeParam : null);
 const boardParam = params.get('board');
 /** `?board=phrases` opens the phrase board for this visit (screenshots and links), without saving it. */
 export const boardOverride = signal<Board | null>(boardParam === 'sounds' || boardParam === 'phrases' ? boardParam : null);
 
 export const size = computed<Size>(() => {
   const s = sizeOverride.value ?? saved.value.size;
-  return s === 'desk' ? 'deck' : s; // The Desk arrives in M5.
+  return s === 'desk' && !site.deskReady ? 'deck' : s;
 });
 
 export const contextId = computed<ContextId>(() => saved.value.context);

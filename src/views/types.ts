@@ -68,6 +68,10 @@ export interface PadView {
   /** 0..1, the fraction still to play (display only; the app drives --remaining directly). */
   remaining?: number;
   disabled?: boolean;
+  /** An unused slot in the OBS bank: no glyph, no "Add sound". */
+  blank?: boolean;
+  /** Replaces the pad's spoken name (the OBS bank's scenes and keys). */
+  ariaLabel?: string;
 }
 
 export interface PhraseView {
@@ -111,11 +115,15 @@ export interface ConsoleData {
   camera: { device: string; on: boolean; error?: string };
   look: LookId;
   moments: Record<MomentId, boolean>;
+  /** The Desk preview shows the name tag (on, or flashed by confetti with reduced motion). Defaults to moments.nametag. */
+  previewTag?: boolean;
   timerText: string;
   nameTag: { name: string; role: string };
   recording: { on: boolean; time: string; saved: boolean };
   outputs: Record<OutputId, boolean>;
   size: Size;
+  /** Edit pads is on: pressing a pad opens its editor. */
+  editing?: boolean;
   deskAvailable: boolean;
   /** The phrase board ships in M3; until then its key is disabled. */
   phrasesAvailable: boolean;

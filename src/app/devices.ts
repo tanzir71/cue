@@ -1,13 +1,15 @@
-// Device lists for Settings (mics and outputs). Permission is asked only when a picker is opened.
+// Device lists for Settings (mics, cameras and outputs). Permission is asked only when a picker is opened.
 import { signal } from '@preact/signals';
 import type { DeviceOption } from '../views/Settings';
 
 export const outputDevices = signal<DeviceOption[]>([]);
 export const inputDevices = signal<DeviceOption[]>([]);
+export const cameraDevices = signal<DeviceOption[]>([]);
 
 const usable = (d: MediaDeviceInfo) => d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications';
 
 let asked = false;
+let askedCamera = false;
 
 async function list(): Promise<MediaDeviceInfo[]> {
   try {
@@ -38,6 +40,23 @@ export async function refreshOutputs(ask = false) {
   inputDevices.value = all
     .filter((d) => d.kind === 'audioinput' && usable(d))
     .map((d) => ({ id: d.deviceId, label: d.label }));
+  cameraDevices.value = all.filter((d) => d.kind === 'videoinput' && d.deviceId).map((d) => ({ id: d.deviceId, label: d.label }));
+}
+
+/** The camera picker: camera names stay hidden until the page may use a camera, so ask once, then let go. */
+export async function refreshCameras() {
+  if (!navigator.mediaDevices?.enumerateDevices) return;
+  const cams = (await list()).filter((d) => d.kind === 'videoinput');
+  if (!askedCamera && cams.length && cams.every((d) => !d.label)) {
+    askedCamera = true;
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true });
+      for (const t of s.getTracks()) t.stop();
+    } catch {
+      /* names stay hidden */
+    }
+  }
+  await refreshOutputs();
 }
 
 export function watchDevices() {

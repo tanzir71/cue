@@ -6,12 +6,16 @@ import { micState, startMic, stopMic } from '../engine/audio/mic';
 import { clipUrl, recorded, retryLang, sayPhrase } from '../engine/audio/phrases';
 import { recording, startRecording, stopRecording } from '../engine/audio/recorder';
 import { tapOrHold } from '../engine/audio/tapHold';
+import { connectObs, disconnectObs, obsError } from '../engine/obs/obs';
+import { cameraState, startCamera, stopCamera } from '../engine/video/camera';
 import { sounds } from '../state/idb';
-import { FACTORY_VOLUME, type PadMeta } from '../state/persist';
+import { FACTORY_VOLUME, OBS_BANK, type PadMeta } from '../state/persist';
 import { site } from '../site.config';
-import { bleeping, boardOverride, live, muted, padAt, padId, prefs, removePad, saved, setPad, sheet, size, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
+import { bleeping, boardOverride, editing, live, muted, padAt, padId, prefs, removePad, saved, setPad, sheet, size, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
 import { board, monitorHint } from './data';
-import { VOICES, type Board, type ConsoleActions, type ContextId, type Finish, type Size, type VoiceId } from '../views/types';
+import { toggleMoment } from './moments';
+import { activeBank, bankCount, forward, obsPadDown } from './obsLink';
+import { VOICES, type Board, type ConsoleActions, type ContextId, type Finish, type LookId, type OutputId, type Size, type VoiceId } from '../views/types';
 
 export const MAX_BYTES = 20 * 1024 * 1024;
 export const MAX_SECONDS = 60;
@@ -36,7 +40,9 @@ export function closeSheet() {
 
 /* ---------- Pads ---------- */
 
-export function padDown(slot: number, bank = prefs.value.bank) {
+export function padDown(slot: number, bank = activeBank.value) {
+  if (bank === OBS_BANK) return obsPadDown(slot);
+  if (editing.value) return editPad(slot, document.querySelector<HTMLElement>(`.pad[data-slot="${slot}"]`), bank);
   const meta = padAt(bank, slot);
   if (!meta?.source) {
     openSheet({ kind: 'pad', bank, slot });
@@ -45,13 +51,20 @@ export function padDown(slot: number, bank = prefs.value.bank) {
   void engine.padDown(play(meta));
 }
 
-export function padUp(slot: number, bank = prefs.value.bank) {
+export function padUp(slot: number, bank = activeBank.value) {
+  if (bank === OBS_BANK) return;
   const meta = padAt(bank, slot);
   if (meta?.source) engine.padUp(play(meta));
 }
 
-export function editPad(slot: number, from?: HTMLElement | null, bank = prefs.value.bank) {
+export function editPad(slot: number, from?: HTMLElement | null, bank = activeBank.value) {
+  if (bank === OBS_BANK) return;
   openSheet({ kind: 'pad', bank, slot }, from);
+}
+
+/** The Desk's Edit pads key: while it is on, pressing a pad opens its editor. */
+export function toggleEditPads() {
+  editing.value = !editing.value;
 }
 
 function patchPad(bank: number, slot: number, patch: Partial<PadMeta>) {
@@ -106,7 +119,8 @@ export async function removeSound(bank: number, slot: number) {
   if (old?.source) await dropUserSound(old.source);
 }
 
-export async function dropOnPad(slot: number, file: File, bank = prefs.value.bank) {
+export async function dropOnPad(slot: number, file: File, bank = activeBank.value) {
+  if (bank === OBS_BANK) return;
   openSheet({ kind: 'pad', bank, slot, busy: true });
   const error = await loadSound(bank, slot, file);
   if (sheet.value?.kind === 'pad' && sheet.value.bank === bank && sheet.value.slot === slot) sheet.value = { kind: 'pad', bank, slot, error: error ?? undefined };
@@ -155,8 +169,10 @@ export function setFinish(f: Finish) {
   update((s) => ({ ...s, finish: f }));
 }
 
+/** Banks A to C, and OBS while it is connected. */
 export function setBank(b: number) {
-  updatePrefs({ bank: (b + 3) % 3 });
+  const n = bankCount.value;
+  updatePrefs({ bank: ((b % n) + n) % n });
 }
 
 export function bleepDown() {
@@ -201,6 +217,8 @@ export const toggleSayIt = () => update((s) => ({ ...s, sayIt: !s.sayIt }));
 export function phraseDown(id: string) {
   if (recorded.value && !recorded.value.has(id)) return;
   void sayPhrase(id);
+  const found = findItem(id);
+  if (found) forward({ type: 'phrase', id, lang: found.pack.lang });
 }
 
 /** Keys 1 to 8 on the phrase board. */
@@ -313,6 +331,72 @@ export const toggleDuck = () => update((s) => ({ ...s, duck: !s.duck }));
 
 export function stopAll() {
   engine.stopAll();
+  forward({ type: 'stop' });
+}
+
+/* ---------- Desk: outputs, camera, looks, moments ---------- */
+
+export function toggleOutput(o: OutputId) {
+  const outputs = prefs.value.outputs;
+  updatePrefs({ outputs: { ...outputs, [o]: !outputs[o] } });
+}
+
+export function setLook(l: LookId) {
+  updatePrefs({ look: l });
+}
+
+/** "Turn on camera" (and "Try again"). */
+export async function cameraOn() {
+  const state = await startCamera(saved.value.devices.camera);
+  if (state === 'on') update((s) => (s.cameraOn ? s : { ...s, cameraOn: true }));
+}
+
+export function cameraOff() {
+  stopCamera();
+  update((s) => ({ ...s, cameraOn: false }));
+}
+
+export function setCameraDevice(id: string) {
+  update((x) => ({ ...x, devices: { ...x.devices, camera: id } }));
+  if (cameraState.value === 'on') void startCamera(id);
+}
+
+export function setNameTag(patch: Partial<{ name: string; role: string }>) {
+  update((s) => ({ ...s, nameTag: { ...s.nameTag, ...patch } }));
+}
+
+/* ---------- OBS ---------- */
+
+export function setObs(patch: Partial<{ address: string; password: string }>) {
+  update((s) => ({ ...s, obs: { ...s.obs, ...patch } }));
+}
+
+/** The Settings key: Connect, or disconnect once Connected. */
+export async function toggleObs(connectedNow: boolean) {
+  if (connectedNow) {
+    disconnectObs();
+    update((s) => ({ ...s, obs: { ...s.obs, auto: false } }));
+    return;
+  }
+  const { address, password } = saved.value.obs;
+  update((s) => ({ ...s, obs: { ...s.obs, auto: true } }));
+  const ok = await connectObs(address.trim(), password);
+  // A wrong password isn't retried, now or next time the app opens.
+  if (!ok && obsError.value === 'auth') update((s) => ({ ...s, obs: { ...s.obs, auto: false } }));
+}
+
+/** The overlay's address for an OBS browser source. The connection rides in the hash, never in storage. */
+export function browserSourceUrl(): string {
+  const { address, password } = saved.value.obs;
+  const page = new URL(`${import.meta.env.BASE_URL}app/obs/`, location.origin).href;
+  const hash = new URLSearchParams({ ws: address.trim() });
+  if (password) hash.set('pw', password);
+  return `${page}#${hash.toString()}`;
+}
+
+/** Settings: "Copy browser source URL". Resolves true once copied. */
+export function copyBrowserSource(from: HTMLElement): Promise<boolean> {
+  return writeClipboard(browserSourceUrl(), from.ownerDocument);
 }
 
 export function toggleMenu(from?: HTMLElement | null) {
@@ -352,5 +436,10 @@ export const actions: ConsoleActions = {
   micOn: () => void micOn(),
   setKnob,
   toggleRecord: () => toggleRecord(),
+  editPads: toggleEditPads,
+  toggleOutput,
+  setLook,
+  toggleMoment,
+  cameraOn: () => void cameraOn(),
 };
 
