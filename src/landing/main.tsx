@@ -1,13 +1,19 @@
 // Landing islands: mount the console exhibits into their placeholders. The page's text is static
 // HTML; these are pictures made of the real components (display mode) until a milestone makes them live.
+import { signal } from '@preact/signals';
 import { render, type ComponentChildren } from 'preact';
+import { FACTORY_PADS, PAD_KEYS } from '../content/factory';
 import { pack } from '../content/phrases';
+import * as engine from '../engine/audio/engine';
+import { prerender } from '../engine/audio/factory';
+import { site } from '../site.config';
+import { load, saveFinish } from '../state/persist';
 import { BleepKey, Key, Knob, LiveSwitch, Meter, Pad } from '../ui/controls';
 import { CategorySwitch, LanguageSwitch, PhraseGrid, PhrasePad } from '../ui/phrases';
 import { Deck } from '../views/Deck';
 import { Desk } from '../views/Desk';
 import { Pill } from '../views/Pill';
-import type { PhraseView } from '../views/types';
+import { FINISHES, type Finish, type PadView, type PhraseView } from '../views/types';
 import preview from './assets/preview-blue.svg';
 import { base, deckDisplay, deskDisplay, meetingPill, padBySlot, phraseViews, pillDisplay } from './display';
 import { MeetingMock } from './MeetingMock';
@@ -50,8 +56,75 @@ function fiveWays(): PhraseView[] {
   });
 }
 
+/* ---------- The playable hero Pill (from M2) ---------- */
+
+// The Pill as designed: Applause, Rimshot, Ta-da, Crickets.
+const HERO_SLOTS = [4, 5, 8, 7];
+const heroPads = HERO_SLOTS.map((slot) => FACTORY_PADS.find((p) => p.slot === slot)!);
+const heroPlay = (i: number): engine.PadPlay => {
+  const f = heroPads[i]!;
+  return { id: `hero-${f.slot}`, source: `factory:${f.sound}`, mode: f.mode, volume: 85, allowInCalls: true };
+};
+const heroMuted = signal(false);
+const heroBleep = signal(false);
+
+function HeroPill({ padsOnly }: { padsOnly: boolean }) {
+  const sounding = engine.playing.value;
+  const pillPads: PadView[] = heroPads.map((f) => ({ id: `hero-${f.slot}`, slot: f.slot, label: f.name, shortcut: PAD_KEYS[f.slot] ?? '', mode: f.mode, state: sounding[`hero-${f.slot}`] ?? 'idle' }));
+  const d = { ...pillDisplay(), mic: 'off' as const, level: engine.level.value, muted: heroMuted.value, bleeping: heroBleep.value, pillPads };
+  return (
+    <Pill
+      d={d}
+      padsOnly={padsOnly}
+      a={{
+        pillPadDown: (i) => void engine.padDown(heroPlay(i)),
+        pillPadUp: (i) => engine.padUp(heroPlay(i)),
+        toggleMute: () => (heroMuted.value = !heroMuted.value),
+        bleepDown: () => {
+          heroBleep.value = true;
+          engine.bleep(true);
+        },
+        bleepUp: () => {
+          heroBleep.value = false;
+          engine.bleep(false);
+        },
+        openDeck: () => location.assign('app/'),
+      }}
+    />
+  );
+}
+
+/* ---------- Finish rows save the app's default (from M2) ---------- */
+
+function pickableFinishes() {
+  const current = load().finish;
+  const buttons: HTMLButtonElement[] = [];
+  for (const row of document.querySelectorAll<HTMLElement>('[data-finish-row]')) {
+    const f = row.dataset.finishRow as Finish;
+    const label = FINISHES.find((x) => x.id === f)?.label ?? f;
+    const old = row.querySelector('.finish__name');
+    if (!old) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = old.className;
+    b.textContent = label;
+    b.title = `Use ${label} in the console`;
+    b.setAttribute('aria-pressed', String(f === current));
+    old.replaceWith(b);
+    buttons.push(b);
+    row.classList.add('is-pickable');
+    row.addEventListener('click', () => {
+      saveFinish(f);
+      for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+    });
+  }
+}
+
 const exhibits: Record<string, (el: HTMLElement) => void> = {
-  'hero-pill': (el) => mountScaled(el, (w) => <Pill d={pillDisplay()} padsOnly={w < 596} />),
+  'hero-pill': (el) =>
+    site.consoleReady
+      ? mountScaled(el, (w) => <HeroPill padsOnly={w < 596} />)
+      : mountScaled(el, (w) => <Pill d={pillDisplay()} padsOnly={w < 596} />),
   deck: (el) => mountScaled(el, () => <Deck d={deckDisplay()} />),
   'demo-bleep': (el) => mount(el, <BleepKey held />),
   'demo-pads': (el) =>
@@ -119,7 +192,13 @@ const exhibits: Record<string, (el: HTMLElement) => void> = {
 for (const el of document.querySelectorAll<HTMLElement>('[data-exhibit]')) {
   const name = el.dataset.exhibit ?? '';
   // Display mode: a picture made of real controls. Nothing in it is focusable or announced.
-  el.inert = true;
+  // The hero Pill is the one exhibit you can play, once the console is live.
+  el.inert = !(name === 'hero-pill' && site.consoleReady);
   exhibits[name]?.(el);
+}
+
+if (site.consoleReady) {
+  pickableFinishes();
+  prerender(heroPads.map((p) => p.sound));
 }
 

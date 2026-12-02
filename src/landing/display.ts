@@ -52,6 +52,7 @@ export function base(): ConsoleData {
     outputs: { headphones: true, recording: true, obs: false, call: false },
     size: 'desk',
     deskAvailable: true,
+    phrasesAvailable: true,
     wordmarkLive: false,
   };
 }
