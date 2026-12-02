@@ -1,0 +1,139 @@
+/*
+ * Design tokens, copied from the Figma variables and text styles in "Stream - Podcast".
+ * Copy this file to src/styles/tokens.css at M0 and import it everywhere.
+ *
+ * Finishes: set data-finish="cobalt" | "graphite" | "putty" on any console root.
+ * Cobalt is the default. The page palette (landing) does not change with the finish.
+ * Never add a colour that is not in this file.
+ */
+
+:root,
+[data-finish="cobalt"] {
+  --chassis-base: #2b3bd4;
+  --chassis-well: #2230b5;
+  --chassis-ink: #ffffff;
+  --chassis-ink-soft: #c3c9f8;
+  --key-base: #fbfbf9;
+  --key-sunk: #e3e6f0;
+  --key-ink: #14161f;
+  --key-ink-soft: #5b6072;
+  --key-active: #14161f;
+  --key-on-active: #ffffff;
+  --live-base: #f0372b;
+  --live-ink: #ffffff;
+}
+
+[data-finish="graphite"] {
+  --chassis-base: #1c1e26;
+  --chassis-well: #121319;
+  --chassis-ink: #f1f2f6;
+  --chassis-ink-soft: #9a9fb2;
+  --key-base: #2e313d;
+  --key-sunk: #3b3f4e;
+  --key-ink: #f1f2f6;
+  --key-ink-soft: #a6aabb;
+  --key-active: #f1f2f6;
+  --key-on-active: #14161f;
+  --live-base: #f0372b;
+  --live-ink: #ffffff;
+}
+
+[data-finish="putty"] {
+  --chassis-base: #d3d6dd;
+  --chassis-well: #c2c6cf;
+  --chassis-ink: #14161f;
+  --chassis-ink-soft: #555a6b;
+  --key-base: #fbfbf9;
+  --key-sunk: #e9ebf0;
+  --key-ink: #14161f;
+  --key-ink-soft: #5b6072;
+  --key-active: #14161f;
+  --key-on-active: #ffffff;
+  --live-base: #f0372b;
+  --live-ink: #ffffff;
+}
+
+:root {
+  /* Page palette (landing page and mock surfaces) */
+  --page-paper: #eceef4;
+  --page-paper-raised: #f7f8fb;
+  --page-ink: #14161f;
+  --page-ink-soft: #555a6b;
+  --page-accent: #2b3bd4;
+  --page-on-accent: #ffffff;
+  --page-night: #14161f;
+  --page-night-raised: #23262f;
+  --page-on-night: #f1f2f6;
+  --page-on-night-soft: #a6aabb;
+  --page-rule: rgb(20 22 31 / 0.14);
+
+  /* Radius */
+  --radius-key-small: 10px;
+  --radius-key: 14px;
+  --radius-segment: 8px;
+  --radius-well: 12px;
+  --radius-pill: 22px;
+  --radius-chassis: 28px;
+  --radius-capsule: 999px;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Font families (self-hosted, see docs/design/system.md#fonts) */
+  --font-display: "Sofia Sans Condensed", "Sofia Sans", system-ui, sans-serif;
+  --font-ui: "Sofia Sans Semi Condensed", "Sofia Sans", system-ui, sans-serif;
+  --font-body: "Sofia Sans", system-ui, sans-serif;
+  --font-arabic: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-han: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-press: 80ms;
+  --dur-state: 160ms;
+}
+
+/* Text styles. Names match the Figma text styles. Never use font-style: italic. */
+.t-display-xl { font: 800 96px/0.92 var(--font-display); letter-spacing: -0.005em; }
+.t-display-l  { font: 800 60px/0.96 var(--font-display); letter-spacing: -0.005em; }
+.t-display-m  { font: 700 40px/1 var(--font-display); }
+.t-display-s  { font: 700 34px/1.04 var(--font-display); }
+.t-display-xs { font: 700 26px/1.08 var(--font-display); }
+.t-body-l     { font: 400 20px/1.45 var(--font-body); }
+.t-body-m     { font: 400 16px/1.5 var(--font-body); }
+.t-body-m-strong { font: 600 16px/1.5 var(--font-body); }
+.t-body-s     { font: 400 14px/1.45 var(--font-body); }
+.t-ui-readout { font: 600 22px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+.t-ui-key     { font: 600 15px/1.12 var(--font-ui); }
+.t-ui-label   { font: 500 13px/1.2 var(--font-ui); letter-spacing: 0.01em; }
+.t-ui-small   { font: 500 11px/1.2 var(--font-ui); letter-spacing: 0.02em; }
+
+/* Phrase board native text */
+.t-phrase-arabic { font: 600 22px/1.3 var(--font-arabic); font-stretch: 87.5%; }
+.t-phrase-han    { font: 500 20px/1.3 var(--font-han); }
+.t-phrase-latin  { font: 600 21px/1.2 var(--font-ui); }
+.t-label-arabic  { font: 500 14px/1.2 var(--font-arabic); font-stretch: 87.5%; }
+.t-label-han     { font: 400 13px/1.2 var(--font-han); }
+
+/* Landing type steps down on smaller screens (no mobile design yet, see landing.md) */
+@media (max-width: 1199px) {
+  .t-display-xl { font-size: clamp(52px, 7.2vw, 96px); }
+  .t-display-l  { font-size: clamp(38px, 5vw, 60px); }
+  .t-display-m  { font-size: clamp(30px, 3.4vw, 40px); }
+}
+@media (max-width: 767px) {
+  .t-body-l { font-size: 18px; }
+  .t-display-xs { font-size: 22px; }
+}
+
+* { font-synthesis: none; }
+em, i, cite, dfn, var, address { font-style: normal; }

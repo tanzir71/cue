@@ -1,0 +1,36 @@
+# Decisions
+
+## Already decided (build with these)
+
+| Topic | Decision | Why |
+|---|---|---|
+| Product name | "Cue" is a working name. Keep it in `src/brand.ts` and in HTML through a `%BRAND_NAME%` placeholder, so a rename is one edit. | Not trademark-checked yet. "Prism" must not be used: PRISM Live Studio is in the same category. |
+| Repository | Public repo `tanzir71/cue`, default branch `main`. | GitHub Pages on a free plan needs a public repo; the owner's tools are fork-friendly. |
+| Hosting | GitHub Pages through GitHub Actions. Base path comes from `BASE_PATH` (default `/cue/`), so the site can later move to tanziro.com or a custom domain with `BASE_PATH=/`. | Static, free, deploys on every push. |
+| Stack | Vite, TypeScript (strict), Preact with `@preact/signals`. The landing page is static HTML with small Preact islands for the live exhibits. | Small runtime (about 10 KB), with components shared between landing and app. |
+| Browsers | Chrome and Edge on desktop first. Firefox 151 and later as best effort. The Safari landing page must work; the Safari console is best effort. | Document Picture-in-Picture, `setSinkId`, Web MIDI and WebHID are Chromium-first. |
+| Factory sounds | Synthesised in code at startup (Web Audio `OfflineAudioContext`). No third-party sound files in the repo. Users can load their own sound onto any pad. | No licensing risk, nothing to download. |
+| Phrase voices | The owner's own cloned voice for every language, generated with the owner's Speechify CLI (model `simba-3.5`, locale passed per language) and committed as MP3 in `public/phrases/`. The clone's ID stays in the gitignored `voices.local.json`. No stock voices unless the owner asks. | The owner asked for it. Files can be sent to calls and recordings and work offline. Browser speech synthesis can't be routed into Web Audio. |
+| Phrase languages | Arabic (primary, listed first, opens by default), then French, Spanish, Chinese (Mandarin, simplified), and Malay and Indonesian. Meanings are in English. | The owner asked for these. |
+| Malay and Indonesian | One pack (code `ms`, the ISO macrolanguage that includes Indonesian), labelled "Bahasa" in the switch. Each item has `where`: MY, ID or both. Indonesia-only items are voiced with `id-ID`, the rest with `ms-MY`. | The two share most idioms and proverbs. One pack serves anyone working with either, and the region tag shows which phrases belong to which country. |
+| Phrase content | Idioms, proverbs, reactions and rare words. No textbook basics (hello, thank you, yes, no). Each item has a literal translation where there is one. | The owner: "the basic ones anyone can memorize and say". |
+| Slack and desktop apps | Reach them through VB-CABLE, OBS Virtual Camera, the floating Pill, extension global shortcuts and Copy for chat. No Slack app or server in this handover. | Static hosting; see `docs/build/desktop-apps.md`. |
+| Analytics | None. | "Nothing is uploaded" has to stay true. |
+| Fonts | Sofia Sans (three widths), Noto Sans Arabic and Noto Sans SC, all self-hosted (SIL OFL). | No third-party requests. |
+| Safety | Everything plays "Me only" until switched to "Live to call". Switching context always returns to "Me only". | Avoids an accidental airhorn in a board meeting. |
+| Default finish | Cobalt. | Graphite and Putty are options. |
+| Licence | MIT, unless the owner says otherwise before M1 goes live. | The landing page says "Free and open source". |
+
+## The owner decides (Claude Code asks when the milestone needs it)
+
+| # | Question | Needed by | Default if no answer |
+|---|---|---|---|
+| 1 | Final product name | Before M2 (it appears on the installed app) | Keep "Cue" |
+| 2 | Licence | Before M1 push | MIT |
+| 3 | Speechify CLI command and the cloned voice | M3 start | Claude Code has access: it finds both itself and asks only if the clone is missing or ambiguous |
+| 4 | Does the Speechify plan allow publishing generated audio in a public, free app? | Before M3 push | Don't push the audio; keep the phrase board on device voices in "Me only" |
+| 5 | Approve the six samples in the cloned voice (accent included; Malay and Indonesian get one each) | M3 | No default: generation waits for approval |
+| 6 | A native speaker's review of each language pack (`"reviewed": true` once done) | Before announcing the phrase board | Ship with `reviewed: false`, nothing shown to users |
+| 7 | Chrome Web Store and Edge Add-ons accounts and listings | M6 | Install from a GitHub release zip |
+| 8 | Analytics on the landing page only (for example PostHog) | Any time | None |
+| 9 | Move to tanziro.com hosting or list Cue in the tanziro.com tools index | Any time | Stay on GitHub Pages |

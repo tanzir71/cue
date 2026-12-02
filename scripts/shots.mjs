@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Builds the site, serves it with `vite preview` and saves screenshots to .shots/ (gitignored).
+//
+//   node scripts/shots.mjs            build, then shoot every page that exists
+//   node scripts/shots.mjs --no-build shoot the existing dist/
+//   node scripts/shots.mjs --og       also write public/og.png (1200 x 630, from the hero)
+//
+// Chromium only (npx playwright install chromium).
+
+import { existsSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { build, preview } from 'vite';
+import { chromium } from 'playwright';
+
+const ROOT = process.cwd();
+const OUT = join(ROOT, '.shots');
+const argv = process.argv.slice(2);
+const base = process.env.BASE_PATH ?? '/cue/';
+
+if (!argv.includes('--no-build')) {
+  await build({ logLevel: 'warn' });
+}
+mkdirSync(OUT, { recursive: true });
+
+const server = await preview({ preview: { port: 4818, strictPort: false, open: false }, logLevel: 'warn' });
+const origin = server.resolvedUrls?.local[0]?.replace(/\/$/, '').replace(new RegExp(`${base.replace(/\/$/, '')}$`), '') ?? 'http://localhost:4818';
+const url = (path) => `${origin}${base}${path}`;
+
+/** name, path, viewport width, optional element selector to shoot instead of the full page */
+const shots = [
+  { name: 'landing-1440', path: '', width: 1440, full: true },
+  { name: 'landing-390', path: '', width: 390, full: true },
+];
+if (existsSync(join(ROOT, 'privacy', 'index.html'))) shots.push({ name: 'privacy-1440', path: 'privacy/', width: 1440, full: true });
+if (existsSync(join(ROOT, 'credits', 'index.html'))) shots.push({ name: 'credits-390', path: 'credits/', width: 390, full: true });
+if (existsSync(join(ROOT, 'app', 'index.html'))) {
+  shots.push(
+    { name: 'app-1440', path: 'app/', width: 1440, full: true },
+    { name: 'app-390', path: 'app/', width: 390, full: true },
+    { name: 'deck', path: 'app/?size=deck', width: 1440, selector: '.console' },
+    { name: 'pill', path: 'app/?size=pill', width: 1440, selector: '.console' },
+    { name: 'deck-phrases', path: 'app/?size=deck&board=phrases', width: 1440, selector: '.console' },
+  );
+}
+if (existsSync(join(ROOT, 'app', 'obs', 'index.html'))) shots.push({ name: 'obs', path: 'app/obs/', width: 1920 });
+if (existsSync(join(ROOT, 'install', 'index.html'))) shots.push({ name: 'install-1440', path: 'install/', width: 1440, full: true });
+
+const browser = await chromium.launch();
+const failures = [];
+try {
+  for (const shot of shots) {
+    const page = await browser.newPage({ viewport: { width: shot.width, height: shot.width === 1920 ? 1080 : 900 }, deviceScaleFactor: 1 });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    const thirdParty = [];
+    page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) thirdParty.push(r.url()); });
+    await page.goto(url(shot.path), { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    const file = join(OUT, `${shot.name}.png`);
+    if (shot.selector) {
+      const el = page.locator(shot.selector).first();
+      if (await el.count()) await el.screenshot({ path: file });
+      else failures.push(`${shot.name}: ${shot.selector} not found`);
+    } else {
+      await page.screenshot({ path: file, fullPage: !!shot.full });
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflow > 0) failures.push(`${shot.name}: scrolls sideways by ${overflow}px`);
+    for (const e of errors) failures.push(`${shot.name}: ${e}`);
+    for (const r of thirdParty) failures.push(`${shot.name}: third-party request ${r}`);
+    console.log(`shot ${shot.name}`);
+    await page.close();
+  }
+
+  if (argv.includes('--og')) {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    await page.goto(url('?og'), { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: join(ROOT, 'public', 'og.png') });
+    console.log('wrote public/og.png');
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  await new Promise((r) => server.httpServer.close(r));
+}
+
+if (failures.length) {
+  console.error(`\n${failures.length} problem(s):\n  ${failures.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`\nSaved to .shots/`);

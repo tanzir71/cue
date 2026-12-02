@@ -1,0 +1,319 @@
+{
+  "lang": "ms",
+  "name": "Malay & Indonesian",
+  "endonym": "Bahasa",
+  "dir": "ltr",
+  "script": "Latin",
+  "order": 5,
+  "variety": "Malay (Malaysia) and Indonesian in one pack. Each item says where it is used; most work in both. Respellings follow standard pronunciation; Malaysians often soften a final -a to -uh",
+  "sayLabel": "Sounds like",
+  "regions": {
+    "MY": "Malaysia",
+    "ID": "Indonesia",
+    "both": "Malaysia and Indonesia"
+  },
+  "htmlLang": {
+    "MY": "ms",
+    "ID": "id",
+    "both": "ms"
+  },
+  "meaningLanguage": "en",
+  "reviewed": false,
+  "categories": [
+    {
+      "id": "idioms",
+      "name": "Idioms",
+      "items": [
+        {
+          "id": "ms-jam-karet",
+          "native": "Jam karet",
+          "say": "jahm KAH-ret",
+          "meaning": "Always running late",
+          "literal": "Rubber clock",
+          "note": "Start times stretch like rubber. Plan for it.",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-buah-tangan",
+          "native": "Buah tangan",
+          "say": "BOO-ah TAH-ngahn",
+          "meaning": "A small gift",
+          "literal": "Fruit of the hand",
+          "note": "The treat you bring back from a trip for the office.",
+          "where": "both"
+        },
+        {
+          "id": "ms-mati-kutu",
+          "native": "Mati kutu",
+          "say": "MAH-tee KOO-too",
+          "meaning": "Totally stumped",
+          "literal": "Dead louse",
+          "where": "both"
+        },
+        {
+          "id": "ms-cari-muka",
+          "native": "Cari muka",
+          "say": "CHAH-ree MOO-kah",
+          "meaning": "Sucking up to the boss",
+          "literal": "Looking for face",
+          "where": "both"
+        },
+        {
+          "id": "ms-kambing-hitam",
+          "native": "Kambing hitam",
+          "say": "KAHM-bing HEE-tahm",
+          "meaning": "The scapegoat",
+          "literal": "Black goat",
+          "where": "both"
+        },
+        {
+          "id": "ms-naik-daun",
+          "native": "Naik daun",
+          "say": "NAH-eek DAH-oon",
+          "meaning": "On the rise",
+          "literal": "Climbing the leaves",
+          "note": "Said of someone who has suddenly become popular.",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-tidur-ayam",
+          "native": "Tidur ayam",
+          "say": "TEE-door AH-yahm",
+          "meaning": "A light doze",
+          "literal": "Chicken sleep",
+          "where": "both"
+        },
+        {
+          "id": "ms-kucing-bertanduk",
+          "native": "Tunggu kucing bertanduk",
+          "say": "TOONG-goo KOO-ching ber-TAHN-dook",
+          "meaning": "When pigs fly",
+          "literal": "Wait for the cat to grow horns",
+          "where": "MY"
+        }
+      ]
+    },
+    {
+      "id": "proverbs",
+      "name": "Proverbs",
+      "items": [
+        {
+          "id": "ms-katak-tempurung",
+          "native": "Seperti katak di bawah tempurung",
+          "say": "suh-PER-tee KAH-tahk dee BAH-wah tem-POO-roong",
+          "meaning": "A narrow world view",
+          "literal": "Like a frog under a coconut shell",
+          "note": "The same image as the Chinese 井底之蛙.",
+          "where": "both"
+        },
+        {
+          "id": "ms-menyelam",
+          "native": "Sambil menyelam minum air",
+          "say": "SAHM-bil muh-NYUH-lahm MEE-noom AH-eer",
+          "meaning": "Two birds, one stone",
+          "literal": "Drink water while you dive",
+          "where": "both"
+        },
+        {
+          "id": "ms-udang-batu",
+          "native": "Ada udang di balik batu",
+          "say": "AH-dah OO-dahng dee BAH-lik BAH-too",
+          "meaning": "A hidden motive",
+          "literal": "There's a shrimp behind the rock",
+          "where": "both"
+        },
+        {
+          "id": "ms-nasi-bubur",
+          "native": "Nasi sudah menjadi bubur",
+          "say": "NAH-see SOO-dah muhn-JAH-dee BOO-boor",
+          "meaning": "What's done is done",
+          "literal": "The rice has turned to porridge",
+          "where": "both"
+        },
+        {
+          "id": "ms-aur-tebing",
+          "native": "Bagai aur dengan tebing",
+          "say": "BAH-gai AH-oor duh-NGAHN tuh-BING",
+          "meaning": "Mutual support",
+          "literal": "Like bamboo and the riverbank",
+          "note": "The bamboo holds the bank, and the bank holds the bamboo.",
+          "where": "both"
+        },
+        {
+          "id": "ms-air-beriak",
+          "native": "Air beriak tanda tak dalam",
+          "say": "AH-eer buh-REE-ahk TAHN-dah tahk DAH-lahm",
+          "meaning": "All noise, no depth",
+          "literal": "Rippling water shows it isn't deep",
+          "where": "both"
+        },
+        {
+          "id": "ms-tak-kenal",
+          "native": "Tak kenal maka tak sayang",
+          "say": "tahk kuh-NAHL MAH-kah tahk SAH-yahng",
+          "meaning": "Get to know them first",
+          "literal": "Unknown, so unloved",
+          "note": "Handy when introducing a new colleague.",
+          "where": "both"
+        },
+        {
+          "id": "ms-kacang-kulit",
+          "native": "Bagai kacang lupa kulitnya",
+          "say": "BAH-gai KAH-chahng LOO-pah koo-LIT-nyah",
+          "meaning": "Forgot their roots",
+          "literal": "Like a peanut forgetting its shell",
+          "where": "both"
+        }
+      ]
+    },
+    {
+      "id": "reactions",
+      "name": "Reactions",
+      "items": [
+        {
+          "id": "ms-alamak",
+          "native": "Alamak!",
+          "say": "ah-lah-MAHK",
+          "meaning": "Oh no!",
+          "note": "Very common in Malaysia.",
+          "where": "both"
+        },
+        {
+          "id": "ms-mantap",
+          "native": "Mantap!",
+          "say": "MAHN-tahp",
+          "meaning": "Awesome!",
+          "literal": "Solid!",
+          "where": "both"
+        },
+        {
+          "id": "ms-ya-ampun",
+          "native": "Ya ampun!",
+          "say": "yah AHM-poon",
+          "meaning": "Oh my goodness!",
+          "literal": "Oh, mercy!",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-syok-gila",
+          "native": "Syok gila!",
+          "say": "SHOHK GEE-lah",
+          "meaning": "So much fun!",
+          "literal": "Crazy fun!",
+          "note": "Slang.",
+          "where": "MY"
+        },
+        {
+          "id": "ms-asyik",
+          "native": "Asyik!",
+          "say": "AH-sheek",
+          "meaning": "Yay!",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-aduh",
+          "native": "Aduh!",
+          "say": "AH-dooh",
+          "meaning": "Ouch! Oh dear",
+          "where": "both"
+        },
+        {
+          "id": "ms-tak-apa-lah",
+          "native": "Tak apa lah",
+          "say": "tahk AH-pah lah",
+          "meaning": "No worries",
+          "literal": "It's nothing, lah",
+          "note": "In Indonesia: gak apa-apa.",
+          "where": "MY"
+        },
+        {
+          "id": "ms-kasihan",
+          "native": "Kasihan",
+          "say": "kah-SEE-hahn",
+          "meaning": "Poor thing",
+          "note": "Malaysians often say kesian.",
+          "where": "both"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "name": "Rare words",
+      "items": [
+        {
+          "id": "ms-gotong-royong",
+          "native": "Gotong royong",
+          "say": "GOH-tong ROH-yong",
+          "meaning": "Everyone pitching in",
+          "literal": "Carrying together",
+          "note": "Neighbours or colleagues working together on a shared job.",
+          "where": "both"
+        },
+        {
+          "id": "ms-jayus",
+          "native": "Jayus",
+          "say": "JAH-yoos",
+          "meaning": "So unfunny it's funny",
+          "note": "Slang, for a joke that falls flat.",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-gemas",
+          "native": "Gemas",
+          "say": "guh-MAHS",
+          "meaning": "Cute overload",
+          "note": "The urge to squeeze something adorable. Malaysians say geram.",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-rezeki",
+          "native": "Rezeki",
+          "say": "ruh-ZEH-kee",
+          "meaning": "Your share of luck",
+          "literal": "Sustenance",
+          "note": "Livelihood and good fortune, seen as a gift.",
+          "where": "both"
+        },
+        {
+          "id": "ms-merantau",
+          "native": "Merantau",
+          "say": "muh-RAHN-tow",
+          "meaning": "Leave home to make it",
+          "note": "From Minangkabau custom: young people set out to seek their fortune.",
+          "where": "both"
+        },
+        {
+          "id": "ms-ngabuburit",
+          "native": "Ngabuburit",
+          "say": "ngah-boo-BOO-rit",
+          "meaning": "Waiting for iftar",
+          "note": "From Sundanese: killing time before breaking the fast in Ramadan.",
+          "where": "ID",
+          "locale": "id-ID"
+        },
+        {
+          "id": "ms-malu",
+          "native": "Malu",
+          "say": "MAH-loo",
+          "meaning": "Shy, ashamed, modest",
+          "note": "A mix of shyness, shame and modesty that shapes how people act in a group.",
+          "where": "both"
+        },
+        {
+          "id": "ms-kiasu",
+          "native": "Kiasu",
+          "say": "kee-AH-soo",
+          "meaning": "Scared of losing out",
+          "note": "Also Singapore. From Hokkien.",
+          "where": "MY"
+        }
+      ]
+    }
+  ]
+}

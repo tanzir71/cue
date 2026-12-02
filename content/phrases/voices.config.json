@@ -1,0 +1,43 @@
+{
+  "_readme": "Claude Code fills `cli` from the Speechify CLI's --help, then sets configured to true. Every language uses the owner's cloned voice (@cloned). Its ID goes in voices.local.json (gitignored) or the CUE_CLONED_VOICE_ID environment variable, never in this file. Never put an API key here. See docs/phrases/README.md. Items can override the locale (the Malay & Indonesian pack voices Indonesia-only items with id-ID).",
+  "configured": false,
+  "cli": {
+    "command": "speechify",
+    "args": [
+      "FILL-FROM-HELP",
+      "{textFile}",
+      "{voice}",
+      "{model}",
+      "{locale}",
+      "{out}"
+    ],
+    "textVia": "file",
+    "shell": false
+  },
+  "model": "simba-3.5",
+  "format": "mp3",
+  "outDir": "public/phrases",
+  "delayMs": 300,
+  "languages": {
+    "ar": {
+      "locale": "ar-AE",
+      "voice": "@cloned"
+    },
+    "fr": {
+      "locale": "fr-FR",
+      "voice": "@cloned"
+    },
+    "es": {
+      "locale": "es-ES",
+      "voice": "@cloned"
+    },
+    "zh": {
+      "locale": "zh-CN",
+      "voice": "@cloned"
+    },
+    "ms": {
+      "locale": "ms-MY",
+      "voice": "@cloned"
+    }
+  }
+}

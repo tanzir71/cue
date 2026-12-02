@@ -1,0 +1,262 @@
+{
+  "lang": "es",
+  "name": "Spanish",
+  "endonym": "Español",
+  "dir": "ltr",
+  "script": "Latin",
+  "order": 3,
+  "variety": "Spanish. Respellings follow Latin American pronunciation, which Spain also understands",
+  "sayLabel": "Sounds like",
+  "meaningLanguage": "en",
+  "reviewed": false,
+  "categories": [
+    {
+      "id": "idioms",
+      "name": "Idioms",
+      "items": [
+        {
+          "id": "es-pilas",
+          "native": "Ponerse las pilas",
+          "say": "poh-NER-seh lahs PEE-lahs",
+          "meaning": "Get your act together",
+          "literal": "Put your batteries in"
+        },
+        {
+          "id": "es-tomar-el-pelo",
+          "native": "Tomar el pelo",
+          "say": "toh-MAR el PEH-loh",
+          "meaning": "Pull someone's leg",
+          "literal": "To take the hair"
+        },
+        {
+          "id": "es-nubes",
+          "native": "Estar en las nubes",
+          "say": "es-TAR en lahs NOO-behs",
+          "meaning": "Daydreaming",
+          "literal": "To be in the clouds"
+        },
+        {
+          "id": "es-pan-comido",
+          "native": "Ser pan comido",
+          "say": "ser pahn koh-MEE-doh",
+          "meaning": "A piece of cake",
+          "literal": "To be eaten bread"
+        },
+        {
+          "id": "es-meter-la-pata",
+          "native": "Meter la pata",
+          "say": "meh-TER lah PAH-tah",
+          "meaning": "Put your foot in it",
+          "literal": "To put your paw in"
+        },
+        {
+          "id": "es-media-naranja",
+          "native": "Mi media naranja",
+          "say": "mee MEH-dyah nah-RAHN-hah",
+          "meaning": "My better half",
+          "literal": "My half orange"
+        },
+        {
+          "id": "es-pelos-en-la-lengua",
+          "native": "No tener pelos en la lengua",
+          "say": "noh teh-NER PEH-lohs en lah LEN-gwah",
+          "meaning": "Not mince words",
+          "literal": "To have no hairs on your tongue"
+        },
+        {
+          "id": "es-ranas",
+          "native": "Cuando las ranas críen pelo",
+          "say": "KWAN-doh lahs RAH-nahs KREE-en PEH-loh",
+          "meaning": "When pigs fly",
+          "literal": "When frogs grow hair"
+        }
+      ]
+    },
+    {
+      "id": "proverbs",
+      "name": "Proverbs",
+      "items": [
+        {
+          "id": "es-madruga",
+          "native": "A quien madruga, Dios le ayuda",
+          "say": "ah kyen mah-DROO-gah, DYOS leh ah-YOO-dah",
+          "meaning": "The early bird wins",
+          "literal": "God helps those who get up early"
+        },
+        {
+          "id": "es-boca-cerrada",
+          "native": "En boca cerrada no entran moscas",
+          "say": "en BOH-kah seh-RRAH-dah noh EN-trahn MOS-kahs",
+          "meaning": "Silence is safer",
+          "literal": "Flies don't get into a closed mouth"
+        },
+        {
+          "id": "es-no-hay-mal",
+          "native": "No hay mal que por bien no venga",
+          "say": "noh eye MAHL keh por BYEN noh BEN-gah",
+          "meaning": "Good comes from bad",
+          "literal": "No bad thing comes without some good"
+        },
+        {
+          "id": "es-perro-ladrador",
+          "native": "Perro ladrador, poco mordedor",
+          "say": "PEH-rroh lah-drah-DOR, POH-koh mor-deh-DOR",
+          "meaning": "All bark, no bite",
+          "literal": "A barking dog rarely bites"
+        },
+        {
+          "id": "es-dicho-hecho",
+          "native": "Del dicho al hecho hay mucho trecho",
+          "say": "del DEE-choh al EH-choh eye MOO-choh TREH-choh",
+          "meaning": "Easier said than done",
+          "literal": "From saying to doing is a long way"
+        },
+        {
+          "id": "es-mal-tiempo",
+          "native": "Al mal tiempo, buena cara",
+          "say": "al mahl TYEM-poh, BWEH-nah KAH-rah",
+          "meaning": "Keep smiling through",
+          "literal": "To bad weather, a good face"
+        },
+        {
+          "id": "es-poco-a-poco",
+          "native": "Poco a poco se va lejos",
+          "say": "POH-koh ah POH-koh seh bah LEH-hohs",
+          "meaning": "Slow and steady",
+          "literal": "Little by little you go far"
+        },
+        {
+          "id": "es-donde-fueres",
+          "native": "Donde fueres, haz lo que vieres",
+          "say": "DOHN-deh FWEH-res, ahs loh keh BYEH-res",
+          "meaning": "When in Rome…",
+          "literal": "Wherever you go, do what you see"
+        }
+      ]
+    },
+    {
+      "id": "reactions",
+      "name": "Reactions",
+      "items": [
+        {
+          "id": "es-que-guay",
+          "native": "¡Qué guay!",
+          "say": "keh GWYE",
+          "meaning": "So cool! (Spain)",
+          "note": "Spain."
+        },
+        {
+          "id": "es-que-chido",
+          "native": "¡Qué chido!",
+          "say": "keh CHEE-doh",
+          "meaning": "So cool! (Mexico)",
+          "note": "Mexico."
+        },
+        {
+          "id": "es-anda-ya",
+          "native": "¡Anda ya!",
+          "say": "AHN-dah YAH",
+          "meaning": "No way!",
+          "literal": "Walk already!"
+        },
+        {
+          "id": "es-madre-mia",
+          "native": "¡Madre mía!",
+          "say": "MAH-dreh MEE-ah",
+          "meaning": "Oh my goodness!",
+          "literal": "My mother!"
+        },
+        {
+          "id": "es-que-fuerte",
+          "native": "¡Qué fuerte!",
+          "say": "keh FWER-teh",
+          "meaning": "That's wild!",
+          "literal": "How strong!"
+        },
+        {
+          "id": "es-ni-de-broma",
+          "native": "¡Ni de broma!",
+          "say": "nee deh BROH-mah",
+          "meaning": "Not a chance",
+          "literal": "Not even as a joke"
+        },
+        {
+          "id": "es-me-da-igual",
+          "native": "Me da igual",
+          "say": "meh dah ee-GWAHL",
+          "meaning": "I don't mind",
+          "literal": "It gives me equal"
+        },
+        {
+          "id": "es-que-crack",
+          "native": "¡Qué crack!",
+          "say": "keh KRAHK",
+          "meaning": "What a legend!",
+          "note": "Slang, from football."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "name": "Rare words",
+      "items": [
+        {
+          "id": "es-sobremesa",
+          "native": "Sobremesa",
+          "say": "soh-breh-MEH-sah",
+          "meaning": "Lingering after a meal",
+          "note": "The time spent talking at the table after eating."
+        },
+        {
+          "id": "es-ojala",
+          "native": "Ojalá",
+          "say": "oh-hah-LAH",
+          "meaning": "If only, hopefully",
+          "note": "From the Arabic law sha' Allah, if God wills."
+        },
+        {
+          "id": "es-estrenar",
+          "native": "Estrenar",
+          "say": "es-treh-NAR",
+          "meaning": "Use for the first time",
+          "note": "To wear or use something new for the very first time."
+        },
+        {
+          "id": "es-madrugar",
+          "native": "Madrugar",
+          "say": "mah-droo-GAR",
+          "meaning": "Get up at dawn",
+          "note": "One verb for getting up very early."
+        },
+        {
+          "id": "es-friolero",
+          "native": "Friolero",
+          "say": "free-oh-LEH-roh",
+          "meaning": "Always cold",
+          "note": "Someone who feels the cold easily. Friolera for a woman."
+        },
+        {
+          "id": "es-merendar",
+          "native": "Merendar",
+          "say": "meh-ren-DAR",
+          "meaning": "Afternoon snack time",
+          "note": "To have the light meal between lunch and a late dinner."
+        },
+        {
+          "id": "es-anteayer",
+          "native": "Anteayer",
+          "say": "ahn-teh-ah-YER",
+          "meaning": "Day before yesterday",
+          "note": "English needs four words for it."
+        },
+        {
+          "id": "es-empalagoso",
+          "native": "Empalagoso",
+          "say": "em-pah-lah-GOH-soh",
+          "meaning": "Sickly sweet",
+          "note": "Food so sweet it's too much, or a person who is."
+        }
+      ]
+    }
+  ]
+}

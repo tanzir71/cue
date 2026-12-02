@@ -1,0 +1,282 @@
+{
+  "lang": "ar",
+  "name": "Arabic",
+  "endonym": "العربية",
+  "dir": "rtl",
+  "script": "Arabic",
+  "order": 1,
+  "variety": "Modern Standard Arabic and well-known spoken expressions; the note names the region when a phrase is regional",
+  "sayLabel": "Romanised",
+  "meaningLanguage": "en",
+  "reviewed": false,
+  "categories": [
+    {
+      "id": "idioms",
+      "name": "Idioms",
+      "items": [
+        {
+          "id": "ar-ala-rasi",
+          "native": "على راسي",
+          "say": "'ala rasi",
+          "meaning": "With pleasure",
+          "literal": "On my head",
+          "note": "Said when you are glad to do what someone asks."
+        },
+        {
+          "id": "ar-min-uyuni",
+          "native": "من عيوني",
+          "say": "min 'uyuni",
+          "meaning": "Anything for you",
+          "literal": "From my eyes"
+        },
+        {
+          "id": "ar-yatik-alafye",
+          "native": "يعطيك العافية",
+          "say": "ya'tik il-'afye",
+          "meaning": "More power to you",
+          "literal": "May you be given strength",
+          "note": "Levantine. Said to someone who is working or has just finished a job."
+        },
+        {
+          "id": "ar-tislam-idak",
+          "native": "تسلم إيدك",
+          "say": "tislam idak",
+          "meaning": "Thanks, well made",
+          "literal": "Bless your hand",
+          "note": "Said to a man. To a woman: tislam idik."
+        },
+        {
+          "id": "ar-dammak-khafif",
+          "native": "دمك خفيف",
+          "say": "dammak khafif",
+          "meaning": "You're so funny",
+          "literal": "Your blood is light",
+          "note": "To a woman: dammik khafif."
+        },
+        {
+          "id": "ar-fil-mishmish",
+          "native": "في المشمش",
+          "say": "fil-mishmish",
+          "meaning": "When pigs fly",
+          "literal": "In apricot season",
+          "note": "Egyptian and Levantine. Apricot season is famously short."
+        },
+        {
+          "id": "ar-wala-yhimmak",
+          "native": "ولا يهمك",
+          "say": "wala yhimmak",
+          "meaning": "Don't worry about it",
+          "literal": "Let it not trouble you",
+          "note": "To a woman: wala yhimmik."
+        },
+        {
+          "id": "ar-ala-ahar-min-aljamr",
+          "native": "على أحر من الجمر",
+          "say": "'ala ahar min al-jamr",
+          "meaning": "Can't wait",
+          "literal": "On hotter than embers"
+        }
+      ]
+    },
+    {
+      "id": "proverbs",
+      "name": "Proverbs",
+      "items": [
+        {
+          "id": "ar-asal-basal",
+          "native": "يوم عسل ويوم بصل",
+          "say": "yom 'asal w yom basal",
+          "meaning": "Life has ups and downs",
+          "literal": "A day of honey, a day of onions"
+        },
+        {
+          "id": "ar-lihafak",
+          "native": "على قد لحافك مد رجليك",
+          "say": "'ala 'add lihafak midd rijlek",
+          "meaning": "Live within your means",
+          "literal": "Stretch your legs only as far as your blanket"
+        },
+        {
+          "id": "ar-jar-qabl-dar",
+          "native": "الجار قبل الدار",
+          "say": "al-jar qabl ad-dar",
+          "meaning": "Neighbours come first",
+          "literal": "The neighbour before the house"
+        },
+        {
+          "id": "ar-takhira-khira",
+          "native": "كل تأخيرة فيها خيرة",
+          "say": "kull ta'khira fiha khira",
+          "meaning": "Delays can be good",
+          "literal": "Every delay holds some good"
+        },
+        {
+          "id": "ar-ird-ghazal",
+          "native": "القرد في عين أمه غزال",
+          "say": "il-'ird fi 'ein ummuh ghazal",
+          "meaning": "Love is blind",
+          "literal": "To his mother, a monkey is a gazelle"
+        },
+        {
+          "id": "ar-khayr-alkalam",
+          "native": "خير الكلام ما قل ودل",
+          "say": "khayr al-kalam ma qalla wa dall",
+          "meaning": "Say less, mean more",
+          "literal": "The best words are few and to the point"
+        },
+        {
+          "id": "ar-sabr-miftah",
+          "native": "الصبر مفتاح الفرج",
+          "say": "as-sabr miftah al-faraj",
+          "meaning": "Patience pays off",
+          "literal": "Patience is the key to relief"
+        },
+        {
+          "id": "ar-ibid-an-alsharr",
+          "native": "ابعد عن الشر وغنيله",
+          "say": "ib'id 'an ish-sharr w ghannilu",
+          "meaning": "Steer clear of trouble",
+          "literal": "Keep away from trouble and sing to it",
+          "note": "Egyptian."
+        }
+      ]
+    },
+    {
+      "id": "reactions",
+      "name": "Reactions",
+      "items": [
+        {
+          "id": "ar-ya-salam",
+          "native": "يا سلام",
+          "say": "ya salam",
+          "meaning": "How lovely!",
+          "literal": "Oh, peace"
+        },
+        {
+          "id": "ar-miyye-miyye",
+          "native": "مية مية",
+          "say": "miyye miyye",
+          "meaning": "Spot on",
+          "literal": "Hundred hundred",
+          "note": "Levantine and Egyptian."
+        },
+        {
+          "id": "ar-yikhrib-baytak",
+          "native": "يخرب بيتك",
+          "say": "yikhrib baytak",
+          "meaning": "You rascal!",
+          "literal": "May your house be ruined",
+          "note": "Affectionate, between friends, in surprise or admiration."
+        },
+        {
+          "id": "ar-mashallah",
+          "native": "ما شاء الله",
+          "say": "ma sha' Allah",
+          "meaning": "So impressive",
+          "literal": "What God has willed",
+          "note": "Said to admire something and wish it well."
+        },
+        {
+          "id": "ar-ya-haram",
+          "native": "يا حرام",
+          "say": "ya haram",
+          "meaning": "Oh, poor thing",
+          "literal": "Oh, what a sin"
+        },
+        {
+          "id": "ar-yalla-beena",
+          "native": "يلا بينا",
+          "say": "yalla beena",
+          "meaning": "Let's go!",
+          "literal": "Come on, with us",
+          "note": "Egyptian."
+        },
+        {
+          "id": "ar-wallah",
+          "native": "والله؟",
+          "say": "wallah?",
+          "meaning": "Seriously?",
+          "literal": "By God?",
+          "note": "Asked in surprise."
+        },
+        {
+          "id": "ar-ya-satir",
+          "native": "يا ساتر",
+          "say": "ya satir",
+          "meaning": "Oh my goodness!",
+          "literal": "O Protector",
+          "note": "Said when something is alarming or shocking."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "name": "Rare words",
+      "items": [
+        {
+          "id": "ar-tarab",
+          "native": "طرب",
+          "say": "tarab",
+          "meaning": "Rapture from music",
+          "note": "The deep emotional high of great music, shared by singer and listeners."
+        },
+        {
+          "id": "ar-tuburni",
+          "native": "تقبرني",
+          "say": "tu'burni",
+          "meaning": "I love you to bits",
+          "literal": "May you bury me",
+          "note": "Levantine. I hope to go before you, because I couldn't live without you."
+        },
+        {
+          "id": "ar-ghurba",
+          "native": "غربة",
+          "say": "ghurba",
+          "meaning": "Life far from home",
+          "literal": "Estrangement",
+          "note": "The loneliness of living away from your homeland."
+        },
+        {
+          "id": "ar-firasa",
+          "native": "فراسة",
+          "say": "firasa",
+          "meaning": "Reading people",
+          "literal": "Insight",
+          "note": "The knack of judging someone's character at a glance."
+        },
+        {
+          "id": "ar-nafas",
+          "native": "نَفَس",
+          "say": "nafas",
+          "meaning": "A cook's touch",
+          "literal": "Breath",
+          "note": "The personal touch that makes someone's cooking taste like theirs."
+        },
+        {
+          "id": "ar-wanas",
+          "native": "ونس",
+          "say": "wanas",
+          "meaning": "Cosy company",
+          "literal": "Companionship",
+          "note": "The comfort of simply having someone around. Egyptian and Sudanese."
+        },
+        {
+          "id": "ar-nakhwa",
+          "native": "نخوة",
+          "say": "nakhwa",
+          "meaning": "Rushing to help",
+          "literal": "Gallantry",
+          "note": "The honour-bound urge to step in when someone needs help."
+        },
+        {
+          "id": "ar-ya-reet",
+          "native": "يا ريت",
+          "say": "ya reet",
+          "meaning": "If only…",
+          "literal": "Oh, would that",
+          "note": "A wish, often for something that can't happen."
+        }
+      ]
+    }
+  ]
+}

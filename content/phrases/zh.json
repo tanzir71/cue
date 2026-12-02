@@ -1,0 +1,275 @@
+{
+  "lang": "zh",
+  "name": "Chinese",
+  "endonym": "中文",
+  "dir": "ltr",
+  "script": "Han",
+  "order": 4,
+  "variety": "Mandarin Chinese, simplified characters",
+  "sayLabel": "Pinyin",
+  "meaningLanguage": "en",
+  "reviewed": false,
+  "categories": [
+    {
+      "id": "idioms",
+      "name": "Idioms",
+      "items": [
+        {
+          "id": "zh-mamahuhu",
+          "native": "马马虎虎",
+          "say": "mǎmǎhūhū",
+          "meaning": "So-so, sloppy",
+          "literal": "Horse horse tiger tiger"
+        },
+        {
+          "id": "zh-duiniutanqin",
+          "native": "对牛弹琴",
+          "say": "duì niú tán qín",
+          "meaning": "Wasted on them",
+          "literal": "Playing the lute to a cow"
+        },
+        {
+          "id": "zh-huashetianzu",
+          "native": "画蛇添足",
+          "say": "huà shé tiān zú",
+          "meaning": "Overdoing it",
+          "literal": "Drawing legs on a snake"
+        },
+        {
+          "id": "zh-yijianshuangdiao",
+          "native": "一箭双雕",
+          "say": "yí jiàn shuāng diāo",
+          "meaning": "Two birds, one stone",
+          "literal": "One arrow, two eagles"
+        },
+        {
+          "id": "zh-jingdizhiwa",
+          "native": "井底之蛙",
+          "say": "jǐng dǐ zhī wā",
+          "meaning": "A narrow view",
+          "literal": "A frog at the bottom of a well"
+        },
+        {
+          "id": "zh-shouzhudaitu",
+          "native": "守株待兔",
+          "say": "shǒu zhū dài tù",
+          "meaning": "Waiting for luck",
+          "literal": "Guarding a stump for a rabbit"
+        },
+        {
+          "id": "zh-renshanrenhai",
+          "native": "人山人海",
+          "say": "rén shān rén hǎi",
+          "meaning": "Huge crowds",
+          "literal": "People mountain, people sea"
+        },
+        {
+          "id": "zh-taiyang-xibian",
+          "native": "太阳从西边出来",
+          "say": "tàiyáng cóng xībian chūlái",
+          "meaning": "When pigs fly",
+          "literal": "When the sun rises in the west"
+        }
+      ]
+    },
+    {
+      "id": "proverbs",
+      "name": "Proverbs",
+      "items": [
+        {
+          "id": "zh-qianli-zhixing",
+          "native": "千里之行，始于足下",
+          "say": "qiān lǐ zhī xíng, shǐ yú zú xià",
+          "meaning": "Start with one step",
+          "literal": "A thousand-mile journey begins under your feet"
+        },
+        {
+          "id": "zh-sange-choupijiang",
+          "native": "三个臭皮匠，顶个诸葛亮",
+          "say": "sān gè chòu píjiang, dǐng gè Zhūgě Liàng",
+          "meaning": "Many heads beat one",
+          "literal": "Three cobblers match one Zhuge Liang",
+          "note": "Zhuge Liang was a famous strategist."
+        },
+        {
+          "id": "zh-saiweng-shima",
+          "native": "塞翁失马，焉知非福",
+          "say": "sài wēng shī mǎ, yān zhī fēi fú",
+          "meaning": "A loss can be luck",
+          "literal": "The old man lost his horse; who knows it isn't luck?"
+        },
+        {
+          "id": "zh-baiwen-buru-yijian",
+          "native": "百闻不如一见",
+          "say": "bǎi wén bù rú yí jiàn",
+          "meaning": "Seeing is believing",
+          "literal": "Hearing a hundred times is not as good as seeing once"
+        },
+        {
+          "id": "zh-shunengshengqiao",
+          "native": "熟能生巧",
+          "say": "shú néng shēng qiǎo",
+          "meaning": "Practice makes perfect",
+          "literal": "Familiarity breeds skill"
+        },
+        {
+          "id": "zh-xuewuzhijing",
+          "native": "学无止境",
+          "say": "xué wú zhǐ jìng",
+          "meaning": "Never stop learning",
+          "literal": "Learning has no end"
+        },
+        {
+          "id": "zh-zhiji-zhibi",
+          "native": "知己知彼，百战不殆",
+          "say": "zhī jǐ zhī bǐ, bǎi zhàn bú dài",
+          "meaning": "Know them, know you",
+          "literal": "Know yourself and the enemy, and you will not lose",
+          "note": "From Sun Tzu, The Art of War."
+        },
+        {
+          "id": "zh-jisuobuyu",
+          "native": "己所不欲，勿施于人",
+          "say": "jǐ suǒ bú yù, wù shī yú rén",
+          "meaning": "Treat others well",
+          "literal": "Don't do to others what you don't want yourself",
+          "note": "From Confucius."
+        }
+      ]
+    },
+    {
+      "id": "reactions",
+      "name": "Reactions",
+      "items": [
+        {
+          "id": "zh-wodetian",
+          "native": "我的天",
+          "say": "wǒ de tiān",
+          "meaning": "Oh my god",
+          "literal": "My heaven"
+        },
+        {
+          "id": "zh-tainiule",
+          "native": "太牛了",
+          "say": "tài niú le",
+          "meaning": "That's awesome",
+          "literal": "Too cow",
+          "note": "Slang. 牛 (cow) means amazing."
+        },
+        {
+          "id": "zh-666",
+          "native": "666",
+          "say": "liù liù liù",
+          "meaning": "Nailed it!",
+          "note": "Gamer slang: 六 (six) sounds like 溜, smooth."
+        },
+        {
+          "id": "zh-jiayou",
+          "native": "加油",
+          "say": "jiāyóu",
+          "meaning": "You've got this",
+          "literal": "Add oil",
+          "note": "Used to cheer someone on."
+        },
+        {
+          "id": "zh-wuyu",
+          "native": "无语",
+          "say": "wúyǔ",
+          "meaning": "Speechless",
+          "literal": "No words",
+          "note": "Usually in mild annoyance."
+        },
+        {
+          "id": "zh-aiya",
+          "native": "哎呀",
+          "say": "āiyā",
+          "meaning": "Oh dear!",
+          "note": "Surprise or mild dismay."
+        },
+        {
+          "id": "zh-dianzan",
+          "native": "点赞",
+          "say": "diǎn zàn",
+          "meaning": "Big thumbs up",
+          "literal": "Click like"
+        },
+        {
+          "id": "zh-chigua",
+          "native": "吃瓜",
+          "say": "chī guā",
+          "meaning": "Watching the drama",
+          "literal": "Eating melon",
+          "note": "Online slang for watching gossip unfold."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "name": "Rare words",
+      "items": [
+        {
+          "id": "zh-yuanfen",
+          "native": "缘分",
+          "say": "yuánfèn",
+          "meaning": "Fated connection",
+          "note": "The destiny that brings people together."
+        },
+        {
+          "id": "zh-mianzi",
+          "native": "面子",
+          "say": "miànzi",
+          "meaning": "Face, standing",
+          "literal": "Face",
+          "note": "Your reputation and dignity in others' eyes."
+        },
+        {
+          "id": "zh-guanxi",
+          "native": "关系",
+          "say": "guānxi",
+          "meaning": "Connections",
+          "literal": "Relationships",
+          "note": "The network of trust and favours that gets things done."
+        },
+        {
+          "id": "zh-renao",
+          "native": "热闹",
+          "say": "rènao",
+          "meaning": "Lively bustle",
+          "literal": "Hot and noisy",
+          "note": "The happy buzz of a busy, festive place."
+        },
+        {
+          "id": "zh-sajiao",
+          "native": "撒娇",
+          "say": "sājiāo",
+          "meaning": "Playful pouting",
+          "note": "Acting cute and sulky to get your way."
+        },
+        {
+          "id": "zh-xiaoquexing",
+          "native": "小确幸",
+          "say": "xiǎo què xìng",
+          "meaning": "A small, sure joy",
+          "literal": "Small certain happiness",
+          "note": "From Haruki Murakami: a tiny everyday pleasure."
+        },
+        {
+          "id": "zh-shanzhai",
+          "native": "山寨",
+          "say": "shānzhài",
+          "meaning": "Knock-off",
+          "literal": "Mountain village",
+          "note": "A cheeky copy of a famous brand."
+        },
+        {
+          "id": "zh-zhai",
+          "native": "宅",
+          "say": "zhái",
+          "meaning": "Homebody",
+          "literal": "House",
+          "note": "Someone happiest staying in."
+        }
+      ]
+    }
+  ]
+}

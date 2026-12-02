@@ -1,0 +1,266 @@
+{
+  "lang": "fr",
+  "name": "French",
+  "endonym": "Français",
+  "dir": "ltr",
+  "script": "Latin",
+  "order": 2,
+  "variety": "French (France)",
+  "sayLabel": "Sounds like",
+  "meaningLanguage": "en",
+  "reviewed": false,
+  "categories": [
+    {
+      "id": "idioms",
+      "name": "Idioms",
+      "items": [
+        {
+          "id": "fr-moutons",
+          "native": "Revenons à nos moutons",
+          "say": "ruh-vuh-NOHN ah noh moo-TOHN",
+          "meaning": "Back to the topic",
+          "literal": "Let's get back to our sheep"
+        },
+        {
+          "id": "fr-grain-de-sel",
+          "native": "Mettre son grain de sel",
+          "say": "MET-ruh sohn GRAN duh SEL",
+          "meaning": "Add your two cents",
+          "literal": "Add your grain of salt"
+        },
+        {
+          "id": "fr-flemme",
+          "native": "Avoir la flemme",
+          "say": "ah-VWAHR lah FLEM",
+          "meaning": "Can't be bothered",
+          "literal": "To have the laziness"
+        },
+        {
+          "id": "fr-lapin",
+          "native": "Poser un lapin",
+          "say": "poh-ZAY uhn lah-PAN",
+          "meaning": "Stand someone up",
+          "literal": "To put down a rabbit"
+        },
+        {
+          "id": "fr-carottes",
+          "native": "Les carottes sont cuites",
+          "say": "lay kah-ROT sohn KWEET",
+          "meaning": "It's a lost cause",
+          "literal": "The carrots are cooked"
+        },
+        {
+          "id": "fr-peche",
+          "native": "Avoir la pêche",
+          "say": "ah-VWAHR lah PESH",
+          "meaning": "Full of energy",
+          "literal": "To have the peach"
+        },
+        {
+          "id": "fr-poules",
+          "native": "Quand les poules auront des dents",
+          "say": "kahn lay POOL oh-ROHN day DAHN",
+          "meaning": "When pigs fly",
+          "literal": "When hens have teeth"
+        },
+        {
+          "id": "fr-cafard",
+          "native": "Avoir le cafard",
+          "say": "ah-VWAHR luh kah-FAR",
+          "meaning": "Feeling down",
+          "literal": "To have the cockroach"
+        }
+      ]
+    },
+    {
+      "id": "proverbs",
+      "name": "Proverbs",
+      "items": [
+        {
+          "id": "fr-petit-a-petit",
+          "native": "Petit à petit, l’oiseau fait son nid",
+          "say": "puh-TEE tah puh-TEE, lwah-ZOH fay sohn NEE",
+          "meaning": "Step by step",
+          "literal": "Little by little, the bird builds its nest"
+        },
+        {
+          "id": "fr-chasse",
+          "native": "Qui va à la chasse perd sa place",
+          "say": "kee VAH ah lah SHAHS pehr sah PLAHS",
+          "meaning": "Leave it, lose it",
+          "literal": "Who goes hunting loses their place"
+        },
+        {
+          "id": "fr-chat-echaude",
+          "native": "Chat échaudé craint l’eau froide",
+          "say": "shah ay-shoh-DAY kran loh FRWAHD",
+          "meaning": "Once bitten, twice shy",
+          "literal": "A scalded cat fears cold water"
+        },
+        {
+          "id": "fr-habit-moine",
+          "native": "L’habit ne fait pas le moine",
+          "say": "lah-BEE nuh fay pah luh MWAHN",
+          "meaning": "Looks can deceive",
+          "literal": "The habit doesn't make the monk"
+        },
+        {
+          "id": "fr-paris-un-jour",
+          "native": "Paris ne s’est pas fait en un jour",
+          "say": "pah-REE nuh say pah fay ahn uhn ZHOOR",
+          "meaning": "Good things take time",
+          "literal": "Paris wasn't built in a day"
+        },
+        {
+          "id": "fr-loin-des-yeux",
+          "native": "Loin des yeux, loin du cœur",
+          "say": "lwan dayz YUH, lwan dew KUHR",
+          "meaning": "Far away, forgotten",
+          "literal": "Far from the eyes, far from the heart"
+        },
+        {
+          "id": "fr-ventre-affame",
+          "native": "Ventre affamé n’a point d’oreilles",
+          "say": "VAHN-truh ah-fah-MAY nah pwan doh-RAY",
+          "meaning": "Hunger doesn't listen",
+          "literal": "A hungry belly has no ears",
+          "note": "Handy just before a lunch meeting."
+        },
+        {
+          "id": "fr-qui-se-ressemble",
+          "native": "Qui se ressemble s’assemble",
+          "say": "kee suh ruh-SAHM-bluh sah-SAHM-bluh",
+          "meaning": "Birds of a feather",
+          "literal": "Those who are alike gather"
+        }
+      ]
+    },
+    {
+      "id": "reactions",
+      "name": "Reactions",
+      "items": [
+        {
+          "id": "fr-bof",
+          "native": "Bof",
+          "say": "BOHF",
+          "meaning": "Meh",
+          "note": "The French shrug, in one word."
+        },
+        {
+          "id": "fr-chiche",
+          "native": "Chiche !",
+          "say": "SHEESH",
+          "meaning": "I dare you!",
+          "note": "Also: bet you won't!"
+        },
+        {
+          "id": "fr-la-classe",
+          "native": "La classe !",
+          "say": "lah KLAHS",
+          "meaning": "So classy!",
+          "literal": "The class!"
+        },
+        {
+          "id": "fr-ca-dechire",
+          "native": "Ça déchire !",
+          "say": "sah day-SHEER",
+          "meaning": "That rocks!",
+          "literal": "That tears!"
+        },
+        {
+          "id": "fr-nimporte-quoi",
+          "native": "N’importe quoi !",
+          "say": "nan-port KWAH",
+          "meaning": "Nonsense!",
+          "literal": "Anything at all!"
+        },
+        {
+          "id": "fr-mon-oeil",
+          "native": "Mon œil !",
+          "say": "mohn NUHY",
+          "meaning": "Yeah, right!",
+          "literal": "My eye!"
+        },
+        {
+          "id": "fr-le-pied",
+          "native": "C’est le pied !",
+          "say": "say luh PYAY",
+          "meaning": "It's awesome!",
+          "literal": "It's the foot!"
+        },
+        {
+          "id": "fr-zut-alors",
+          "native": "Zut alors !",
+          "say": "zewt ah-LOR",
+          "meaning": "Darn it!",
+          "note": "A polite way to swear."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "name": "Rare words",
+      "items": [
+        {
+          "id": "fr-depaysement",
+          "native": "Dépaysement",
+          "say": "day-pay-eez-MAHN",
+          "meaning": "Out-of-place feeling",
+          "literal": "Un-countrying",
+          "note": "The disorientation, often pleasant, of being somewhere foreign."
+        },
+        {
+          "id": "fr-flaner",
+          "native": "Flâner",
+          "say": "flah-NAY",
+          "meaning": "Stroll with no aim",
+          "note": "To wander a city just to enjoy it."
+        },
+        {
+          "id": "fr-retrouvailles",
+          "native": "Retrouvailles",
+          "say": "ruh-troo-VYE",
+          "meaning": "Joy of reuniting",
+          "note": "The happiness of meeting someone again after a long time."
+        },
+        {
+          "id": "fr-esprit-escalier",
+          "native": "L’esprit de l’escalier",
+          "say": "les-PREE duh les-kahl-YAY",
+          "meaning": "Too-late comeback",
+          "literal": "Staircase wit",
+          "note": "Thinking of the perfect reply only after you've left."
+        },
+        {
+          "id": "fr-sillage",
+          "native": "Sillage",
+          "say": "see-YAHZH",
+          "meaning": "Scent trail",
+          "literal": "Wake (of a ship)",
+          "note": "The trail of perfume someone leaves as they pass."
+        },
+        {
+          "id": "fr-empechement",
+          "native": "Empêchement",
+          "say": "ahn-pesh-MAHN",
+          "meaning": "Last-minute snag",
+          "note": "Something unexpected that stops you from coming."
+        },
+        {
+          "id": "fr-ras-le-bol",
+          "native": "Ras-le-bol",
+          "say": "rahl-BOL",
+          "meaning": "Fed up",
+          "literal": "Bowl full to the brim"
+        },
+        {
+          "id": "fr-terroir",
+          "native": "Terroir",
+          "say": "tehr-WAHR",
+          "meaning": "Taste of a place",
+          "note": "How soil, climate and craft shape food and wine."
+        }
+      ]
+    }
+  ]
+}
