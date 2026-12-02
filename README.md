@@ -38,6 +38,7 @@ npm run build        # BASE_PATH defaults to /cue/
 npm run shots        # screenshots of the built site in .shots/ (needs: npx playwright install chromium)
 npm run extension    # the call extension: dist-extension/ and release/cue-extension-<version>.zip
 npm run voices       # phrase voices, see docs/phrases/README.md
+npm run voices:cuts  # cut the extra sound after a phrase clip (needs ffmpeg); --scan lists candidates
 node scripts/fonts.mjs   # regenerate src/styles/fonts.css after a font package update
 node scripts/icons.mjs   # regenerate the app icons in public/icons/ from public/favicon.svg
 ```

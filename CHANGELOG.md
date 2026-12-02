@@ -1,5 +1,13 @@
 # Changelog
 
+## Fix: phrase clips (2026-12-02)
+
+- 57 phrase clips ran on after the phrase: a pause, then a burst of unrelated syllables, mostly after short Arabic phrases. Each is now cut just after the phrase, with no re-encode. Real two-part proverbs keep both halves.
+- `content/phrases/voices.cuts.json` lists the cuts; `npm run voices:cuts` applies them and `--scan` finds new ones. `npm run voices` applies them too.
+- Tak apa lah lost a word in synthesis; it's now generated from "Tak apa, lah." (a `tts` field; the phrase is unchanged).
+- Clip URLs carry a version from `index.json`, so the browser fetches the fixed clips instead of serving cached ones.
+- A new version of the site now takes effect when the console is opened or reloaded, before anything is pressed. Before, it waited until every Cue tab was closed. It still never reloads a console that's in use.
+
 ## M6: call extension (2026-12-02)
 
 - Spike: bridge A (WebRTC loopback between the console tab and the meeting page) chosen; about 50 ms added to audio, 1280 × 720 video, recovers from a console reload in about 2 s.
