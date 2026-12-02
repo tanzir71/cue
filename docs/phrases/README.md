@@ -84,9 +84,9 @@ Speechify's `simba-3.5` model lets a workspace's cloned voices speak all of its 
 - A voice keeps the accent of the recording it was cloned from, so the owner's clone will speak every pack with the owner's own accent. That is expected. The listening check (step 5) is where the owner decides whether it works, especially for Chinese tones.
 - The language must be passed on every call, because without it the voice's own locale decides. The script always passes `{locale}`: the pack's locale, or the item's own `locale` if it has one.
 
-`scripts/voices/generate.mjs` does the work. It reads the packs and `content/phrases/voices.config.json`, runs the CLI once per phrase, and writes:
+`scripts/voices/generate.mjs` does the work. It reads the packs and `content/phrases/voices.config.json`, runs the CLI once per phrase, applies the cuts in `voices.cuts.json` (step 8), and writes:
 - `public/phrases/<lang>/<id>.mp3`
-- `public/phrases/index.json` (which IDs have audio)
+- `public/phrases/index.json` (which IDs have audio, and a version for each clip)
 - `content/phrases/voices.lock.json` (a hash per phrase, so unchanged phrases are skipped on the next run)
 
 The script was tested end to end against a stand-in CLI: dry run, samples, a full run of all 160, a re-run that skips all 160, per-item locales for the Malay and Indonesian pack, a missing voice ID (it refuses rather than falling back), a changed voice ID (it regenerates), and a missing CLI.
@@ -199,6 +199,18 @@ Then commit `public/phrases/**`, `content/phrases/voices.lock.json` and `voices.
 - Edited or added a phrase: run `npm run voices` and only the changed items regenerate.
 - Mispronounced: add a `tts` field to that item, then run `npm run voices -- --id <id>`.
 - The owner re-clones their voice: update `voices.local.json`. Every phrase's hash changes, so `npm run voices` regenerates all 160.
+
+### Step 8: cut the extra sound after a phrase
+
+The model sometimes runs on after the phrase: a pause, then up to a second of unrelated syllables (most often after short Arabic phrases). Making the clip again doesn't help, because Speechify returns the same audio for the same text. So the clip is cut instead.
+
+- `npm run voices:cuts -- --scan` lists the clips where sound (above −45 dBFS, at least 50 ms) follows a pause of 0.3 s or more. Two-part proverbs show up there too (Perro ladrador, poco mordedor), so listen before cutting. A transcription helps: in December 2026 each part was run through Whisper on this computer to tell a real second half (غزال, alors, tebing, 非福) from junk.
+- Add the cut to `content/phrases/voices.cuts.json`: `"<id>": { "from": "<first 16 hex digits of the clip's SHA-256>", "end": <seconds> }`. End it about 0.1 s after the phrase, inside the pause.
+- `npm run voices:cuts` applies the list. It keeps the MP3 frames up to `end` with ffmpeg's stream copy (no re-encode), records `{ from, end }` in `voices.lock.json` and rewrites `index.json`. `npm run voices` does the same after generating. It needs ffmpeg on PATH, or `FFMPEG` set to its path.
+- A clip made again after its cut was chosen no longer matches `from`. It's left alone, and the script says to listen to it and update its entry.
+- `index.json` carries a short hash of every clip under `versions`. The console and the OBS overlay add it to the clip's URL, so a changed clip is fetched again instead of played from the cache.
+
+As of December 2026, 57 clips are cut. One phrase has a `tts` field because the model dropped a word: Tak apa lah is sent as "Tak apa, lah." The phrase, its romanisation and its meaning are unchanged.
 
 Before pushing generated audio to the public repo, the owner confirms that their Speechify plan allows publishing it in a free public app (decision 4 in `docs/decisions.md`).
 

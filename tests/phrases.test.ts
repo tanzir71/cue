@@ -1,4 +1,5 @@
 // Phrase packs (content/phrases/*.json) and the clean-up applied to each clip at decode.
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -111,5 +112,30 @@ describe('phrase clean-up', () => {
   it('leaves a silent clip alone', () => {
     expect(trimBounds(new Float32Array(100), SR)).toEqual({ start: 0, end: 0 });
     expect(normaliseGain(new Float32Array(100))).toBe(1);
+  });
+});
+
+describe('phrase clips', () => {
+  const ROOT = join(__dirname, '..');
+  const read = <T>(path: string) => JSON.parse(readFileSync(join(ROOT, path), 'utf8')) as T;
+  type LockEntry = { lang: string; file: string; cut?: { from: string; end: number } };
+  const lock = read<Record<string, LockEntry>>('content/phrases/voices.lock.json');
+  const cuts = read<Record<string, { from: string; end: number }>>('content/phrases/voices.cuts.json');
+  const index = read<{ phrases: Record<string, string[]>; versions: Record<string, string> }>('public/phrases/index.json');
+
+  it('has every cut in voices.cuts.json applied (npm run voices:cuts)', () => {
+    for (const [id, cut] of Object.entries(cuts)) {
+      expect(cut.end, id).toBeGreaterThan(0.3);
+      expect(lock[id]?.cut, id).toEqual(cut);
+    }
+  });
+
+  it('versions every clip in the index by its file, so caches fetch a changed clip again', () => {
+    const ids = Object.values(index.phrases).flat().sort();
+    expect(Object.keys(index.versions).sort()).toEqual(ids);
+    for (const id of ids) {
+      const sha = createHash('sha256').update(readFileSync(join(ROOT, lock[id]!.file))).digest('hex');
+      expect(index.versions[id], id).toBe(sha.slice(0, 8));
+    }
   });
 });

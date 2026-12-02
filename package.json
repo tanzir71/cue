@@ -16,7 +16,8 @@
     "extension": "node scripts/extension.mjs",
     "test": "vitest run",
     "shots": "node scripts/shots.mjs",
-    "voices": "node scripts/voices/generate.mjs"
+    "voices": "node scripts/voices/generate.mjs",
+    "voices:cuts": "node scripts/voices/cuts.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-arabic": "^5.3.0",

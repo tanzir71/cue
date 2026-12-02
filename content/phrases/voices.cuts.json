@@ -1,0 +1,230 @@
+{
+  "ar-ala-ahar-min-aljamr": {
+    "from": "67e9e5c078aba609",
+    "end": 1.48
+  },
+  "ar-ala-rasi": {
+    "from": "864002c56ee24869",
+    "end": 0.95
+  },
+  "ar-asal-basal": {
+    "from": "da1086d064ce63aa",
+    "end": 1.85
+  },
+  "ar-fil-mishmish": {
+    "from": "6bc02477723115ac",
+    "end": 0.92
+  },
+  "ar-firasa": {
+    "from": "f871b4e2783a027d",
+    "end": 0.72
+  },
+  "ar-ghurba": {
+    "from": "2241beaf37a61dd3",
+    "end": 0.89
+  },
+  "ar-jar-qabl-dar": {
+    "from": "c900ec031727cb39",
+    "end": 1.41
+  },
+  "ar-mashallah": {
+    "from": "c1c34500f096923a",
+    "end": 0.87
+  },
+  "ar-min-uyuni": {
+    "from": "1f301d47cea72646",
+    "end": 0.94
+  },
+  "ar-miyye-miyye": {
+    "from": "a477a3174d9c7739",
+    "end": 0.94
+  },
+  "ar-nafas": {
+    "from": "d2b8b69038acdbec",
+    "end": 0.83
+  },
+  "ar-nakhwa": {
+    "from": "4e2e01ceb945d006",
+    "end": 0.76
+  },
+  "ar-sabr-miftah": {
+    "from": "0d6a9bf73fb150cc",
+    "end": 1.63
+  },
+  "ar-takhira-khira": {
+    "from": "a7b06aab39213c31",
+    "end": 2.04
+  },
+  "ar-tarab": {
+    "from": "fe309cdbc5ceb91f",
+    "end": 0.69
+  },
+  "ar-tuburni": {
+    "from": "154a36d1a890d71b",
+    "end": 0.89
+  },
+  "ar-wala-yhimmak": {
+    "from": "54a48b3b0811c473",
+    "end": 1.04
+  },
+  "ar-yalla-beena": {
+    "from": "f785c025451344ec",
+    "end": 0.81
+  },
+  "ar-yatik-alafye": {
+    "from": "884906ca6501a2fd",
+    "end": 1.19
+  },
+  "ar-yikhrib-baytak": {
+    "from": "6df872a3069af48f",
+    "end": 1.15
+  },
+  "es-anteayer": {
+    "from": "dd02c5abf499602f",
+    "end": 0.95
+  },
+  "es-donde-fueres": {
+    "from": "7fe2a79796d6a434",
+    "end": 2.57
+  },
+  "es-empalagoso": {
+    "from": "4cbe405f61f0a696",
+    "end": 0.98
+  },
+  "es-estrenar": {
+    "from": "1cf68f679b8e10cf",
+    "end": 0.91
+  },
+  "es-ranas": {
+    "from": "ff7086e648a31929",
+    "end": 1.76
+  },
+  "es-tomar-el-pelo": {
+    "from": "944f0689c839bed3",
+    "end": 0.91
+  },
+  "fr-bof": {
+    "from": "72decd7dae7b5e48",
+    "end": 0.63
+  },
+  "fr-ca-dechire": {
+    "from": "c1ec737c24846b2f",
+    "end": 0.9
+  },
+  "fr-esprit-escalier": {
+    "from": "9eda77bc2df4b759",
+    "end": 1.55
+  },
+  "fr-habit-moine": {
+    "from": "72b71f85576d34ef",
+    "end": 1.56
+  },
+  "fr-peche": {
+    "from": "ff29b0084e085021",
+    "end": 0.97
+  },
+  "fr-poules": {
+    "from": "96d97b3e303876da",
+    "end": 1.46
+  },
+  "fr-retrouvailles": {
+    "from": "e1841c65d4c95837",
+    "end": 1.04
+  },
+  "fr-zut-alors": {
+    "from": "98cef2dadf2fcc10",
+    "end": 1.32
+  },
+  "ms-aduh": {
+    "from": "a691b6c8154e7e0a",
+    "end": 0.97
+  },
+  "ms-alamak": {
+    "from": "26faf6038c84958c",
+    "end": 0.84
+  },
+  "ms-asyik": {
+    "from": "649f3ea650808e32",
+    "end": 0.77
+  },
+  "ms-cari-muka": {
+    "from": "dca58e7fb052c69c",
+    "end": 0.89
+  },
+  "ms-kambing-hitam": {
+    "from": "163da943867940ee",
+    "end": 0.96
+  },
+  "ms-kasihan": {
+    "from": "878d08ed9439b25d",
+    "end": 0.7
+  },
+  "ms-kiasu": {
+    "from": "e14a689acb1864b7",
+    "end": 0.72
+  },
+  "ms-kucing-bertanduk": {
+    "from": "124ebb2687972dd2",
+    "end": 1.4
+  },
+  "ms-mati-kutu": {
+    "from": "beddd45e01f8c67a",
+    "end": 0.98
+  },
+  "ms-nasi-bubur": {
+    "from": "4f8b915857b33cea",
+    "end": 2.4
+  },
+  "ms-rezeki": {
+    "from": "740b3202f24307f6",
+    "end": 0.76
+  },
+  "ms-tak-apa-lah": {
+    "from": "ebd6bbc110a8518d",
+    "end": 0.75
+  },
+  "ms-tak-kenal": {
+    "from": "d6d976c8cde52531",
+    "end": 1.54
+  },
+  "ms-udang-batu": {
+    "from": "083408cd2557429c",
+    "end": 1.79
+  },
+  "zh-guanxi": {
+    "from": "51153c0e1071276d",
+    "end": 0.69
+  },
+  "zh-renao": {
+    "from": "0bbec45f4e941107",
+    "end": 0.62
+  },
+  "zh-renshanrenhai": {
+    "from": "95ba15dd59f443f3",
+    "end": 1.31
+  },
+  "zh-sajiao": {
+    "from": "14b8c49844ef3b8c",
+    "end": 0.69
+  },
+  "zh-tainiule": {
+    "from": "f6ceb6fb55f57806",
+    "end": 0.75
+  },
+  "zh-taiyang-xibian": {
+    "from": "e95e2aea0da8e380",
+    "end": 1.49
+  },
+  "zh-xiaoquexing": {
+    "from": "1e28541a43986419",
+    "end": 1.03
+  },
+  "zh-yuanfen": {
+    "from": "8249e5254bbd384c",
+    "end": 0.76
+  },
+  "zh-zhai": {
+    "from": "fd0807b105a44bcf",
+    "end": 0.51
+  }
+}

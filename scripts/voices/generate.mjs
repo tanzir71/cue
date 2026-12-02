@@ -13,13 +13,15 @@
 // the CUE_CLONED_VOICE_ID environment variable or content/phrases/voices.local.json
 // ({ "clonedVoiceId": "..." }, gitignored), so it never lands in the public repo.
 // Writes public/phrases/<lang>/<id>.<format>, public/phrases/index.json
-// and content/phrases/voices.lock.json. See docs/phrases/README.md.
+// and content/phrases/voices.lock.json, then applies the cuts in content/phrases/voices.cuts.json
+// (scripts/voices/cuts.mjs). See docs/phrases/README.md.
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { applyCuts, writeIndex } from './cuts.mjs';
 
 const ROOT = process.cwd();
 const CONTENT = join(ROOT, 'content', 'phrases');
@@ -114,17 +116,6 @@ function run(job) {
   return { ok: false, reason };
 }
 
-function writeIndex() {
-  const index = {};
-  for (const [id, entry] of Object.entries(lock)) {
-    if (!existsSync(resolve(ROOT, entry.file))) continue;
-    (index[entry.lang] ??= []).push(id);
-  }
-  for (const list of Object.values(index)) list.sort();
-  mkdirSync(outRoot, { recursive: true });
-  writeFileSync(join(outRoot, 'index.json'), JSON.stringify({ format: config.format, model: config.model, phrases: index }, null, 2) + '\n');
-}
-
 const jobs = loadPacks().flatMap(jobsFor);
 let made = 0, skipped = 0; const failed = [];
 for (const job of jobs) {
@@ -145,9 +136,17 @@ for (const job of jobs) {
   }
   if (config.delayMs) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, config.delayMs);
 }
+let stale = [];
 if (!opts.sample && !opts.dryRun) {
   writeFileSync(LOCK_PATH, JSON.stringify(lock, null, 2) + '\n');
-  writeIndex();
+  // Some clips run on after the phrase; cut the ones listed in voices.cuts.json.
+  try {
+    stale = applyCuts({ root: ROOT, lock }).stale;
+  } catch (e) {
+    failed.push(e instanceof Error ? e.message : String(e));
+  }
+  writeFileSync(LOCK_PATH, JSON.stringify(lock, null, 2) + '\n');
+  writeIndex({ root: ROOT, outRoot, format: config.format, model: config.model, lock });
 }
-console.log(`done: ${made} made, ${skipped} unchanged, ${failed.length} failed`);
+console.log(`done: ${made} made, ${skipped} unchanged, ${failed.length} failed${stale.length ? `, ${stale.length} cut(s) to check` : ''}`);
 if (failed.length) { console.error(failed.join('\n')); process.exit(1); }

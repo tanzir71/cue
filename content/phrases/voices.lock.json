@@ -6,7 +6,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-ala-rasi.mp3",
-    "bytes": 41901
+    "bytes": 15380,
+    "cut": {
+      "from": "864002c56ee24869",
+      "end": 0.95
+    }
   },
   "ar-min-uyuni": {
     "lang": "ar",
@@ -15,7 +19,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-min-uyuni.mp3",
-    "bytes": 50733
+    "bytes": 15380,
+    "cut": {
+      "from": "1f301d47cea72646",
+      "end": 0.94
+    }
   },
   "ar-yatik-alafye": {
     "lang": "ar",
@@ -24,7 +32,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-yatik-alafye.mp3",
-    "bytes": 54957
+    "bytes": 19220,
+    "cut": {
+      "from": "884906ca6501a2fd",
+      "end": 1.19
+    }
   },
   "ar-tislam-idak": {
     "lang": "ar",
@@ -51,7 +63,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-fil-mishmish.mp3",
-    "bytes": 21933
+    "bytes": 14996,
+    "cut": {
+      "from": "6bc02477723115ac",
+      "end": 0.92
+    }
   },
   "ar-wala-yhimmak": {
     "lang": "ar",
@@ -60,7 +76,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-wala-yhimmak.mp3",
-    "bytes": 41901
+    "bytes": 16916,
+    "cut": {
+      "from": "54a48b3b0811c473",
+      "end": 1.04
+    }
   },
   "ar-ala-ahar-min-aljamr": {
     "lang": "ar",
@@ -69,7 +89,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-ala-ahar-min-aljamr.mp3",
-    "bytes": 52653
+    "bytes": 23828,
+    "cut": {
+      "from": "67e9e5c078aba609",
+      "end": 1.48
+    }
   },
   "ar-asal-basal": {
     "lang": "ar",
@@ -78,7 +102,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-asal-basal.mp3",
-    "bytes": 56109
+    "bytes": 29972,
+    "cut": {
+      "from": "da1086d064ce63aa",
+      "end": 1.85
+    }
   },
   "ar-lihafak": {
     "lang": "ar",
@@ -96,7 +124,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-jar-qabl-dar.mp3",
-    "bytes": 54957
+    "bytes": 22676,
+    "cut": {
+      "from": "c900ec031727cb39",
+      "end": 1.41
+    }
   },
   "ar-takhira-khira": {
     "lang": "ar",
@@ -105,7 +137,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-takhira-khira.mp3",
-    "bytes": 54957
+    "bytes": 32660,
+    "cut": {
+      "from": "a7b06aab39213c31",
+      "end": 2.04
+    }
   },
   "ar-ird-ghazal": {
     "lang": "ar",
@@ -132,7 +168,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-sabr-miftah.mp3",
-    "bytes": 49965
+    "bytes": 26132,
+    "cut": {
+      "from": "0d6a9bf73fb150cc",
+      "end": 1.63
+    }
   },
   "ar-ibid-an-alsharr": {
     "lang": "ar",
@@ -159,7 +199,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-miyye-miyye.mp3",
-    "bytes": 41901
+    "bytes": 15380,
+    "cut": {
+      "from": "a477a3174d9c7739",
+      "end": 0.94
+    }
   },
   "ar-yikhrib-baytak": {
     "lang": "ar",
@@ -168,7 +212,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-yikhrib-baytak.mp3",
-    "bytes": 49197
+    "bytes": 18452,
+    "cut": {
+      "from": "6df872a3069af48f",
+      "end": 1.15
+    }
   },
   "ar-mashallah": {
     "lang": "ar",
@@ -177,7 +225,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-mashallah.mp3",
-    "bytes": 54957
+    "bytes": 14228,
+    "cut": {
+      "from": "c1c34500f096923a",
+      "end": 0.87
+    }
   },
   "ar-ya-haram": {
     "lang": "ar",
@@ -195,7 +247,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-yalla-beena.mp3",
-    "bytes": 50733
+    "bytes": 13076,
+    "cut": {
+      "from": "f785c025451344ec",
+      "end": 0.81
+    }
   },
   "ar-wallah": {
     "lang": "ar",
@@ -222,7 +278,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-tarab.mp3",
-    "bytes": 19245
+    "bytes": 11156,
+    "cut": {
+      "from": "fe309cdbc5ceb91f",
+      "end": 0.69
+    }
   },
   "ar-tuburni": {
     "lang": "ar",
@@ -231,7 +291,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-tuburni.mp3",
-    "bytes": 27309
+    "bytes": 14612,
+    "cut": {
+      "from": "154a36d1a890d71b",
+      "end": 0.89
+    }
   },
   "ar-ghurba": {
     "lang": "ar",
@@ -240,7 +304,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-ghurba.mp3",
-    "bytes": 26157
+    "bytes": 14612,
+    "cut": {
+      "from": "2241beaf37a61dd3",
+      "end": 0.89
+    }
   },
   "ar-firasa": {
     "lang": "ar",
@@ -249,7 +317,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-firasa.mp3",
-    "bytes": 19245
+    "bytes": 11540,
+    "cut": {
+      "from": "f871b4e2783a027d",
+      "end": 0.72
+    }
   },
   "ar-nafas": {
     "lang": "ar",
@@ -258,7 +330,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-nafas.mp3",
-    "bytes": 26925
+    "bytes": 13460,
+    "cut": {
+      "from": "d2b8b69038acdbec",
+      "end": 0.83
+    }
   },
   "ar-wanas": {
     "lang": "ar",
@@ -276,7 +352,11 @@
     "locale": "ar-AE",
     "model": "simba-3.0",
     "file": "public/phrases/ar/ar-nakhwa.mp3",
-    "bytes": 39981
+    "bytes": 12308,
+    "cut": {
+      "from": "4e2e01ceb945d006",
+      "end": 0.76
+    }
   },
   "ar-ya-reet": {
     "lang": "ar",
@@ -339,7 +419,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-peche.mp3",
-    "bytes": 29613
+    "bytes": 15764,
+    "cut": {
+      "from": "ff29b0084e085021",
+      "end": 0.97
+    }
   },
   "fr-poules": {
     "lang": "fr",
@@ -348,7 +432,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-poules.mp3",
-    "bytes": 28845
+    "bytes": 23444,
+    "cut": {
+      "from": "96d97b3e303876da",
+      "end": 1.46
+    }
   },
   "fr-cafard": {
     "lang": "fr",
@@ -393,7 +481,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-habit-moine.mp3",
-    "bytes": 39213
+    "bytes": 24980,
+    "cut": {
+      "from": "72b71f85576d34ef",
+      "end": 1.56
+    }
   },
   "fr-paris-un-jour": {
     "lang": "fr",
@@ -438,7 +530,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-bof.mp3",
-    "bytes": 26541
+    "bytes": 10388,
+    "cut": {
+      "from": "72decd7dae7b5e48",
+      "end": 0.63
+    }
   },
   "fr-chiche": {
     "lang": "fr",
@@ -465,7 +561,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-ca-dechire.mp3",
-    "bytes": 28461
+    "bytes": 14612,
+    "cut": {
+      "from": "c1ec737c24846b2f",
+      "end": 0.9
+    }
   },
   "fr-nimporte-quoi": {
     "lang": "fr",
@@ -501,7 +601,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-zut-alors.mp3",
-    "bytes": 32685
+    "bytes": 21140,
+    "cut": {
+      "from": "98cef2dadf2fcc10",
+      "end": 1.32
+    }
   },
   "fr-depaysement": {
     "lang": "fr",
@@ -528,7 +632,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-retrouvailles.mp3",
-    "bytes": 20013
+    "bytes": 16916,
+    "cut": {
+      "from": "e1841c65d4c95837",
+      "end": 1.04
+    }
   },
   "fr-esprit-escalier": {
     "lang": "fr",
@@ -537,7 +645,11 @@
     "locale": "fr-FR",
     "model": "simba-3.0",
     "file": "public/phrases/fr/fr-esprit-escalier.mp3",
-    "bytes": 37293
+    "bytes": 24980,
+    "cut": {
+      "from": "9eda77bc2df4b759",
+      "end": 1.55
+    }
   },
   "fr-sillage": {
     "lang": "fr",
@@ -591,7 +703,11 @@
     "locale": "es-ES",
     "model": "simba-3.0",
     "file": "public/phrases/es/es-tomar-el-pelo.mp3",
-    "bytes": 19245
+    "bytes": 14612,
+    "cut": {
+      "from": "944f0689c839bed3",
+      "end": 0.91
+    }
   },
   "es-nubes": {
     "lang": "es",
@@ -645,7 +761,11 @@
     "locale": "es-ES",
     "model": "simba-3.0",
     "file": "public/phrases/es/es-ranas.mp3",
-    "bytes": 42285
+    "bytes": 28436,
+    "cut": {
+      "from": "ff7086e648a31929",
+      "end": 1.76
+    }
   },
   "es-madruga": {
     "lang": "es",
@@ -717,7 +837,11 @@
     "locale": "es-ES",
     "model": "simba-3.0",
     "file": "public/phrases/es/es-donde-fueres.mp3",
-    "bytes": 53037
+    "bytes": 41492,
+    "cut": {
+      "from": "7fe2a79796d6a434",
+      "end": 2.57
+    }
   },
   "es-que-guay": {
     "lang": "es",
@@ -816,7 +940,11 @@
     "locale": "es-ES",
     "model": "simba-3.0",
     "file": "public/phrases/es/es-estrenar.mp3",
-    "bytes": 28845
+    "bytes": 14612,
+    "cut": {
+      "from": "1cf68f679b8e10cf",
+      "end": 0.91
+    }
   },
   "es-madrugar": {
     "lang": "es",
@@ -852,7 +980,11 @@
     "locale": "es-ES",
     "model": "simba-3.0",
     "file": "public/phrases/es/es-anteayer.mp3",
-    "bytes": 28461
+    "bytes": 15380,
+    "cut": {
+      "from": "dd02c5abf499602f",
+      "end": 0.95
+    }
   },
   "es-empalagoso": {
     "lang": "es",
@@ -861,7 +993,11 @@
     "locale": "es-ES",
     "model": "simba-3.0",
     "file": "public/phrases/es/es-empalagoso.mp3",
-    "bytes": 29997
+    "bytes": 15764,
+    "cut": {
+      "from": "4cbe405f61f0a696",
+      "end": 0.98
+    }
   },
   "zh-mamahuhu": {
     "lang": "zh",
@@ -924,7 +1060,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-renshanrenhai.mp3",
-    "bytes": 33069
+    "bytes": 21140,
+    "cut": {
+      "from": "95ba15dd59f443f3",
+      "end": 1.31
+    }
   },
   "zh-taiyang-xibian": {
     "lang": "zh",
@@ -933,7 +1073,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-taiyang-xibian.mp3",
-    "bytes": 33069
+    "bytes": 24212,
+    "cut": {
+      "from": "e95e2aea0da8e380",
+      "end": 1.49
+    }
   },
   "zh-qianli-zhixing": {
     "lang": "zh",
@@ -1023,7 +1167,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-tainiule.mp3",
-    "bytes": 19629
+    "bytes": 12308,
+    "cut": {
+      "from": "f6ceb6fb55f57806",
+      "end": 0.75
+    }
   },
   "zh-666": {
     "lang": "zh",
@@ -1086,7 +1234,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-yuanfen.mp3",
-    "bytes": 19245
+    "bytes": 12308,
+    "cut": {
+      "from": "8249e5254bbd384c",
+      "end": 0.76
+    }
   },
   "zh-mianzi": {
     "lang": "zh",
@@ -1104,7 +1256,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-guanxi.mp3",
-    "bytes": 19629
+    "bytes": 11156,
+    "cut": {
+      "from": "51153c0e1071276d",
+      "end": 0.69
+    }
   },
   "zh-renao": {
     "lang": "zh",
@@ -1113,7 +1269,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-renao.mp3",
-    "bytes": 19245
+    "bytes": 10004,
+    "cut": {
+      "from": "0bbec45f4e941107",
+      "end": 0.62
+    }
   },
   "zh-sajiao": {
     "lang": "zh",
@@ -1122,7 +1282,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-sajiao.mp3",
-    "bytes": 19245
+    "bytes": 11156,
+    "cut": {
+      "from": "14b8c49844ef3b8c",
+      "end": 0.69
+    }
   },
   "zh-xiaoquexing": {
     "lang": "zh",
@@ -1131,7 +1295,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-xiaoquexing.mp3",
-    "bytes": 22701
+    "bytes": 16532,
+    "cut": {
+      "from": "1e28541a43986419",
+      "end": 1.03
+    }
   },
   "zh-shanzhai": {
     "lang": "zh",
@@ -1149,7 +1317,11 @@
     "locale": "zh-CN",
     "model": "simba-3.0",
     "file": "public/phrases/zh/zh-zhai.mp3",
-    "bytes": 19245
+    "bytes": 8468,
+    "cut": {
+      "from": "fd0807b105a44bcf",
+      "end": 0.51
+    }
   },
   "ms-jam-karet": {
     "lang": "ms",
@@ -1176,7 +1348,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-mati-kutu.mp3",
-    "bytes": 41517
+    "bytes": 15764,
+    "cut": {
+      "from": "beddd45e01f8c67a",
+      "end": 0.98
+    }
   },
   "ms-cari-muka": {
     "lang": "ms",
@@ -1185,7 +1361,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-cari-muka.mp3",
-    "bytes": 26925
+    "bytes": 14612,
+    "cut": {
+      "from": "dca58e7fb052c69c",
+      "end": 0.89
+    }
   },
   "ms-kambing-hitam": {
     "lang": "ms",
@@ -1194,7 +1374,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-kambing-hitam.mp3",
-    "bytes": 29997
+    "bytes": 15380,
+    "cut": {
+      "from": "163da943867940ee",
+      "end": 0.96
+    }
   },
   "ms-naik-daun": {
     "lang": "ms",
@@ -1221,7 +1405,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-kucing-bertanduk.mp3",
-    "bytes": 35373
+    "bytes": 22676,
+    "cut": {
+      "from": "124ebb2687972dd2",
+      "end": 1.4
+    }
   },
   "ms-katak-tempurung": {
     "lang": "ms",
@@ -1248,7 +1436,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-udang-batu.mp3",
-    "bytes": 60717
+    "bytes": 28820,
+    "cut": {
+      "from": "083408cd2557429c",
+      "end": 1.79
+    }
   },
   "ms-nasi-bubur": {
     "lang": "ms",
@@ -1257,7 +1449,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-nasi-bubur.mp3",
-    "bytes": 50733
+    "bytes": 38420,
+    "cut": {
+      "from": "4f8b915857b33cea",
+      "end": 2.4
+    }
   },
   "ms-aur-tebing": {
     "lang": "ms",
@@ -1284,7 +1480,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-tak-kenal.mp3",
-    "bytes": 33453
+    "bytes": 24980,
+    "cut": {
+      "from": "d6d976c8cde52531",
+      "end": 1.54
+    }
   },
   "ms-kacang-kulit": {
     "lang": "ms",
@@ -1302,7 +1502,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-alamak.mp3",
-    "bytes": 22701
+    "bytes": 13460,
+    "cut": {
+      "from": "26faf6038c84958c",
+      "end": 0.84
+    }
   },
   "ms-mantap": {
     "lang": "ms",
@@ -1338,7 +1542,11 @@
     "locale": "id-ID",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-asyik.mp3",
-    "bytes": 19629
+    "bytes": 12692,
+    "cut": {
+      "from": "649f3ea650808e32",
+      "end": 0.77
+    }
   },
   "ms-aduh": {
     "lang": "ms",
@@ -1347,16 +1555,24 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-aduh.mp3",
-    "bytes": 22701
+    "bytes": 15764,
+    "cut": {
+      "from": "a691b6c8154e7e0a",
+      "end": 0.97
+    }
   },
   "ms-tak-apa-lah": {
     "lang": "ms",
-    "hash": "17942a9b8e8597c8",
+    "hash": "ff3c45c1b329a822",
     "voice": "@cloned",
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-tak-apa-lah.mp3",
-    "bytes": 16941
+    "bytes": 12308,
+    "cut": {
+      "from": "ebd6bbc110a8518d",
+      "end": 0.75
+    }
   },
   "ms-kasihan": {
     "lang": "ms",
@@ -1365,7 +1581,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-kasihan.mp3",
-    "bytes": 19629
+    "bytes": 11540,
+    "cut": {
+      "from": "878d08ed9439b25d",
+      "end": 0.7
+    }
   },
   "ms-gotong-royong": {
     "lang": "ms",
@@ -1401,7 +1621,11 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-rezeki.mp3",
-    "bytes": 19245
+    "bytes": 12308,
+    "cut": {
+      "from": "740b3202f24307f6",
+      "end": 0.76
+    }
   },
   "ms-merantau": {
     "lang": "ms",
@@ -1437,6 +1661,10 @@
     "locale": "ms-MY",
     "model": "simba-3.0",
     "file": "public/phrases/ms/ms-kiasu.mp3",
-    "bytes": 20013
+    "bytes": 11540,
+    "cut": {
+      "from": "e14a689acb1864b7",
+      "end": 0.72
+    }
   }
 }

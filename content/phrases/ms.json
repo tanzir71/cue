@@ -224,6 +224,7 @@
         {
           "id": "ms-tak-apa-lah",
           "native": "Tak apa lah",
+          "tts": "Tak apa, lah.",
           "say": "tahk AH-pah lah",
           "meaning": "No worries",
           "literal": "It's nothing, lah",
