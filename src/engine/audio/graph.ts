@@ -24,6 +24,13 @@ export class Graph {
   readonly callDest: MediaStreamAudioDestinationNode;
   readonly recDest: MediaStreamAudioDestinationNode;
   readonly analyser: AnalyserNode;
+  /** The voice after its effect: mute and bleep cut it (section 11). */
+  readonly micCut: GainNode;
+  /** The cleaned-up natural voice for the call in Me only: cut by mute and bleep too. */
+  readonly micCutClean: GainNode;
+  readonly fxToCall: GainNode;
+  readonly cleanToCall: GainNode;
+  readonly monitorGain: GainNode;
 
   constructor(readonly ctx: AudioContext) {
     const g = (v = 1) => {
@@ -50,6 +57,18 @@ export class Graph {
     this.analyser.fftSize = 1024;
     hpLimit.connect(this.analyser);
 
+    // The mic (section 2): its effect goes to every sum (the headphones through the monitor,
+    // the call only when live); the clean voice goes to the call only in Me only.
+    this.micCut = g();
+    this.micCutClean = g();
+    this.fxToCall = g(liveGains(false).fxToCall);
+    this.cleanToCall = g(liveGains(false).cleanToCall);
+    this.monitorGain = g(0);
+    this.micCut.connect(this.monitorGain).connect(this.sums.headphones);
+    this.micCut.connect(this.fxToCall).connect(this.sums.call);
+    this.micCut.connect(this.sums.recording);
+    this.micCutClean.connect(this.cleanToCall).connect(this.sums.call);
+
     const { padsCall, padsLocal, music, phrases, bleep } = this.buses;
     music.connect(this.duckGain);
     for (const src of [padsCall, this.duckGain, phrases, bleep]) {
@@ -64,7 +83,20 @@ export class Graph {
 
   setLive(live: boolean) {
     const t = this.ctx.currentTime;
-    this.liveGate.gain.setTargetAtTime(liveGains(live).liveGate, t, RAMP / 3);
+    const gains = liveGains(live);
+    this.liveGate.gain.setTargetAtTime(gains.liveGate, t, RAMP / 3);
+    this.fxToCall.gain.setTargetAtTime(gains.fxToCall, t, RAMP / 3);
+    this.cleanToCall.gain.setTargetAtTime(gains.cleanToCall, t, RAMP / 3);
+  }
+
+  /** Mute (10 ms) and bleep (5 ms) cut the mic on every output, the monitor included. */
+  setMicCut(cut: boolean, ramp: number) {
+    const t = this.ctx.currentTime;
+    for (const n of [this.micCut, this.micCutClean]) {
+      n.gain.cancelScheduledValues(t);
+      n.gain.setValueAtTime(n.gain.value, t);
+      n.gain.linearRampToValueAtTime(cut ? 0 : 1, t + ramp);
+    }
   }
 
   setOutput(sum: Sum, on: boolean) {

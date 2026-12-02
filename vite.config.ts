@@ -39,6 +39,8 @@ function brandHtml(): Plugin {
     STATUS_NOTE: statusNote(),
     // The phrase line joins the credits page in M3, with the phrase board.
     PHRASE_CREDIT: site.phrasesReady ? ' Every phrase is spoken in Tanzir’s own voice, cloned and generated with Speechify.' : '',
+    // Mic clean-up credits its noise suppressor (MIT) and RNNoise (BSD) from M4.
+    MIC_CREDIT: site.micReady ? ' Mic clean-up uses RNNoise (BSD licence) through web-noise-suppressor by sapphi-red (MIT licence).' : '',
     CHROME_BUTTON: site.extensionReleased ? `
               <a class="button button--secondary" href="${chromeHref}">Add to Chrome</a>` : '',
   };
@@ -135,7 +137,7 @@ export default defineConfig({
       workbox: {
         // The app shell, its fonts, code and the phrase index work offline after the first visit.
         // Chinese font subsets (5 MB) and phrase clips are cached when first used instead.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}', 'phrases/index.json'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,wasm}', 'phrases/index.json'],
         globIgnores: ['**/noto-sans-sc-*.woff2', 'phrases/**/*.mp3', 'og.png'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,

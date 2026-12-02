@@ -60,6 +60,7 @@ export function ensure(): { ctx: AudioContext; graph: Graph } {
     ctx = new AudioContext({ sampleRate: SR, latencyHint: 'interactive' });
     graph = new Graph(ctx);
     graph.setLive(live);
+    graph.setMicCut(micMuted || bleepOn, 0.001);
     for (const s of Object.keys(outputs) as Sum[]) graph.setOutput(s, outputs[s]);
     const tone = ctx.createOscillator();
     tone.frequency.value = 1000;
@@ -240,8 +241,20 @@ export function playPhrase(id: string, buffer: AudioBuffer) {
 
 /* ---------- Bleep ---------- */
 
+let micMuted = false;
+let bleepOn = false;
+
+/** Mute (M): the mic goes silent on every output, with a 10 ms ramp. */
+export function setMuted(on: boolean) {
+  micMuted = on;
+  graph?.setMicCut(micMuted || bleepOn, 0.01);
+}
+
+/** The bleep tone, which also cuts the mic everywhere while held (5 ms ramps). */
 export function bleep(on: boolean) {
-  const { ctx } = ensure();
+  const { ctx, graph } = ensure();
+  bleepOn = on;
+  graph.setMicCut(micMuted || bleepOn, 0.005);
   if (!bleepGate) return;
   const t = ctx.currentTime;
   const g = bleepGate.gain;
