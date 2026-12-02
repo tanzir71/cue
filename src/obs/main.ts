@@ -36,6 +36,19 @@ const pads = new Map<string, Voice>();
 const padTurn = new Map<string, number>();
 let phrase: Voice | null = null;
 let phraseTurn = 0;
+let clipVersions: Promise<Record<string, string>> | null = null;
+
+/** Per clip, a short hash of its file, from the phrase index (as the console uses), so a changed clip isn't served from a cache. */
+function versions(): Promise<Record<string, string>> {
+  clipVersions ??= fetch(`${BASE}phrases/index.json`)
+    .then((r) => (r.ok ? r.json() : {}) as Promise<{ versions?: Record<string, string> }>)
+    .then((j) => j.versions ?? {})
+    .catch(() => {
+      clipVersions = null;
+      return {};
+    });
+  return clipVersions;
+}
 
 function play(buffer: AudioBuffer, loop: boolean, gain: number): Voice {
   const c = audio();
@@ -102,7 +115,8 @@ async function sayPhrase(id: string, lang: string) {
   if (!/^[a-z0-9-]+$/.test(id) || !/^[a-z]{2}$/.test(lang)) return;
   const turn = ++phraseTurn;
   try {
-    const r = await fetch(`${BASE}phrases/${lang}/${id}.mp3`);
+    const v = (await versions())[id];
+    const r = await fetch(`${BASE}phrases/${lang}/${id}.mp3${v ? `?v=${encodeURIComponent(v)}` : ''}`);
     if (!r.ok) return;
     const buffer = await decode(await r.arrayBuffer());
     if (turn !== phraseTurn) return;

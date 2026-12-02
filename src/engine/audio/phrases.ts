@@ -22,6 +22,8 @@ export const langState = signal<Partial<Record<LangCode, 'loading' | 'ready' | '
 let index: Promise<PhraseIndex> | null = null;
 const buffers = new Map<string, Promise<AudioBuffer>>();
 let format = 'mp3';
+/** Per clip, a short hash of its file (from the index), so a changed clip gets a new URL and caches fetch it again. */
+let versions: Record<string, string> = {};
 
 function setLang(lang: LangCode, state: 'loading' | 'ready' | 'error') {
   langState.value = { ...langState.peek(), [lang]: state };
@@ -34,8 +36,9 @@ export function loadIndex(): Promise<PhraseIndex> {
       .then(async (r) => {
         if (r.status === 404) return { format, ids: new Set<string>() };
         if (!r.ok) throw new Error(`index ${r.status}`);
-        const json = (await r.json()) as { format?: string; phrases?: Record<string, string[]> };
+        const json = (await r.json()) as { format?: string; phrases?: Record<string, string[]>; versions?: Record<string, string> };
         format = json.format ?? format;
+        versions = json.versions ?? {};
         return { format, ids: new Set(Object.values(json.phrases ?? {}).flat()) };
       })
       .then((x) => {
@@ -49,13 +52,15 @@ export function loadIndex(): Promise<PhraseIndex> {
   return index;
 }
 
-/** The clip's URL, relative to the site. */
+/** The clip's URL, relative to the site, with its version once the index has loaded. */
 export function clipUrl(id: string): string {
   const found = findItem(id);
-  return `${BASE}phrases/${found?.pack.lang ?? id.split('-')[0]}/${id}.${format}`;
+  const v = versions[id];
+  return `${BASE}phrases/${found?.pack.lang ?? id.split('-')[0]}/${id}.${format}${v ? `?v=${encodeURIComponent(v)}` : ''}`;
 }
 
 async function fetchClip(id: string): Promise<AudioBuffer> {
+  await loadIndex().catch(() => undefined);
   const r = await fetch(clipUrl(id));
   if (!r.ok) throw new Error(`${id} ${r.status}`);
   const decoded = await decodeFile(await r.arrayBuffer());
