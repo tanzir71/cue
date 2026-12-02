@@ -1,5 +1,13 @@
 # Changelog
 
+## M4: microphone and voice (2026-12-02)
+
+- Mic first run, blocked and missing states; meter worklet with a 300 ms release and the "Too loud" rule.
+- Clean-up chain: 80 Hz high-pass, RNNoise (self-hosted WASM) with a delay-matched dry path, compressor and limiter, all on one knob; Gain and Monitor.
+- Six voices built at once and crossfaded in 30 ms, each trimmed to within 0.1 dB of Natural; our own pitch-shift worklet.
+- Mute and the bleep cut the mic on every output; ducking under your voice; the clean voice to the call in Me only, the effect voice when Live.
+- Recorder: WebM/Opus with its duration written in, saved through the save picker or a download.
+
 ## M3: phrase board (2026-12-02)
 
 - 160 phrases in five language packs, voiced in the owner's cloned voice with the Speechify CLI (`simba-3.0`).

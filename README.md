@@ -15,7 +15,10 @@ Live: https://tanzir71.github.io/cue/ (console: https://tanzir71.github.io/cue/a
 - The landing page's hero Pill plays, and picking a finish there sets the console's default.
 - Phrase board in the Deck (the Phrases key, or `B`): 160 idioms, proverbs, reactions and rare words in Arabic, French, Spanish, Chinese, and Malay and Indonesian, spoken in Tanzir's cloned voice. Keys `1`–`8` play, `[` and `]` change category, Meanings and Say it hide or show those lines. Right-click or long-press a phrase for Copy for chat, Save clip and Copy text, or drag a key into a chat to send the clip. A language plays offline once opened.
 - The landing page's phrase board and "When pigs fly" keys play.
-- Still to come: the mic and voice tools, the Desk and camera, and the browser extension (see `docs/milestones.md`).
+- Microphone: press Turn on mic in the Deck. Clean-up (high-pass, RNNoise noise suppression, compressor, limiter), Gain and Monitor knobs live in Settings until the Desk arrives. Your cleaned-up voice always goes to the Call output; voice effects, pads, phrases and the bleep join it only when Live.
+- Voices: Natural, Deep, Bright, Robot, Radio and Cave, matched in loudness. Tap the voice key (or Alt+1 to 6) to keep one, hold to borrow it. M mutes the mic everywhere; the bleep cuts it while held; Duck music drops loops under your voice.
+- Record from the wordmark menu: your processed voice plus everything sent to the recording mix, saved as a WebM/Opus file on this computer.
+- Still to come: the Desk and camera, and the browser extension (see `docs/milestones.md`).
 
 ## Develop
 
