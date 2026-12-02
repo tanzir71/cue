@@ -1,0 +1,152 @@
+// The app tab: the console (Pill or Deck) centred on the page, with any open sheet beside it.
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { bufferFor } from '../engine/audio/engine';
+import { canPickCall, canPickHeadphones } from '../engine/audio/engine';
+import { site } from '../site.config';
+import { floating, installPrompt, padAt, saved, sheet, update, type Sheet } from '../state/store';
+import { Deck } from '../views/Deck';
+import { PadEditor } from '../views/PadEditor';
+import { Pill } from '../views/Pill';
+import { Settings } from '../views/Settings';
+import { WordmarkMenu } from '../views/WordmarkMenu';
+import { actions, closeSheet, loadSound, openSheet, removeSound, renamePad, setFinish, setPadAllow, setPadMode, setPadVolume, setSize } from './actions';
+import { consoleData } from './data';
+import { outputDevices, refreshOutputs } from './devices';
+import { CONSOLE_SIZE, fitFloat, float } from './float';
+
+declare const __APP_VERSION__: string;
+
+const installed = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches;
+
+function PadSheet({ s }: { s: Extract<Sheet, { kind: 'pad' }> }) {
+  const meta = padAt(s.bank, s.slot);
+  const [duration, setDuration] = useState<number | undefined>(undefined);
+  const source = meta?.source ?? '';
+  useLayoutEffect(() => {
+    setDuration(meta?.durationMs ? meta.durationMs / 1000 : undefined);
+    if (!source || meta?.durationMs) return;
+    let live = true;
+    bufferFor(source).then(
+      (b) => live && setDuration(b.duration),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [source]);
+  const { bank, slot } = s;
+  return (
+    <PadEditor
+      slot={slot}
+      meta={meta}
+      duration={duration}
+      error={s.error}
+      busy={s.busy}
+      onDone={closeSheet}
+      onRename={(n) => renamePad(bank, slot, n)}
+      onFile={async (f) => {
+        sheet.value = { kind: 'pad', bank, slot, busy: true };
+        const error = await loadSound(bank, slot, f);
+        if (sheet.value?.kind === 'pad' && sheet.value.slot === slot && sheet.value.bank === bank) sheet.value = { kind: 'pad', bank, slot, error: error ?? undefined };
+      }}
+      onMode={(m) => setPadMode(bank, slot, m)}
+      onVolume={(v) => setPadVolume(bank, slot, v)}
+      onAllow={(on) => setPadAllow(bank, slot, on)}
+      onRemove={() => void removeSound(bank, slot)}
+    />
+  );
+}
+
+function SheetView({ s }: { s: Sheet }) {
+  if (s.kind === 'pad') return <PadSheet s={s} />;
+  if (s.kind === 'menu')
+    return (
+      <WordmarkMenu
+        size={consoleData.value.size}
+        finish={saved.value.finish}
+        deskAvailable={site.deskReady}
+        canInstall={!!installPrompt.value}
+        installed={installed()}
+        onDone={closeSheet}
+        onSize={setSize}
+        onFinish={setFinish}
+        onFloat={() => {
+          const size = CONSOLE_SIZE[consoleData.value.size];
+          closeSheet();
+          void float(() => <Stage />, size);
+        }}
+        onSettings={() => openSheet({ kind: 'settings' })}
+        onInstall={async () => {
+          const p = installPrompt.value;
+          if (!p) return;
+          installPrompt.value = null;
+          await p.prompt();
+        }}
+      />
+    );
+  const devices = saved.value.devices;
+  return (
+    <Settings
+      version={__APP_VERSION__}
+      base={import.meta.env.BASE_URL}
+      headphones={{ value: devices.headphones, options: outputDevices.value, available: canPickHeadphones() }}
+      call={{ value: devices.call, options: outputDevices.value, available: canPickCall() }}
+      onDone={closeSheet}
+      onOpenPicker={() => void refreshOutputs(true)}
+      onHeadphones={(id) => update((x) => ({ ...x, devices: { ...x.devices, headphones: id } }))}
+      onCall={(id) => update((x) => ({ ...x, devices: { ...x.devices, call: id } }))}
+    />
+  );
+}
+
+/** The console and its sheet. Rendered in the tab, or in the floating window. */
+export function Stage() {
+  const d = consoleData.value;
+  const s = sheet.value;
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (floating.value && ref.current?.ownerDocument !== document) fitFloat();
+  });
+  return (
+    <div ref={ref} class={`stage stage--${d.size}${s ? ' has-sheet' : ''}`} data-finish={saved.value.finish}>
+      {d.size === 'pill' ? <Pill d={d} a={actions} /> : <Deck d={d} a={actions} />}
+      {s ? <SheetView s={s} /> : null}
+    </div>
+  );
+}
+
+/** Scales the stage down on screens narrower than the console (phones). */
+function Fit() {
+  const ref = useRef<HTMLDivElement>(null);
+  const size = consoleData.value.size;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      const vw = document.documentElement.clientWidth;
+      const gutter = vw < 500 ? 9 : 32;
+      const w = CONSOLE_SIZE[size].w;
+      const z = Math.min(1, (vw - gutter * 2) / w);
+      el.style.setProperty('zoom', z < 1 ? z.toFixed(3) : '');
+      el.style.setProperty('--gutter', `${gutter}px`);
+    };
+    fit();
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, [size]);
+  return (
+    <div ref={ref} class="fit">
+      <Stage />
+    </div>
+  );
+}
+
+export function App() {
+  if (floating.value)
+    return (
+      <p class="app__floating" role="status">
+        The console is floating. Close the floating window to bring it back.
+      </p>
+    );
+  return <Fit />;
+}

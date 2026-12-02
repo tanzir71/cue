@@ -815,3 +815,86 @@ select.input {
 .desk__outputs-label {
   padding-right: 4px;
 }
+
+/* ---------- Sheet contents ---------- */
+
+.sheet__title {
+  font: 600 22px/1 var(--font-ui);
+  color: var(--chassis-ink);
+}
+.sheet__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.sheet__col {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.sheet__keys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sheet--scroll {
+  max-height: calc(100vh - 2 * var(--gutter, 32px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.input--empty .input__value {
+  color: var(--key-ink-soft);
+}
+.input__value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+button.input {
+  cursor: pointer;
+}
+.text-button {
+  align-self: flex-start;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--chassis-ink-soft);
+  font: 500 13px/1.2 var(--font-ui);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+.text-button:hover {
+  color: var(--chassis-ink);
+}
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 500 13px/1.2 var(--font-ui);
+  letter-spacing: 0.01em;
+}
+.shortcuts__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shortcuts dt {
+  color: var(--chassis-ink);
+}
+.shortcuts dd {
+  color: var(--chassis-ink-soft);
+  text-align: right;
+}
+.about {
+  color: var(--chassis-ink);
+  font: 500 13px/1.2 var(--font-ui);
+  letter-spacing: 0.01em;
+}
+.about a {
+  color: inherit;
+  text-underline-offset: 2px;
+}

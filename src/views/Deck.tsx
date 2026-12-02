@@ -20,7 +20,14 @@ export function Deck({ d, a }: { d: ConsoleData; a?: ConsoleActions }) {
             <Bleep d={d} a={a} height={88} />
             <div class="deck__side">
               <Key label="Duck music" on={d.duck} toggle wide onClick={a?.toggleDuck} />
-              <Key label="Phrases" wide onClick={a?.setBoard ? () => a.setBoard!('phrases') : undefined} keyshortcuts="B" />
+              <Key
+                label="Phrases"
+                wide
+                disabled={!d.phrasesAvailable}
+                title={d.phrasesAvailable ? undefined : 'Phrases are on the way.'}
+                onClick={a?.setBoard ? () => a.setBoard!('phrases') : undefined}
+                keyshortcuts={d.phrasesAvailable ? 'B' : undefined}
+              />
             </div>
           </div>
         </>

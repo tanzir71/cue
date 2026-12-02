@@ -228,6 +228,7 @@ export function Pad({ pad, onDown, onUp, onMenu, onDrop }: PadProps) {
       class="pad"
       data-state={pad.state}
       data-slot={pad.slot}
+      data-pad={pad.id}
       style={style}
       disabled={pad.disabled}
       aria-label={empty ? `Add sound, pad ${pad.shortcut}` : `${pad.label}, ${MODE_WORDS[pad.mode]}`}

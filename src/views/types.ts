@@ -58,6 +58,8 @@ export const FINISHES: { id: Finish; label: string }[] = [
 ];
 
 export interface PadView {
+  /** Engine pad id (`bank-slot`), so the progress loop can find the element. */
+  id?: string;
   slot: number;
   label: string;
   shortcut: string;
@@ -115,6 +117,8 @@ export interface ConsoleData {
   outputs: Record<OutputId, boolean>;
   size: Size;
   deskAvailable: boolean;
+  /** The phrase board ships in M3; until then its key is disabled. */
+  phrasesAvailable: boolean;
   wordmarkLive: boolean;
 }
 

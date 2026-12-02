@@ -1,0 +1,55 @@
+/* The app tab (/app/) and the floating window. */
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';
+@import './console.css';
+
+.app-body {
+  min-height: 100vh;
+  background: var(--page-paper);
+  color: var(--page-ink);
+}
+
+/* The console is centred, with 32 px of space around it (9 px on phones). */
+.fit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--gutter, 32px);
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+}
+/* The Pill is wide and short: its sheets open below it. */
+.stage--pill {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.app__floating {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 32px;
+  font: 400 17px/1.5 var(--font-body);
+  text-align: center;
+}
+
+/* Floating window: exactly the console, no page around it. */
+body.float {
+  overflow: hidden;
+  background: var(--page-paper);
+}
+body.float .stage {
+  flex-wrap: nowrap;
+  width: max-content;
+}
+body.float .stage--pill {
+  flex-wrap: nowrap;
+}

@@ -30,7 +30,7 @@ export function Pill({ d, a, padsOnly }: { d: ConsoleData; a?: ConsoleActions; p
       </div>
       {pads}
       <div class="pill__level">
-        <Meter level={d.level} width={56} label="Mic level" />
+        <Meter level={d.level} width={56} label={d.mic === 'on' ? 'Mic level' : 'Output level'} />
         <MiniPad label="Deck" ariaLabel="Open the Deck" onClick={a?.openDeck} />
       </div>
     </div>
