@@ -6,7 +6,9 @@ Live: https://tanzir71.github.io/cue/
 
 ## What works now
 
-- M0: the site, its deploy pipeline and a placeholder page. The console arrives over the next milestones (see `docs/milestones.md`).
+- The landing page: what Cue is, with the Pill, Deck and Desk shown as pictures made of the real console parts. They become playable from the next milestone.
+- Privacy and sound credits pages.
+- Still to come: the console itself (`/app/`), phrases, voice and camera tools, and the browser extension (see `docs/milestones.md`).
 
 ## Develop
 
