@@ -1,0 +1,1442 @@
+{
+  "ar-ala-rasi": {
+    "lang": "ar",
+    "hash": "1cca4c4963cefa51",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ala-rasi.mp3",
+    "bytes": 41901
+  },
+  "ar-min-uyuni": {
+    "lang": "ar",
+    "hash": "9733700099945b45",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-min-uyuni.mp3",
+    "bytes": 50733
+  },
+  "ar-yatik-alafye": {
+    "lang": "ar",
+    "hash": "d125e7a5af293fc3",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-yatik-alafye.mp3",
+    "bytes": 54957
+  },
+  "ar-tislam-idak": {
+    "lang": "ar",
+    "hash": "5baf6007939d64a9",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-tislam-idak.mp3",
+    "bytes": 24621
+  },
+  "ar-dammak-khafif": {
+    "lang": "ar",
+    "hash": "f536dc6959f96e47",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-dammak-khafif.mp3",
+    "bytes": 25005
+  },
+  "ar-fil-mishmish": {
+    "lang": "ar",
+    "hash": "bb43c71dc86cc28f",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-fil-mishmish.mp3",
+    "bytes": 21933
+  },
+  "ar-wala-yhimmak": {
+    "lang": "ar",
+    "hash": "a04784ca1e413de5",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-wala-yhimmak.mp3",
+    "bytes": 41901
+  },
+  "ar-ala-ahar-min-aljamr": {
+    "lang": "ar",
+    "hash": "43b3b2800de5b7c9",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ala-ahar-min-aljamr.mp3",
+    "bytes": 52653
+  },
+  "ar-asal-basal": {
+    "lang": "ar",
+    "hash": "973edabfed32a264",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-asal-basal.mp3",
+    "bytes": 56109
+  },
+  "ar-lihafak": {
+    "lang": "ar",
+    "hash": "403ee408ab071621",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-lihafak.mp3",
+    "bytes": 38445
+  },
+  "ar-jar-qabl-dar": {
+    "lang": "ar",
+    "hash": "44560e934c199c54",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-jar-qabl-dar.mp3",
+    "bytes": 54957
+  },
+  "ar-takhira-khira": {
+    "lang": "ar",
+    "hash": "77de2627cfa51585",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-takhira-khira.mp3",
+    "bytes": 54957
+  },
+  "ar-ird-ghazal": {
+    "lang": "ar",
+    "hash": "562775fda884f81a",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ird-ghazal.mp3",
+    "bytes": 44205
+  },
+  "ar-khayr-alkalam": {
+    "lang": "ar",
+    "hash": "9aaf6acf794c0882",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-khayr-alkalam.mp3",
+    "bytes": 38445
+  },
+  "ar-sabr-miftah": {
+    "lang": "ar",
+    "hash": "f3f19db1008c8e08",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-sabr-miftah.mp3",
+    "bytes": 49965
+  },
+  "ar-ibid-an-alsharr": {
+    "lang": "ar",
+    "hash": "3aa96ff3163cbd57",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ibid-an-alsharr.mp3",
+    "bytes": 38445
+  },
+  "ar-ya-salam": {
+    "lang": "ar",
+    "hash": "359e3ca1c84dfb63",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ya-salam.mp3",
+    "bytes": 21933
+  },
+  "ar-miyye-miyye": {
+    "lang": "ar",
+    "hash": "5803760b7e290548",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-miyye-miyye.mp3",
+    "bytes": 41901
+  },
+  "ar-yikhrib-baytak": {
+    "lang": "ar",
+    "hash": "0583268260089f8e",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-yikhrib-baytak.mp3",
+    "bytes": 49197
+  },
+  "ar-mashallah": {
+    "lang": "ar",
+    "hash": "80d4808972725c66",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-mashallah.mp3",
+    "bytes": 54957
+  },
+  "ar-ya-haram": {
+    "lang": "ar",
+    "hash": "c48b895c42013671",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ya-haram.mp3",
+    "bytes": 21933
+  },
+  "ar-yalla-beena": {
+    "lang": "ar",
+    "hash": "93b965bf886d6244",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-yalla-beena.mp3",
+    "bytes": 50733
+  },
+  "ar-wallah": {
+    "lang": "ar",
+    "hash": "35f5c108120e74a1",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-wallah.mp3",
+    "bytes": 19629
+  },
+  "ar-ya-satir": {
+    "lang": "ar",
+    "hash": "dfbc8e7984e08097",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ya-satir.mp3",
+    "bytes": 30381
+  },
+  "ar-tarab": {
+    "lang": "ar",
+    "hash": "076145d5b2f35630",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-tarab.mp3",
+    "bytes": 19245
+  },
+  "ar-tuburni": {
+    "lang": "ar",
+    "hash": "41eaa5da25a5b2b8",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-tuburni.mp3",
+    "bytes": 27309
+  },
+  "ar-ghurba": {
+    "lang": "ar",
+    "hash": "765f418728225b8c",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ghurba.mp3",
+    "bytes": 26157
+  },
+  "ar-firasa": {
+    "lang": "ar",
+    "hash": "123371f933617767",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-firasa.mp3",
+    "bytes": 19245
+  },
+  "ar-nafas": {
+    "lang": "ar",
+    "hash": "c4971b264c6304d0",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-nafas.mp3",
+    "bytes": 26925
+  },
+  "ar-wanas": {
+    "lang": "ar",
+    "hash": "61b6be0612306369",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-wanas.mp3",
+    "bytes": 19245
+  },
+  "ar-nakhwa": {
+    "lang": "ar",
+    "hash": "75a9b3f30ce01894",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-nakhwa.mp3",
+    "bytes": 39981
+  },
+  "ar-ya-reet": {
+    "lang": "ar",
+    "hash": "5b81bc8a86f5faaa",
+    "voice": "@cloned",
+    "locale": "ar-AE",
+    "model": "simba-3.0",
+    "file": "public/phrases/ar/ar-ya-reet.mp3",
+    "bytes": 21933
+  },
+  "fr-moutons": {
+    "lang": "fr",
+    "hash": "f96e0c81830de230",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-moutons.mp3",
+    "bytes": 31533
+  },
+  "fr-grain-de-sel": {
+    "lang": "fr",
+    "hash": "cd62dac251dd60ce",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-grain-de-sel.mp3",
+    "bytes": 34605
+  },
+  "fr-flemme": {
+    "lang": "fr",
+    "hash": "ae1eccd64e3f669a",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-flemme.mp3",
+    "bytes": 20781
+  },
+  "fr-lapin": {
+    "lang": "fr",
+    "hash": "cf562a5e17da1a7f",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-lapin.mp3",
+    "bytes": 30381
+  },
+  "fr-carottes": {
+    "lang": "fr",
+    "hash": "13be9ea9bd31af3e",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-carottes.mp3",
+    "bytes": 26925
+  },
+  "fr-peche": {
+    "lang": "fr",
+    "hash": "a2457f2e0d0f353b",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-peche.mp3",
+    "bytes": 29613
+  },
+  "fr-poules": {
+    "lang": "fr",
+    "hash": "2a6658abaee00db0",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-poules.mp3",
+    "bytes": 28845
+  },
+  "fr-cafard": {
+    "lang": "fr",
+    "hash": "59a186cdaf855be3",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-cafard.mp3",
+    "bytes": 20781
+  },
+  "fr-petit-a-petit": {
+    "lang": "fr",
+    "hash": "6a1f632314097f90",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-petit-a-petit.mp3",
+    "bytes": 48045
+  },
+  "fr-chasse": {
+    "lang": "fr",
+    "hash": "cbb99cb6f4eb39f6",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-chasse.mp3",
+    "bytes": 41133
+  },
+  "fr-chat-echaude": {
+    "lang": "fr",
+    "hash": "760dfb69290cb839",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-chat-echaude.mp3",
+    "bytes": 47277
+  },
+  "fr-habit-moine": {
+    "lang": "fr",
+    "hash": "b631e4e942dff067",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-habit-moine.mp3",
+    "bytes": 39213
+  },
+  "fr-paris-un-jour": {
+    "lang": "fr",
+    "hash": "4724d74053927cbc",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-paris-un-jour.mp3",
+    "bytes": 40749
+  },
+  "fr-loin-des-yeux": {
+    "lang": "fr",
+    "hash": "3a571cf0148d2576",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-loin-des-yeux.mp3",
+    "bytes": 39981
+  },
+  "fr-ventre-affame": {
+    "lang": "fr",
+    "hash": "634e1004dc4c4c0d",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-ventre-affame.mp3",
+    "bytes": 41133
+  },
+  "fr-qui-se-ressemble": {
+    "lang": "fr",
+    "hash": "73d274fb91544b5c",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-qui-se-ressemble.mp3",
+    "bytes": 45741
+  },
+  "fr-bof": {
+    "lang": "fr",
+    "hash": "937a6a9af54c474c",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-bof.mp3",
+    "bytes": 26541
+  },
+  "fr-chiche": {
+    "lang": "fr",
+    "hash": "109d37d98ca4bcdf",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-chiche.mp3",
+    "bytes": 17325
+  },
+  "fr-la-classe": {
+    "lang": "fr",
+    "hash": "dadb5a43b1632f73",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-la-classe.mp3",
+    "bytes": 18093
+  },
+  "fr-ca-dechire": {
+    "lang": "fr",
+    "hash": "11c1bdc88b267d1c",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-ca-dechire.mp3",
+    "bytes": 28461
+  },
+  "fr-nimporte-quoi": {
+    "lang": "fr",
+    "hash": "0e99e929bb5f3aa1",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-nimporte-quoi.mp3",
+    "bytes": 20013
+  },
+  "fr-mon-oeil": {
+    "lang": "fr",
+    "hash": "dfdeadf4ef50a2a5",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-mon-oeil.mp3",
+    "bytes": 24237
+  },
+  "fr-le-pied": {
+    "lang": "fr",
+    "hash": "1857b00505372086",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-le-pied.mp3",
+    "bytes": 18861
+  },
+  "fr-zut-alors": {
+    "lang": "fr",
+    "hash": "79c9b6c9162a429a",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-zut-alors.mp3",
+    "bytes": 32685
+  },
+  "fr-depaysement": {
+    "lang": "fr",
+    "hash": "a5363244ed3d1796",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-depaysement.mp3",
+    "bytes": 23085
+  },
+  "fr-flaner": {
+    "lang": "fr",
+    "hash": "0ab695d4027e7c27",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-flaner.mp3",
+    "bytes": 16173
+  },
+  "fr-retrouvailles": {
+    "lang": "fr",
+    "hash": "3e9d59568fc415e7",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-retrouvailles.mp3",
+    "bytes": 20013
+  },
+  "fr-esprit-escalier": {
+    "lang": "fr",
+    "hash": "a773debbde41cd41",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-esprit-escalier.mp3",
+    "bytes": 37293
+  },
+  "fr-sillage": {
+    "lang": "fr",
+    "hash": "7b932bfbaf768aed",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-sillage.mp3",
+    "bytes": 25773
+  },
+  "fr-empechement": {
+    "lang": "fr",
+    "hash": "7e92a9a77a12ba5a",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-empechement.mp3",
+    "bytes": 28845
+  },
+  "fr-ras-le-bol": {
+    "lang": "fr",
+    "hash": "0a7ee6c626c0ee81",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-ras-le-bol.mp3",
+    "bytes": 24237
+  },
+  "fr-terroir": {
+    "lang": "fr",
+    "hash": "0f61f96e29dcf800",
+    "voice": "@cloned",
+    "locale": "fr-FR",
+    "model": "simba-3.0",
+    "file": "public/phrases/fr/fr-terroir.mp3",
+    "bytes": 18093
+  },
+  "es-pilas": {
+    "lang": "es",
+    "hash": "fb34d3ff8aca68a4",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-pilas.mp3",
+    "bytes": 33837
+  },
+  "es-tomar-el-pelo": {
+    "lang": "es",
+    "hash": "4081ad433b45f9d6",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-tomar-el-pelo.mp3",
+    "bytes": 19245
+  },
+  "es-nubes": {
+    "lang": "es",
+    "hash": "faa494d42361fd76",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-nubes.mp3",
+    "bytes": 35757
+  },
+  "es-pan-comido": {
+    "lang": "es",
+    "hash": "1daeb14ee6c49c72",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-pan-comido.mp3",
+    "bytes": 25005
+  },
+  "es-meter-la-pata": {
+    "lang": "es",
+    "hash": "7b8e71e7827d29ac",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-meter-la-pata.mp3",
+    "bytes": 21933
+  },
+  "es-media-naranja": {
+    "lang": "es",
+    "hash": "1b5451dbcbdb3bbc",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-media-naranja.mp3",
+    "bytes": 32301
+  },
+  "es-pelos-en-la-lengua": {
+    "lang": "es",
+    "hash": "cc15bacdca90c968",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-pelos-en-la-lengua.mp3",
+    "bytes": 38061
+  },
+  "es-ranas": {
+    "lang": "es",
+    "hash": "bac4223c8303d7f0",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-ranas.mp3",
+    "bytes": 42285
+  },
+  "es-madruga": {
+    "lang": "es",
+    "hash": "d7cf18c8c17ea6ce",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-madruga.mp3",
+    "bytes": 46125
+  },
+  "es-boca-cerrada": {
+    "lang": "es",
+    "hash": "8a87b58ee073d525",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-boca-cerrada.mp3",
+    "bytes": 49581
+  },
+  "es-no-hay-mal": {
+    "lang": "es",
+    "hash": "1ea1882f8f5f2d02",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-no-hay-mal.mp3",
+    "bytes": 31149
+  },
+  "es-perro-ladrador": {
+    "lang": "es",
+    "hash": "1b9f0f3e4f52e6ca",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-perro-ladrador.mp3",
+    "bytes": 49581
+  },
+  "es-dicho-hecho": {
+    "lang": "es",
+    "hash": "f3630ac5d842035c",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-dicho-hecho.mp3",
+    "bytes": 39981
+  },
+  "es-mal-tiempo": {
+    "lang": "es",
+    "hash": "2c04efb8248f703a",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-mal-tiempo.mp3",
+    "bytes": 40749
+  },
+  "es-poco-a-poco": {
+    "lang": "es",
+    "hash": "34da48757a37a8c9",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-poco-a-poco.mp3",
+    "bytes": 34605
+  },
+  "es-donde-fueres": {
+    "lang": "es",
+    "hash": "122e4b1dbd071dc0",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-donde-fueres.mp3",
+    "bytes": 53037
+  },
+  "es-que-guay": {
+    "lang": "es",
+    "hash": "7952c195dead4782",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-que-guay.mp3",
+    "bytes": 27693
+  },
+  "es-que-chido": {
+    "lang": "es",
+    "hash": "951ba37da6ab0fac",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-que-chido.mp3",
+    "bytes": 20781
+  },
+  "es-anda-ya": {
+    "lang": "es",
+    "hash": "96a870dc3b922112",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-anda-ya.mp3",
+    "bytes": 25389
+  },
+  "es-madre-mia": {
+    "lang": "es",
+    "hash": "41910f674dfdc82d",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-madre-mia.mp3",
+    "bytes": 20781
+  },
+  "es-que-fuerte": {
+    "lang": "es",
+    "hash": "754f41061776d668",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-que-fuerte.mp3",
+    "bytes": 20013
+  },
+  "es-ni-de-broma": {
+    "lang": "es",
+    "hash": "f81a8b0406e46e92",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-ni-de-broma.mp3",
+    "bytes": 21549
+  },
+  "es-me-da-igual": {
+    "lang": "es",
+    "hash": "1cfc1a27aca06cff",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-me-da-igual.mp3",
+    "bytes": 18093
+  },
+  "es-que-crack": {
+    "lang": "es",
+    "hash": "9cd9d36f6f6e509d",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-que-crack.mp3",
+    "bytes": 17325
+  },
+  "es-sobremesa": {
+    "lang": "es",
+    "hash": "08d9f1d01f68fb36",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-sobremesa.mp3",
+    "bytes": 18093
+  },
+  "es-ojala": {
+    "lang": "es",
+    "hash": "5a03a0d3f0f5c460",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-ojala.mp3",
+    "bytes": 17325
+  },
+  "es-estrenar": {
+    "lang": "es",
+    "hash": "db4eb2be96dacf7e",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-estrenar.mp3",
+    "bytes": 28845
+  },
+  "es-madrugar": {
+    "lang": "es",
+    "hash": "e60f58d89d011c0c",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-madrugar.mp3",
+    "bytes": 28461
+  },
+  "es-friolero": {
+    "lang": "es",
+    "hash": "d90cee180750f7bb",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-friolero.mp3",
+    "bytes": 28845
+  },
+  "es-merendar": {
+    "lang": "es",
+    "hash": "ec09492a79b2ec18",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-merendar.mp3",
+    "bytes": 18093
+  },
+  "es-anteayer": {
+    "lang": "es",
+    "hash": "bed04c99f45f78f3",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-anteayer.mp3",
+    "bytes": 28461
+  },
+  "es-empalagoso": {
+    "lang": "es",
+    "hash": "a0b4536605c2bf79",
+    "voice": "@cloned",
+    "locale": "es-ES",
+    "model": "simba-3.0",
+    "file": "public/phrases/es/es-empalagoso.mp3",
+    "bytes": 29997
+  },
+  "zh-mamahuhu": {
+    "lang": "zh",
+    "hash": "f660e939a8374243",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-mamahuhu.mp3",
+    "bytes": 30381
+  },
+  "zh-duiniutanqin": {
+    "lang": "zh",
+    "hash": "53bb325b255eceda",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-duiniutanqin.mp3",
+    "bytes": 27309
+  },
+  "zh-huashetianzu": {
+    "lang": "zh",
+    "hash": "d93b6c5dfbf0493f",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-huashetianzu.mp3",
+    "bytes": 30381
+  },
+  "zh-yijianshuangdiao": {
+    "lang": "zh",
+    "hash": "da3af1f80529a769",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-yijianshuangdiao.mp3",
+    "bytes": 32685
+  },
+  "zh-jingdizhiwa": {
+    "lang": "zh",
+    "hash": "be0619daaf3871e2",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-jingdizhiwa.mp3",
+    "bytes": 27309
+  },
+  "zh-shouzhudaitu": {
+    "lang": "zh",
+    "hash": "3103dfc42ea97282",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-shouzhudaitu.mp3",
+    "bytes": 25005
+  },
+  "zh-renshanrenhai": {
+    "lang": "zh",
+    "hash": "a998f94b86a6a482",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-renshanrenhai.mp3",
+    "bytes": 33069
+  },
+  "zh-taiyang-xibian": {
+    "lang": "zh",
+    "hash": "88ce0e771abc56e3",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-taiyang-xibian.mp3",
+    "bytes": 33069
+  },
+  "zh-qianli-zhixing": {
+    "lang": "zh",
+    "hash": "430fd0a5521b52bb",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-qianli-zhixing.mp3",
+    "bytes": 41901
+  },
+  "zh-sange-choupijiang": {
+    "lang": "zh",
+    "hash": "4a64812e1bfda176",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-sange-choupijiang.mp3",
+    "bytes": 45741
+  },
+  "zh-saiweng-shima": {
+    "lang": "zh",
+    "hash": "74ea7058baf47c1d",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-saiweng-shima.mp3",
+    "bytes": 43821
+  },
+  "zh-baiwen-buru-yijian": {
+    "lang": "zh",
+    "hash": "0505402e35260214",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-baiwen-buru-yijian.mp3",
+    "bytes": 29997
+  },
+  "zh-shunengshengqiao": {
+    "lang": "zh",
+    "hash": "e97b1e54cfdc2cff",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-shunengshengqiao.mp3",
+    "bytes": 25389
+  },
+  "zh-xuewuzhijing": {
+    "lang": "zh",
+    "hash": "78eaf6f932176dbd",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-xuewuzhijing.mp3",
+    "bytes": 29997
+  },
+  "zh-zhiji-zhibi": {
+    "lang": "zh",
+    "hash": "7c0f02d686528e65",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-zhiji-zhibi.mp3",
+    "bytes": 40749
+  },
+  "zh-jisuobuyu": {
+    "lang": "zh",
+    "hash": "c5610ceb91f5215d",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-jisuobuyu.mp3",
+    "bytes": 33453
+  },
+  "zh-wodetian": {
+    "lang": "zh",
+    "hash": "9bc9d2be1b11f250",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-wodetian.mp3",
+    "bytes": 21933
+  },
+  "zh-tainiule": {
+    "lang": "zh",
+    "hash": "1043a32edece7d80",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-tainiule.mp3",
+    "bytes": 19629
+  },
+  "zh-666": {
+    "lang": "zh",
+    "hash": "9574719e6f0ec93c",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-666.mp3",
+    "bytes": 32685
+  },
+  "zh-jiayou": {
+    "lang": "zh",
+    "hash": "e66fb2eec2066990",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-jiayou.mp3",
+    "bytes": 20013
+  },
+  "zh-wuyu": {
+    "lang": "zh",
+    "hash": "a627917bf1daeded",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-wuyu.mp3",
+    "bytes": 19245
+  },
+  "zh-aiya": {
+    "lang": "zh",
+    "hash": "cbfdd7a1c462ca47",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-aiya.mp3",
+    "bytes": 22701
+  },
+  "zh-dianzan": {
+    "lang": "zh",
+    "hash": "0e64e1efb3891a7f",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-dianzan.mp3",
+    "bytes": 19629
+  },
+  "zh-chigua": {
+    "lang": "zh",
+    "hash": "472bf0ac291fed2a",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-chigua.mp3",
+    "bytes": 20013
+  },
+  "zh-yuanfen": {
+    "lang": "zh",
+    "hash": "ac30225583b9ed80",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-yuanfen.mp3",
+    "bytes": 19245
+  },
+  "zh-mianzi": {
+    "lang": "zh",
+    "hash": "b19dd55297616e67",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-mianzi.mp3",
+    "bytes": 19245
+  },
+  "zh-guanxi": {
+    "lang": "zh",
+    "hash": "d999f6b70d77c546",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-guanxi.mp3",
+    "bytes": 19629
+  },
+  "zh-renao": {
+    "lang": "zh",
+    "hash": "d320351d1bfa1b87",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-renao.mp3",
+    "bytes": 19245
+  },
+  "zh-sajiao": {
+    "lang": "zh",
+    "hash": "ceab00ec7bebe25e",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-sajiao.mp3",
+    "bytes": 19245
+  },
+  "zh-xiaoquexing": {
+    "lang": "zh",
+    "hash": "01b3f4d480e24744",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-xiaoquexing.mp3",
+    "bytes": 22701
+  },
+  "zh-shanzhai": {
+    "lang": "zh",
+    "hash": "355511271b524e70",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-shanzhai.mp3",
+    "bytes": 20013
+  },
+  "zh-zhai": {
+    "lang": "zh",
+    "hash": "bc5ffdd852bcd7e7",
+    "voice": "@cloned",
+    "locale": "zh-CN",
+    "model": "simba-3.0",
+    "file": "public/phrases/zh/zh-zhai.mp3",
+    "bytes": 19245
+  },
+  "ms-jam-karet": {
+    "lang": "ms",
+    "hash": "b738dd7fae962378",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-jam-karet.mp3",
+    "bytes": 27693
+  },
+  "ms-buah-tangan": {
+    "lang": "ms",
+    "hash": "53684d6927493edc",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-buah-tangan.mp3",
+    "bytes": 27693
+  },
+  "ms-mati-kutu": {
+    "lang": "ms",
+    "hash": "8679a437b9965129",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-mati-kutu.mp3",
+    "bytes": 41517
+  },
+  "ms-cari-muka": {
+    "lang": "ms",
+    "hash": "60b6e6ffac63fc67",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-cari-muka.mp3",
+    "bytes": 26925
+  },
+  "ms-kambing-hitam": {
+    "lang": "ms",
+    "hash": "71d916b7ffb4fb2f",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-kambing-hitam.mp3",
+    "bytes": 29997
+  },
+  "ms-naik-daun": {
+    "lang": "ms",
+    "hash": "8d12908acb205858",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-naik-daun.mp3",
+    "bytes": 27309
+  },
+  "ms-tidur-ayam": {
+    "lang": "ms",
+    "hash": "1a10e40fa7d73e83",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-tidur-ayam.mp3",
+    "bytes": 29997
+  },
+  "ms-kucing-bertanduk": {
+    "lang": "ms",
+    "hash": "105e127f673f85c3",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-kucing-bertanduk.mp3",
+    "bytes": 35373
+  },
+  "ms-katak-tempurung": {
+    "lang": "ms",
+    "hash": "10d04c1bc079b029",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-katak-tempurung.mp3",
+    "bytes": 38445
+  },
+  "ms-menyelam": {
+    "lang": "ms",
+    "hash": "8ae2bc3a48f6dfb7",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-menyelam.mp3",
+    "bytes": 35757
+  },
+  "ms-udang-batu": {
+    "lang": "ms",
+    "hash": "e7cfee912b29b0a5",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-udang-batu.mp3",
+    "bytes": 60717
+  },
+  "ms-nasi-bubur": {
+    "lang": "ms",
+    "hash": "c7c397e2186a3621",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-nasi-bubur.mp3",
+    "bytes": 50733
+  },
+  "ms-aur-tebing": {
+    "lang": "ms",
+    "hash": "c4ab797dd50fcc79",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-aur-tebing.mp3",
+    "bytes": 46509
+  },
+  "ms-air-beriak": {
+    "lang": "ms",
+    "hash": "1ab1d71e15b4263d",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-air-beriak.mp3",
+    "bytes": 33837
+  },
+  "ms-tak-kenal": {
+    "lang": "ms",
+    "hash": "7584891b4fc410a9",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-tak-kenal.mp3",
+    "bytes": 33453
+  },
+  "ms-kacang-kulit": {
+    "lang": "ms",
+    "hash": "cfc456d19fa34c8a",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-kacang-kulit.mp3",
+    "bytes": 41133
+  },
+  "ms-alamak": {
+    "lang": "ms",
+    "hash": "bdbc25c2126d91bb",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-alamak.mp3",
+    "bytes": 22701
+  },
+  "ms-mantap": {
+    "lang": "ms",
+    "hash": "a2d74f7e55e9cbaa",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-mantap.mp3",
+    "bytes": 19629
+  },
+  "ms-ya-ampun": {
+    "lang": "ms",
+    "hash": "732a8b615a1529e1",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-ya-ampun.mp3",
+    "bytes": 22701
+  },
+  "ms-syok-gila": {
+    "lang": "ms",
+    "hash": "f6230b0b7647b6c3",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-syok-gila.mp3",
+    "bytes": 29229
+  },
+  "ms-asyik": {
+    "lang": "ms",
+    "hash": "160e2abfb3e95e9d",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-asyik.mp3",
+    "bytes": 19629
+  },
+  "ms-aduh": {
+    "lang": "ms",
+    "hash": "55eaa235f9d3ffee",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-aduh.mp3",
+    "bytes": 22701
+  },
+  "ms-tak-apa-lah": {
+    "lang": "ms",
+    "hash": "17942a9b8e8597c8",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-tak-apa-lah.mp3",
+    "bytes": 16941
+  },
+  "ms-kasihan": {
+    "lang": "ms",
+    "hash": "a801ed165d10fdfa",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-kasihan.mp3",
+    "bytes": 19629
+  },
+  "ms-gotong-royong": {
+    "lang": "ms",
+    "hash": "54710b0d7bef1b8b",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-gotong-royong.mp3",
+    "bytes": 24621
+  },
+  "ms-jayus": {
+    "lang": "ms",
+    "hash": "1f9b30d80e5fd1d5",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-jayus.mp3",
+    "bytes": 20013
+  },
+  "ms-gemas": {
+    "lang": "ms",
+    "hash": "a18184dd4b5408a6",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-gemas.mp3",
+    "bytes": 17325
+  },
+  "ms-rezeki": {
+    "lang": "ms",
+    "hash": "7f20cab2e41f92c2",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-rezeki.mp3",
+    "bytes": 19245
+  },
+  "ms-merantau": {
+    "lang": "ms",
+    "hash": "57d5033584cbd87b",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-merantau.mp3",
+    "bytes": 21933
+  },
+  "ms-ngabuburit": {
+    "lang": "ms",
+    "hash": "80f61aa29fb60dea",
+    "voice": "@cloned",
+    "locale": "id-ID",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-ngabuburit.mp3",
+    "bytes": 24621
+  },
+  "ms-malu": {
+    "lang": "ms",
+    "hash": "44d13d976c43fda9",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-malu.mp3",
+    "bytes": 20397
+  },
+  "ms-kiasu": {
+    "lang": "ms",
+    "hash": "884f0239012e94b5",
+    "voice": "@cloned",
+    "locale": "ms-MY",
+    "model": "simba-3.0",
+    "file": "public/phrases/ms/ms-kiasu.mp3",
+    "bytes": 20013
+  }
+}
