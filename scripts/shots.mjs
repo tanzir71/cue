@@ -40,6 +40,8 @@ if (existsSync(join(ROOT, 'app', 'index.html'))) {
     { name: 'deck', path: 'app/?size=deck', width: 1440, selector: '.console' },
     { name: 'pill', path: 'app/?size=pill', width: 1440, selector: '.console' },
     { name: 'deck-phrases', path: 'app/?size=deck&board=phrases', width: 1440, selector: '.console' },
+    { name: 'desk', path: 'app/?size=desk', width: 1440, selector: '.console' },
+    { name: 'desk-phrases', path: 'app/?size=desk&board=phrases', width: 1440, selector: '.console' },
   );
 }
 if (existsSync(join(ROOT, 'app', 'obs', 'index.html'))) shots.push({ name: 'obs', path: 'app/obs/', width: 1920 });
@@ -84,7 +86,9 @@ try {
     const page = await browser.newPage({ viewport: { width: shot.width, height: shot.width === 1920 ? 1080 : 900 }, deviceScaleFactor: 1 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    // The OBS overlay keeps trying to reach OBS, which isn't running here; the browser logs each try.
+    const expected = (t) => shot.name === 'obs' && /^WebSocket connection to 'ws:\/\/127\.0\.0\.1:4455\//.test(t);
+    page.on('console', (m) => { if (m.type() === 'error' && !expected(m.text())) errors.push(m.text()); });
     const thirdParty = [];
     page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) thirdParty.push(r.url()); });
     await page.goto(url(shot.path), { waitUntil: 'networkidle' });

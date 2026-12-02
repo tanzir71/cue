@@ -4,7 +4,7 @@ export const site = {
   consoleReady: true, // M2
   phrasesReady: true, // M3
   micReady: true, // M4
-  deskReady: false, // M5
+  deskReady: true, // M5
   extensionReleased: false, // M6: the zip is on a GitHub release and /install/ explains it
   extensionReady: false, // M6, once the store listing is live
   storeUrl: '', // M6: the Chrome Web Store listing, once it exists
