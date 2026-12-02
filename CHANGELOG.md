@@ -1,5 +1,13 @@
 # Changelog
 
+## M5: Desk, camera and OBS (2026-12-02)
+
+- The Desk at 1200 × 760 with both boards, the mic column, the camera column and the outputs footer; sheets open over the camera column.
+- Camera preview and output (1280 × 720 at 30 fps) through a WebGL2 compositor: Natural, Soft light, Blur and Backdrop, with MediaPipe's selfie segmenter in a worker (self-hosted model and WASM).
+- Moments: Name tag, Be right back, 5-minute timer and confetti (a name tag flash with reduced motion), shared by the camera output and the overlay.
+- OBS link over obs-websocket v5: Settings fields, reconnect with backoff, the OBS bank for scenes, recording and the replay buffer, and triggers sent as custom events.
+- The OBS overlay at `/app/obs/`: transparent 1920 × 1080 page that plays factory pads and phrases and draws the moments.
+
 ## M4: microphone and voice (2026-12-02)
 
 - Mic first run, blocked and missing states; meter worklet with a 300 ms release and the "Too loud" rule.
