@@ -22,7 +22,8 @@ Live: https://tanzir71.github.io/cue/ (console: https://tanzir71.github.io/cue/a
 - Moments: Name tag (name and role in Settings), Be right back (mutes the mic until you turn it off), a 5-minute timer and confetti, drawn into the camera output.
 - Outputs footer on the Desk: choose whether pads and voice go to Headphones, Recording, OBS and Call.
 - OBS: in Settings, enter the OBS WebSocket address and password and press Connect. The Banks control gains an OBS bank (scenes on the first 14 pads, `1` to `X`; Record in OBS on `C`; Save replay on `V`). Copy the browser source URL into an OBS Browser source (1920 × 1080) to show moments and play pads and phrases in OBS's mix; the overlay lives at `/app/obs/`.
-- Still to come: the browser extension (see `docs/milestones.md`).
+- Call extension for Chrome and Edge: adds Cue Camera and Cue Mic to Google Meet, Microsoft Teams, Zoom and Slack in the browser. Pick them in the meeting and the call gets the console's camera output and call mix, over a WebRTC link that stays on your computer. The toolbar popup is the Pill with the Me only / Live switch. Ctrl+Shift+1 to 4 fire pads while another app has focus; more shortcuts can be set. Install it from the zip on the GitHub release: https://tanzir71.github.io/cue/install/
+- Not in the Chrome Web Store or Edge Add-ons yet (the listings are the owner's; see `docs/build/store-listing.md`).
 
 ## Develop
 
@@ -35,6 +36,7 @@ npm run typecheck
 npm test
 npm run build        # BASE_PATH defaults to /cue/
 npm run shots        # screenshots of the built site in .shots/ (needs: npx playwright install chromium)
+npm run extension    # the call extension: dist-extension/ and release/cue-extension-<version>.zip
 npm run voices       # phrase voices, see docs/phrases/README.md
 node scripts/fonts.mjs   # regenerate src/styles/fonts.css after a font package update
 node scripts/icons.mjs   # regenerate the app icons in public/icons/ from public/favicon.svg

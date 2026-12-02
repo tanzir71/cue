@@ -1,5 +1,13 @@
 # Changelog
 
+## M6: call extension (2026-12-02)
+
+- Spike: bridge A (WebRTC loopback between the console tab and the meeting page) chosen; about 50 ms added to audio, 1280 × 720 video, recovers from a console reload in about 2 s.
+- MV3 extension in `extension/`: Cue Mic and Cue Camera in Meet, Teams, Zoom and Slack in the browser; the browser's own permission still decides; the real device if the console doesn't answer.
+- The console opens pinned when a call needs it; the toolbar popup is the Pill with the Me only / Live switch; ten global shortcuts, four with keys.
+- `npm run extension` builds the zip; `/install/` has the steps for Chrome and Edge, and "Add to Chrome" links to it.
+- Store listing text, permission notes and screenshots prepared for the owner.
+
 ## M5: Desk, camera and OBS (2026-12-02)
 
 - The Desk at 1200 × 760 with both boards, the mic column, the camera column and the outputs footer; sheets open over the camera column.
