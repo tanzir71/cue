@@ -2,7 +2,7 @@
 // (see docs/milestones.md).
 export const site = {
   consoleReady: true, // M2
-  phrasesReady: false, // M3
+  phrasesReady: true, // M3
   micReady: false, // M4
   deskReady: false, // M5
   extensionReleased: false, // M6: the zip is on a GitHub release and /install/ explains it

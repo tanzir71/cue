@@ -768,3 +768,8 @@
     padding: 0 4px;
   }
 }
+
+/* The live phrase board wraps the controls and keys without changing the panel's layout. */
+.board-panel__live {
+  display: contents;
+}

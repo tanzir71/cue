@@ -3,9 +3,10 @@
 import { signal } from '@preact/signals';
 import { render, type ComponentChildren } from 'preact';
 import { FACTORY_PADS, PAD_KEYS } from '../content/factory';
-import { pack } from '../content/phrases';
+import { items, pack, type CategoryId, type LangCode } from '../content/phrases';
 import * as engine from '../engine/audio/engine';
 import { prerender } from '../engine/audio/factory';
+import { loadIndex, phraseBuffer, recorded, sayPhrase } from '../engine/audio/phrases';
 import { site } from '../site.config';
 import { load, saveFinish } from '../state/persist';
 import { BleepKey, Key, Knob, LiveSwitch, Meter, Pad } from '../ui/controls';
@@ -49,11 +50,86 @@ const FIVE_WAYS: { id: string; lang: 'ar' | 'fr' | 'es' | 'zh' | 'ms'; shown: st
 ];
 
 function fiveWays(): PhraseView[] {
+  const sounding = engine.playing.value;
+  const rec = recorded.value;
   return FIVE_WAYS.map(({ id, lang, shown }) => {
     const p = pack(lang);
     const item = p.categories.flatMap((c) => c.items).find((i) => i.id === id)!;
-    return { item, pack: p, hasAudio: true, meaningText: shown };
+    return { item, pack: p, hasAudio: !site.phrasesReady || !rec || rec.has(id), meaningText: shown, playing: !!sounding[id] };
   });
+}
+
+/* ---------- The live phrase board (from M3) ---------- */
+
+const boardLang = signal<LangCode>('ar');
+const boardCategory = signal<CategoryId>('idioms');
+const PHRASE_DIGITS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'];
+
+/** Fetches the clips on show, so the first press plays at once. */
+function warm(ids: string[]) {
+  loadIndex().then(
+    ({ ids: has }) => ids.filter((id) => has.has(id)).forEach((id) => void phraseBuffer(id).catch(() => undefined)),
+    () => undefined,
+  );
+}
+const shownIds = () => items(boardLang.value, boardCategory.value).map((i) => i.id);
+
+function LivePhraseBoard() {
+  const lang = boardLang.value;
+  const category = boardCategory.value;
+  const sounding = engine.playing.value;
+  const rec = recorded.value;
+  const p = pack(lang);
+  const list = items(lang, category);
+  return (
+    <div
+      class="board-panel__live"
+      onKeyDown={(e) => {
+        // Keys 1 to 8 play the board while it has focus, as in the console.
+        const i = PHRASE_DIGITS.indexOf(e.code);
+        const item = list[i];
+        if (!item || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!rec || rec.has(item.id)) void sayPhrase(item.id);
+      }}
+    >
+      <div class="board-panel__controls">
+        <LanguageSwitch
+          value={lang}
+          onChange={(l) => {
+            boardLang.value = l;
+            warm(shownIds());
+          }}
+        />
+        <CategorySwitch
+          value={category}
+          onChange={(c) => {
+            boardCategory.value = c;
+            warm(shownIds());
+          }}
+        />
+      </div>
+      <PhraseGrid deps={[lang, category]}>
+        {list.map((item, i) => (
+          <PhrasePad
+            key={item.id}
+            view={{ item, pack: p, shortcut: String(i + 1), playing: !!sounding[item.id], hasAudio: !rec || rec.has(item.id) }}
+            onDown={(id) => void sayPhrase(id)}
+          />
+        ))}
+      </PhraseGrid>
+    </div>
+  );
+}
+
+function FiveWays() {
+  return (
+    <PhraseGrid deps={[]}>
+      {fiveWays().map((v) => (
+        <PhrasePad key={v.item.id} view={v} height={112} onDown={site.phrasesReady ? (id) => void sayPhrase(id) : undefined} />
+      ))}
+    </PhraseGrid>
+  );
 }
 
 /* ---------- The playable hero Pill (from M2) ---------- */
@@ -158,6 +234,7 @@ const exhibits: Record<string, (el: HTMLElement) => void> = {
       w >= 1200 ? <Desk d={deskDisplay()} preview={<img src={preview} alt="" width="340" height="192" />} /> : <Deck d={deckDisplay()} />,
     ),
   'phrase-board': (el) => {
+    if (site.phrasesReady) return mount(el, <LivePhraseBoard />);
     const views = phraseViews('ar', 'idioms', 0, 0.6);
     mount(
       el,
@@ -174,15 +251,7 @@ const exhibits: Record<string, (el: HTMLElement) => void> = {
       </>,
     );
   },
-  'five-ways': (el) =>
-    mount(
-      el,
-      <PhraseGrid deps={[]}>
-        {fiveWays().map((v) => (
-          <PhrasePad key={v.item.id} view={v} height={112} />
-        ))}
-      </PhraseGrid>,
-    ),
+  'five-ways': (el) => mount(el, <FiveWays />),
   'switch-me': (el) => mount(el, <LiveSwitch live={false} />),
   'switch-live': (el) => mount(el, <LiveSwitch live />),
   meeting: (el) => mountScaled(el, (w) => (w >= 1200 ? <MeetingMock d={meetingPill()} /> : <MeetingMock d={meetingPill()} compact padsOnly={w < 596} />)),
@@ -192,13 +261,28 @@ const exhibits: Record<string, (el: HTMLElement) => void> = {
 for (const el of document.querySelectorAll<HTMLElement>('[data-exhibit]')) {
   const name = el.dataset.exhibit ?? '';
   // Display mode: a picture made of real controls. Nothing in it is focusable or announced.
-  // The hero Pill is the one exhibit you can play, once the console is live.
-  el.inert = !(name === 'hero-pill' && site.consoleReady);
+  // The hero Pill plays once the console is live, and the phrase board and the five keys once phrases are.
+  const live = (name === 'hero-pill' && site.consoleReady) || ((name === 'phrase-board' || name === 'five-ways') && site.phrasesReady);
+  el.inert = !live;
   exhibits[name]?.(el);
 }
 
 if (site.consoleReady) {
   pickableFinishes();
   prerender(heroPads.map((p) => p.sound));
+}
+
+// Fetch the phrase clips on show once the Phrases section comes near.
+const phrasesSection = document.getElementById('phrases');
+if (site.phrasesReady && phrasesSection && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      warm([...shownIds(), ...FIVE_WAYS.map((f) => f.id)]);
+    },
+    { rootMargin: '600px 0px' },
+  );
+  io.observe(phrasesSection);
 }
 
