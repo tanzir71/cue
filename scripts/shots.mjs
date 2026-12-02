@@ -3,7 +3,7 @@
 //
 //   node scripts/shots.mjs            build, then shoot every page that exists
 //   node scripts/shots.mjs --no-build shoot the existing dist/
-//   node scripts/shots.mjs --og       also write public/og.png (1200 x 630, from the hero)
+//   node scripts/shots.mjs --og       also write public/og.png (1200 x 630, the top of the 1440 landing)
 //
 // Chromium only (npx playwright install chromium).
 
@@ -45,6 +45,38 @@ if (existsSync(join(ROOT, 'app', 'index.html'))) {
 if (existsSync(join(ROOT, 'app', 'obs', 'index.html'))) shots.push({ name: 'obs', path: 'app/obs/', width: 1920 });
 if (existsSync(join(ROOT, 'install', 'index.html'))) shots.push({ name: 'install-1440', path: 'install/', width: 1440, full: true });
 
+/** Runs in the page: static text blocks and exhibits (with everything they draw) must not overlap. */
+function findOverlaps() {
+  const sel = 'main h1, main h2, main h3, main p, main .btn, main [data-exhibit], nav a, footer a, footer p';
+  const boxes = [];
+  for (const e of document.querySelectorAll(sel)) {
+    if (e.closest('[data-exhibit]') !== null && !e.matches('[data-exhibit]')) continue;
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    let { left, top, right, bottom } = r;
+    if (e.matches('[data-exhibit]')) {
+      for (const c of e.querySelectorAll('*')) {
+        const q = c.getBoundingClientRect();
+        if (!q.width || !q.height) continue;
+        left = Math.min(left, q.left); top = Math.min(top, q.top); right = Math.max(right, q.right); bottom = Math.max(bottom, q.bottom);
+      }
+    }
+    const name = e.dataset.exhibit ? `exhibit ${e.dataset.exhibit}` : `${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 24)}"`;
+    boxes.push({ e, name, left, top, right, bottom });
+  }
+  const out = [];
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 1 && oy > 1) out.push(`${a.name} / ${b.name}`);
+    }
+  }
+  return out;
+}
+
 const browser = await chromium.launch();
 const failures = [];
 try {
@@ -68,6 +100,7 @@ try {
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0) failures.push(`${shot.name}: scrolls sideways by ${overflow}px`);
+    if (shot.full) for (const o of await page.evaluate(findOverlaps)) failures.push(`${shot.name}: overlap ${o}`);
     for (const e of errors) failures.push(`${shot.name}: ${e}`);
     for (const r of thirdParty) failures.push(`${shot.name}: third-party request ${r}`);
     console.log(`shot ${shot.name}`);
@@ -75,11 +108,12 @@ try {
   }
 
   if (argv.includes('--og')) {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-    await page.goto(url('?og'), { waitUntil: 'networkidle' });
+    // The top of the 1440 landing (nav and hero), 1320 x 693 CSS px, scaled to 1200 x 630.
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1200 / 1320 });
+    await page.goto(url(''), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
-    await page.screenshot({ path: join(ROOT, 'public', 'og.png') });
+    await page.screenshot({ path: join(ROOT, 'public', 'og.png'), clip: { x: 60, y: 0, width: 1320, height: 693 } });
     console.log('wrote public/og.png');
     await page.close();
   }
