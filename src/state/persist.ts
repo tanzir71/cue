@@ -37,6 +37,9 @@ export interface Saved {
   size: Size;
   finish: Finish;
   duck: boolean;
+  /** Phrase keys show their meaning and how to say it (the phrase board's toggles). */
+  meanings: boolean;
+  sayIt: boolean;
   pads: PadMeta[];
   devices: { headphones: string; call: string; mic: string; camera: string };
 }
@@ -75,6 +78,8 @@ export function defaults(): Saved {
     size: 'deck',
     finish: 'cobalt',
     duck: true,
+    meanings: true,
+    sayIt: true,
     pads: factoryPads(),
     devices: { headphones: '', call: '', mic: '', camera: '' },
   };
@@ -82,6 +87,8 @@ export function defaults(): Saved {
 
 const CONTEXT_IDS: ContextId[] = ['standup', 'client', 'podcast', 'stream'];
 const FINISH_IDS: Finish[] = ['cobalt', 'graphite', 'putty'];
+const LANG_IDS: LangCode[] = ['ar', 'fr', 'es', 'zh', 'ms'];
+const CATEGORY_IDS: CategoryId[] = ['idioms', 'proverbs', 'reactions', 'words'];
 
 /** Reads `cue.v1`, keeping anything valid and filling the rest from the defaults. */
 export function load(): Saved {
@@ -97,7 +104,13 @@ export function load(): Saved {
   const contexts = { ...d.contexts };
   for (const id of CONTEXT_IDS) {
     const c = r.contexts?.[id];
-    if (c && typeof c === 'object') contexts[id] = { ...contextDefaults(), ...c, outputs: { ...contextDefaults().outputs, ...c.outputs } };
+    if (c && typeof c === 'object') {
+      const x = { ...contextDefaults(), ...c, outputs: { ...contextDefaults().outputs, ...c.outputs } };
+      if (!LANG_IDS.includes(x.lang)) x.lang = 'ar';
+      if (!CATEGORY_IDS.includes(x.category)) x.category = 'idioms';
+      if (x.board !== 'sounds' && x.board !== 'phrases') x.board = 'sounds';
+      contexts[id] = x;
+    }
   }
   return {
     v: 1,
@@ -106,6 +119,8 @@ export function load(): Saved {
     size: r.size === 'pill' || r.size === 'deck' || r.size === 'desk' ? r.size : d.size,
     finish: FINISH_IDS.includes(r.finish as Finish) ? (r.finish as Finish) : d.finish,
     duck: typeof r.duck === 'boolean' ? r.duck : d.duck,
+    meanings: typeof r.meanings === 'boolean' ? r.meanings : d.meanings,
+    sayIt: typeof r.sayIt === 'boolean' ? r.sayIt : d.sayIt,
     pads: Array.isArray(r.pads) ? r.pads.filter((p) => p && typeof p.slot === 'number' && typeof p.bank === 'number') : d.pads,
     devices: { ...d.devices, ...r.devices },
   };

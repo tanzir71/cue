@@ -1,11 +1,13 @@
 // Keyboard map (console.md, "Keyboard"). Attached to the app tab and to the floating window.
 import { prefs, sheet, live } from '../state/store';
-import { bleepDown, bleepUp, closeSheet, editPad, padDown, padUp, setBank, setLive, stopAll, toggleMute, voiceDown, voiceUp } from './actions';
+import { bleepDown, bleepUp, closeSheet, editPad, padDown, padUp, phraseAt, setBank, setLive, stepCategory, stopAll, toggleBoard, toggleMute, voiceDown, voiceUp } from './actions';
+import { board } from './data';
 import { VOICES } from '../views/types';
 
 /** Physical keys, so the grid keeps its shape on any keyboard layout. */
 export const PAD_CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyZ', 'KeyX', 'KeyC', 'KeyV'];
 const VOICE_CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6'];
+const PHRASE_CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'];
 
 const heldPads = new Map<string, { bank: number; slot: number }>();
 const heldVoices = new Set<string>();
@@ -50,8 +52,10 @@ function onKeyDown(e: KeyboardEvent) {
     }
     return;
   }
-  const slot = PAD_CODES.indexOf(code);
-  if (code === 'Space' || slot >= 0) e.preventDefault();
+  const phrases = board.value === 'phrases';
+  const slot = phrases ? -1 : PAD_CODES.indexOf(code);
+  const phrase = phrases && !e.shiftKey ? PHRASE_CODES.indexOf(code) : -1;
+  if (code === 'Space' || slot >= 0 || phrase >= 0) e.preventDefault();
   if (e.repeat) return;
   if (code === 'Space') {
     bleepHeld = true;
@@ -60,9 +64,15 @@ function onKeyDown(e: KeyboardEvent) {
     setLive(!live.value);
   } else if (code === 'KeyM' && !e.shiftKey) {
     toggleMute();
+  } else if (code === 'KeyB' && !e.shiftKey) {
+    toggleBoard();
   } else if (code === 'BracketLeft' || code === 'BracketRight') {
     e.preventDefault();
-    setBank(prefs.value.bank + (code === 'BracketLeft' ? -1 : 1));
+    const step = code === 'BracketLeft' ? -1 : 1;
+    if (phrases) stepCategory(step);
+    else setBank(prefs.value.bank + step);
+  } else if (phrase >= 0) {
+    phraseAt(phrase);
   } else if (slot >= 0) {
     const bank = prefs.value.bank;
     if (e.shiftKey) editPad(slot, null, bank);

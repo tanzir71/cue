@@ -1,6 +1,6 @@
 // The app's state as signals. Persisted parts live in `saved` and are written back to cue.v1.
 import { computed, effect, signal } from '@preact/signals';
-import type { ContextId, Size } from '../views/types';
+import type { Board, ContextId, Size } from '../views/types';
 import { load, save, type ContextPrefs, type PadMeta, type Saved } from './persist';
 
 export const saved = signal<Saved>(load());
@@ -24,7 +24,8 @@ export const bleeping = signal(false);
 export type Sheet =
   | { kind: 'menu' }
   | { kind: 'settings' }
-  | { kind: 'pad'; bank: number; slot: number; error?: string; busy?: boolean };
+  | { kind: 'pad'; bank: number; slot: number; error?: string; busy?: boolean }
+  | { kind: 'phrase'; id: string; note?: string };
 export const sheet = signal<Sheet | null>(null);
 /** Where the console is shown: in this tab, or a floating window. */
 export const floating = signal<null | 'pip' | 'popup'>(null);
@@ -35,6 +36,9 @@ export const installPrompt = signal<{ prompt(): Promise<unknown> } | null>(null)
 const params = new URLSearchParams(location.search);
 const sizeParam = params.get('size');
 export const sizeOverride = signal<Size | null>(sizeParam === 'pill' || sizeParam === 'deck' ? sizeParam : null);
+const boardParam = params.get('board');
+/** `?board=phrases` opens the phrase board for this visit (screenshots and links), without saving it. */
+export const boardOverride = signal<Board | null>(boardParam === 'sounds' || boardParam === 'phrases' ? boardParam : null);
 
 export const size = computed<Size>(() => {
   const s = sizeOverride.value ?? saved.value.size;

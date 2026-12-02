@@ -35,6 +35,7 @@ export function PhrasePad({ view, onDown, onMenu, onDragStart, height }: PhraseP
       class={`phrase${view.playing ? ' is-on' : ''}`}
       data-script={script}
       data-id={item.id}
+      data-pad={item.id}
       style={style}
       title={title}
       aria-disabled={view.hasAudio ? undefined : true}

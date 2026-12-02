@@ -20,8 +20,10 @@ export interface SettingsProps {
 }
 
 export const SHORTCUTS: [string, string][] = [
-  ['1–4, Q–R, A–F, Z–V', 'Pads (current bank)'],
-  ['[ and ]', 'Previous or next bank'],
+  ['1–4, Q–R, A–F, Z–V', 'Pads in the Sounds board (current bank)'],
+  ['1–8', 'Phrases in the Phrases board'],
+  ['[ and ]', 'Previous or next bank (Sounds) or category (Phrases)'],
+  ['B', 'Switch board'],
   ['Space (hold)', 'Bleep'],
   ['M', 'Mute'],
   ['Shift+L', 'Me only or Live to call'],

@@ -5,6 +5,8 @@ import { Key } from '../ui/controls';
 
 interface SheetProps {
   title: string;
+  /** Shown in place of the title text (for a phrase in its own script). */
+  heading?: ComponentChildren;
   onDone?: () => void;
   width?: number;
   class?: string;
@@ -12,7 +14,7 @@ interface SheetProps {
   onDropFile?: (file: File) => void;
 }
 
-export function Sheet({ title, onDone, width, class: extra, children, onDropFile }: SheetProps) {
+export function Sheet({ title, heading, onDone, width, class: extra, children, onDropFile }: SheetProps) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     // Move focus into the sheet when it opens, so the keyboard follows.
@@ -40,7 +42,7 @@ export function Sheet({ title, onDone, width, class: extra, children, onDropFile
   return (
     <section ref={ref} class={`sheet chassis${extra ? ` ${extra}` : ''}`} style={width ? { width: `${width}px` } : undefined} aria-label={title} {...drop}>
       <div class="sheet__head">
-        <h2 class="sheet__title">{title}</h2>
+        <h2 class="sheet__title">{heading ?? title}</h2>
         {onDone ? <Key label="Done" onClick={onDone} /> : null}
       </div>
       {children}

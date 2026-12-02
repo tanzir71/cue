@@ -1,11 +1,15 @@
 // What the console's controls do in the app.
 import type { PadMode } from '../content/factory';
+import { CATEGORIES, copyForChat, findItem, items, type CategoryId, type LangCode } from '../content/phrases';
 import * as engine from '../engine/audio/engine';
+import { clipUrl, recorded, retryLang, sayPhrase } from '../engine/audio/phrases';
 import { tapOrHold } from '../engine/audio/tapHold';
 import { sounds } from '../state/idb';
 import { FACTORY_VOLUME, type PadMeta } from '../state/persist';
-import { bleeping, live, muted, padAt, padId, prefs, removePad, setPad, sheet, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
-import { VOICES, type ConsoleActions, type ContextId, type Finish, type Size, type VoiceId } from '../views/types';
+import { site } from '../site.config';
+import { bleeping, boardOverride, live, muted, padAt, padId, prefs, removePad, setPad, sheet, size, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
+import { board } from './data';
+import { VOICES, type Board, type ConsoleActions, type ContextId, type Finish, type Size, type VoiceId } from '../views/types';
 
 export const MAX_BYTES = 20 * 1024 * 1024;
 export const MAX_SECONDS = 60;
@@ -136,6 +140,7 @@ export function setLive(on: boolean) {
 export function setContext(c: ContextId) {
   // Safety: a new context always starts in Me only.
   live.value = false;
+  boardOverride.value = null;
   update((s) => ({ ...s, context: c }));
 }
 
@@ -160,6 +165,104 @@ export function bleepDown() {
 export function bleepUp() {
   bleeping.value = false;
   engine.bleep(false);
+}
+
+/* ---------- Phrase board ---------- */
+
+export function setBoard(b: Board) {
+  boardOverride.value = null;
+  updatePrefs({ board: b });
+}
+
+export function toggleBoard() {
+  if (size.value === 'pill' || !site.phrasesReady) return;
+  setBoard(board.value === 'phrases' ? 'sounds' : 'phrases');
+}
+
+/** Changing language keeps the category. */
+export function setLang(l: LangCode) {
+  updatePrefs({ lang: l });
+}
+
+export function setCategory(c: CategoryId) {
+  updatePrefs({ category: c });
+}
+
+export function stepCategory(step: number) {
+  const i = CATEGORIES.findIndex((c) => c.id === prefs.value.category);
+  setCategory(CATEGORIES[(i + step + CATEGORIES.length) % CATEGORIES.length]!.id);
+}
+
+export const toggleMeanings = () => update((s) => ({ ...s, meanings: !s.meanings }));
+export const toggleSayIt = () => update((s) => ({ ...s, sayIt: !s.sayIt }));
+
+export function phraseDown(id: string) {
+  if (recorded.value && !recorded.value.has(id)) return;
+  void sayPhrase(id);
+}
+
+/** Keys 1 to 8 on the phrase board. */
+export function phraseAt(i: number) {
+  const item = items(prefs.value.lang, prefs.value.category)[i];
+  if (item) phraseDown(item.id);
+}
+
+export function phraseMenu(id: string, from?: HTMLElement | null) {
+  openSheet({ kind: 'phrase', id }, from);
+}
+
+/** Dragging a key out drops its clip into Slack or any app that takes files (Chrome and Edge). */
+export function phraseDragStart(id: string, e: DragEvent) {
+  const dt = e.dataTransfer;
+  if (!dt) return;
+  const url = new URL(clipUrl(id), location.href).href;
+  dt.setData('DownloadURL', `audio/mpeg:${id}.mp3:${url}`);
+  dt.effectAllowed = 'copy';
+}
+
+export function retryPhrases() {
+  void retryLang(prefs.value.lang);
+}
+
+async function writeClipboard(text: string, doc: Document): Promise<boolean> {
+  const nav = doc.defaultView?.navigator ?? navigator;
+  try {
+    await nav.clipboard.writeText(text);
+    return true;
+  } catch {
+    // The floating window or an older browser: copy through a hidden text field.
+    const back = doc.activeElement as HTMLElement | null;
+    const area = doc.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    doc.body.append(area);
+    area.select();
+    const ok = doc.execCommand('copy');
+    area.remove();
+    back?.focus({ preventScroll: true });
+    return ok;
+  }
+}
+
+/** Phrase menu: "Copy for chat" or "Copy text". */
+export async function copyPhrase(id: string, what: 'chat' | 'text', from: HTMLElement) {
+  const found = findItem(id);
+  if (!found) return;
+  const text = what === 'chat' ? copyForChat(found.pack, found.item) : found.item.native;
+  const ok = await writeClipboard(text, from.ownerDocument);
+  if (sheet.value?.kind === 'phrase' && sheet.value.id === id) sheet.value = { kind: 'phrase', id, note: ok ? 'Copied.' : 'Can’t copy here. Select the text and copy it instead.' };
+}
+
+/** Phrase menu: "Save clip" downloads `<id>.mp3`. */
+export function saveClip(id: string, from: HTMLElement) {
+  const a = from.ownerDocument.createElement('a');
+  a.href = new URL(clipUrl(id), location.href).href;
+  a.download = `${id}.mp3`;
+  from.ownerDocument.body.append(a);
+  a.click();
+  a.remove();
 }
 
 export const toggleMute = () => (muted.value = !muted.value);
@@ -194,5 +297,14 @@ export const actions: ConsoleActions = {
   stopAll,
   openMenu: (el) => toggleMenu(el),
   openDeck: () => setSize('deck'),
+  setBoard,
+  setLang,
+  setCategory,
+  toggleMeanings,
+  toggleSayIt,
+  phraseDown,
+  phraseMenu,
+  phraseDragStart,
+  retryPhrases,
 };
 

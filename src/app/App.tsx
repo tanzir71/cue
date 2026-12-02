@@ -1,15 +1,17 @@
 // The app tab: the console (Pill or Deck) centred on the page, with any open sheet beside it.
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { bufferFor } from '../engine/audio/engine';
-import { canPickCall, canPickHeadphones } from '../engine/audio/engine';
+import { findItem } from '../content/phrases';
+import { bufferFor, canPickCall, canPickHeadphones } from '../engine/audio/engine';
+import { recorded } from '../engine/audio/phrases';
 import { site } from '../site.config';
 import { floating, installPrompt, padAt, saved, sheet, update, type Sheet } from '../state/store';
 import { Deck } from '../views/Deck';
 import { PadEditor } from '../views/PadEditor';
+import { PhraseMenu } from '../views/PhraseMenu';
 import { Pill } from '../views/Pill';
 import { Settings } from '../views/Settings';
 import { WordmarkMenu } from '../views/WordmarkMenu';
-import { actions, closeSheet, loadSound, openSheet, removeSound, renamePad, setFinish, setPadAllow, setPadMode, setPadVolume, setSize } from './actions';
+import { actions, closeSheet, copyPhrase, loadSound, openSheet, removeSound, renamePad, saveClip, setFinish, setPadAllow, setPadMode, setPadVolume, setSize } from './actions';
 import { consoleData } from './data';
 import { outputDevices, refreshOutputs } from './devices';
 import { CONSOLE_SIZE, fitFloat, float } from './float';
@@ -59,6 +61,23 @@ function PadSheet({ s }: { s: Extract<Sheet, { kind: 'pad' }> }) {
 
 function SheetView({ s }: { s: Sheet }) {
   if (s.kind === 'pad') return <PadSheet s={s} />;
+  if (s.kind === 'phrase') {
+    const found = findItem(s.id);
+    if (!found) return null;
+    const rec = recorded.value;
+    return (
+      <PhraseMenu
+        pack={found.pack}
+        item={found.item}
+        hasAudio={!rec || rec.has(s.id)}
+        note={s.note}
+        onDone={closeSheet}
+        onCopyChat={(el) => void copyPhrase(s.id, 'chat', el)}
+        onSaveClip={(el) => saveClip(s.id, el)}
+        onCopyText={(el) => void copyPhrase(s.id, 'text', el)}
+      />
+    );
+  }
   if (s.kind === 'menu')
     return (
       <WordmarkMenu
