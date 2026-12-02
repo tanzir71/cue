@@ -5,9 +5,11 @@ import { registerSW } from 'virtual:pwa-register';
 import '../styles/app.css';
 import * as engine from '../engine/audio/engine';
 import { prerender } from '../engine/audio/factory';
+import { configureMic, setCleanup, setDuck, setMicGain, setMonitor, setVoice } from '../engine/audio/mic';
 import { loadIndex, loadLang } from '../engine/audio/phrases';
 import { site } from '../site.config';
-import { installPrompt, live, prefs, saved } from '../state/store';
+import { installPrompt, live, muted, prefs, saved } from '../state/store';
+import { micOn } from './actions';
 import { App } from './App';
 import { board } from './data';
 import { watchDevices } from './devices';
@@ -17,6 +19,38 @@ render(<App />, document.getElementById('app')!);
 attachKeyboard(document);
 
 effect(() => engine.setLive(live.value));
+
+// The mic chain follows the saved knobs, voice and Duck music.
+configureMic({ gain: saved.value.gain, cleanup: prefs.value.cleanup, monitor: saved.value.monitor, voice: prefs.value.voice, duck: saved.value.duck });
+effect(() => setMicGain(saved.value.gain));
+effect(() => setMonitor(saved.value.monitor));
+effect(() => setCleanup(prefs.value.cleanup));
+effect(() => setVoice(prefs.value.voice));
+effect(() => setDuck(saved.value.duck));
+effect(() => {
+  const m = muted.value;
+  if (m || engine.started()) engine.setMuted(m);
+});
+
+// If the mic was on last time and the browser still allows it, it comes back with the first press
+// (audio can only start from a press or a key).
+async function resumeMic() {
+  if (!saved.value.micOn || !site.micReady) return;
+  try {
+    const p = await navigator.permissions?.query({ name: 'microphone' as PermissionName });
+    if (p?.state !== 'granted') return;
+  } catch {
+    return;
+  }
+  const go = () => {
+    removeEventListener('pointerdown', go, true);
+    removeEventListener('keydown', go, true);
+    void micOn();
+  };
+  addEventListener('pointerdown', go, true);
+  addEventListener('keydown', go, true);
+}
+void resumeMic();
 effect(() => {
   const o = prefs.value.outputs;
   engine.setOutput('headphones', o.headphones);

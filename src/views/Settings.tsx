@@ -1,14 +1,30 @@
 // Settings (console.md: not designed; a 340-wide scrollable sheet with the pad editor's fields).
 import { brand } from '../brand';
+import { Key, Knob } from '../ui/controls';
 import { Field, Sheet } from './Sheet';
+import type { MicState } from './types';
 
 export interface DeviceOption {
   id: string;
   label: string;
 }
 
+export interface MicSettings {
+  value: string;
+  options: DeviceOption[];
+  state: MicState;
+  knobs: { cleanup: number; gain: number; monitor: number };
+  monitorHint: boolean;
+  tooLoud: boolean;
+}
+
 export interface SettingsProps {
   version: string;
+  mic: MicSettings;
+  onMic: (id: string) => void;
+  onMicOn: () => void;
+  onMicOff: () => void;
+  onKnob: (k: 'cleanup' | 'gain' | 'monitor', v: number) => void;
   headphones: { value: string; options: DeviceOption[]; available: boolean };
   call: { value: string; options: DeviceOption[]; available: boolean };
   onDone: () => void;
@@ -46,9 +62,51 @@ function DevicePicker({ id, value, options, onChange, onOpen, emptyLabel }: { id
   );
 }
 
+/** The mic's state, then the Desk's three knobs (the Desk itself arrives in M5). */
+function MicControls({ p }: { p: SettingsProps }) {
+  const m = p.mic;
+  if (m.state === 'denied')
+    return (
+      <div class="sheet__mic-note">
+        <p class="field__hint">Mic blocked. Allow it in the address bar, then try again.</p>
+        <Key label="Try again" onClick={p.onMicOn} />
+      </div>
+    );
+  if (m.state === 'none')
+    return (
+      <div class="sheet__mic-note">
+        <p class="field__hint">No microphone found. Plug one in and try again.</p>
+        <Key label="Try again" onClick={p.onMicOn} />
+      </div>
+    );
+  if (m.state !== 'on') return <Key label="Turn on mic" wide onClick={p.onMicOn} disabled={m.state === 'asking'} />;
+  return (
+    <>
+      <div class="sheet__knobs">
+        <Knob label="Clean-up" value={m.knobs.cleanup} onChange={(v) => p.onKnob('cleanup', v)} defaultValue={60} />
+        <Knob label="Gain" value={m.knobs.gain} onChange={(v) => p.onKnob('gain', v)} defaultValue={33} />
+        <Knob label="Monitor" value={m.knobs.monitor} onChange={(v) => p.onKnob('monitor', v)} defaultValue={0} />
+      </div>
+      {m.monitorHint ? <p class="field__hint">Monitor sends your voice to your headphones. Use headphones to avoid echo.</p> : null}
+      {m.tooLoud ? (
+        <p class="field__hint field__hint--ink" role="status">
+          Too loud
+        </p>
+      ) : null}
+      <button type="button" class="text-button" onClick={p.onMicOff}>
+        Turn off mic
+      </button>
+    </>
+  );
+}
+
 export function Settings(p: SettingsProps) {
   return (
     <Sheet title="Settings" onDone={p.onDone} class="sheet--scroll">
+      <Field label="Microphone" id="set-mic">
+        <DevicePicker id="set-mic" value={p.mic.value} options={p.mic.options} onChange={p.onMic} onOpen={p.onOpenPicker} emptyLabel="System default" />
+        <MicControls p={p} />
+      </Field>
       {p.headphones.available ? (
         <Field label="Headphones" id="set-headphones">
           <DevicePicker id="set-headphones" value={p.headphones.value} options={p.headphones.options} onChange={p.onHeadphones} onOpen={p.onOpenPicker} emptyLabel="System default" />

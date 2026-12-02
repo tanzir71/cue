@@ -1,8 +1,11 @@
-// Output device lists for Settings. Permission is asked only when a picker is opened.
+// Device lists for Settings (mics and outputs). Permission is asked only when a picker is opened.
 import { signal } from '@preact/signals';
 import type { DeviceOption } from '../views/Settings';
 
 export const outputDevices = signal<DeviceOption[]>([]);
+export const inputDevices = signal<DeviceOption[]>([]);
+
+const usable = (d: MediaDeviceInfo) => d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications';
 
 let asked = false;
 
@@ -30,7 +33,10 @@ export async function refreshOutputs(ask = false) {
     }
   }
   outputDevices.value = outs()
-    .filter((d) => d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications')
+    .filter(usable)
+    .map((d) => ({ id: d.deviceId, label: d.label }));
+  inputDevices.value = all
+    .filter((d) => d.kind === 'audioinput' && usable(d))
     .map((d) => ({ id: d.deviceId, label: d.label }));
 }
 

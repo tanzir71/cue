@@ -1,12 +1,22 @@
 // Turns the store and engine signals into the plain data the console views render.
-import { computed } from '@preact/signals';
+import { computed, signal } from '@preact/signals';
 import { PAD_KEYS } from '../content/factory';
 import { items, pack } from '../content/phrases';
 import { level, playing } from '../engine/audio/engine';
+import { micLabel, micLevel, micState, tooLoud } from '../engine/audio/mic';
 import { langState, recorded } from '../engine/audio/phrases';
+import { recordSaved, recordTime, recording } from '../engine/audio/recorder';
 import { site } from '../site.config';
 import { bleeping, boardOverride, live, muted, padId, prefs, saved, size } from '../state/store';
-import type { Board, ConsoleData, PadView, PhraseView } from '../views/types';
+import type { Board, ConsoleData, MicState, PadView, PhraseView } from '../views/types';
+
+/** Shown for 5 s the first time Monitor goes above 0. */
+export const monitorHint = signal(false);
+
+export const mic = computed<MicState>(() => {
+  const m = micState.value;
+  return m === 'starting' ? 'asking' : m;
+});
 
 export const BANK_LABELS = ['Bank A', 'Bank B', 'Bank C'];
 
@@ -45,12 +55,12 @@ export const consoleData = computed<ConsoleData>(() => {
     bleeping: bleeping.value,
     duck: saved.value.duck,
     voice: p.voice,
-    mic: 'off',
-    micDevice: '',
-    level: level.value,
-    tooLoud: false,
-    knobs: { cleanup: p.cleanup, gain: 33, monitor: 0 },
-    monitorHint: false,
+    mic: mic.value,
+    micDevice: micLabel.value,
+    level: mic.value === 'on' ? micLevel.value : level.value,
+    tooLoud: tooLoud.value,
+    knobs: { cleanup: p.cleanup, gain: saved.value.gain, monitor: saved.value.monitor },
+    monitorHint: monitorHint.value,
     musicBed: { name: null, level: 0 },
     lang: p.lang,
     category: p.category,
@@ -63,7 +73,7 @@ export const consoleData = computed<ConsoleData>(() => {
     moments: { nametag: false, brb: false, timer: false, confetti: false },
     timerText: '5:00',
     nameTag: { name: '', role: '' },
-    recording: { on: false, time: '00:00:00', saved: false },
+    recording: { on: recording.value, time: recordTime.value, saved: recordSaved.value },
     outputs: p.outputs,
     size: size.value,
     deskAvailable: site.deskReady,

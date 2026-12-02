@@ -557,6 +557,11 @@ select.input {
   background: var(--key-base);
   appearance: auto;
 }
+/* Standalone fields sit on the chassis, so they set the key ink rather than inherit the chassis ink. */
+input.input,
+select.input {
+  color: var(--key-ink);
+}
 .input input:focus-visible {
   outline: none;
 }
@@ -883,6 +888,8 @@ button.input {
   gap: 12px;
 }
 .shortcuts dt {
+  flex: none;
+  white-space: nowrap;
   color: var(--chassis-ink);
 }
 .shortcuts dd {
@@ -916,4 +923,33 @@ button.input {
 }
 .sheet__say {
   font: 600 15px/1.12 var(--font-ui);
+}
+
+/* Mic controls in Settings and the recorder in the wordmark menu (until the Desk, M5) */
+.sheet__knobs {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px 0;
+}
+.sheet__mic-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.field__hint--ink {
+  color: var(--chassis-ink);
+}
+.sheet__record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sheet__record .key {
+  flex: 1 1 auto;
+}
+.sheet__record-time {
+  flex: none;
+  font: 600 22px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
 }

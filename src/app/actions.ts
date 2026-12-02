@@ -2,13 +2,15 @@
 import type { PadMode } from '../content/factory';
 import { CATEGORIES, copyForChat, findItem, items, type CategoryId, type LangCode } from '../content/phrases';
 import * as engine from '../engine/audio/engine';
+import { micState, startMic, stopMic } from '../engine/audio/mic';
 import { clipUrl, recorded, retryLang, sayPhrase } from '../engine/audio/phrases';
+import { recording, startRecording, stopRecording } from '../engine/audio/recorder';
 import { tapOrHold } from '../engine/audio/tapHold';
 import { sounds } from '../state/idb';
 import { FACTORY_VOLUME, type PadMeta } from '../state/persist';
 import { site } from '../site.config';
-import { bleeping, boardOverride, live, muted, padAt, padId, prefs, removePad, setPad, sheet, size, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
-import { board } from './data';
+import { bleeping, boardOverride, live, muted, padAt, padId, prefs, removePad, saved, setPad, sheet, size, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
+import { board, monitorHint } from './data';
 import { VOICES, type Board, type ConsoleActions, type ContextId, type Finish, type Size, type VoiceId } from '../views/types';
 
 export const MAX_BYTES = 20 * 1024 * 1024;
@@ -265,6 +267,47 @@ export function saveClip(id: string, from: HTMLElement) {
   a.remove();
 }
 
+/* ---------- Microphone ---------- */
+
+/** "Turn on mic" (and "Try again"). Call from a press: it also unlocks audio. */
+export async function micOn() {
+  const state = await startMic(saved.value.devices.mic);
+  if (state === 'on') update((s) => (s.micOn ? s : { ...s, micOn: true }));
+}
+
+export function micOff() {
+  stopMic();
+  update((s) => ({ ...s, micOn: false }));
+}
+
+export function setMicDevice(id: string) {
+  update((x) => ({ ...x, devices: { ...x.devices, mic: id } }));
+  if (micState.value === 'on') void startMic(id);
+}
+
+let hintTimer: ReturnType<typeof setTimeout> | undefined;
+
+export function setKnob(k: 'cleanup' | 'gain' | 'monitor', v: number) {
+  const value = Math.round(v);
+  if (k === 'cleanup') return updatePrefs({ cleanup: value });
+  if (k === 'gain') return update((s) => ({ ...s, gain: value }));
+  // The first time Monitor goes above 0, warn about echo for 5 s.
+  const first = value > 0 && !saved.value.monitorHintSeen;
+  update((s) => ({ ...s, monitor: value, monitorHintSeen: s.monitorHintSeen || value > 0 }));
+  if (first) {
+    monitorHint.value = true;
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => (monitorHint.value = false), 5000);
+  }
+}
+
+/* ---------- Recorder ---------- */
+
+export function toggleRecord(from?: HTMLElement | null) {
+  if (recording.value) void stopRecording(from?.ownerDocument.defaultView ?? window);
+  else startRecording();
+}
+
 export const toggleMute = () => (muted.value = !muted.value);
 export const toggleDuck = () => update((s) => ({ ...s, duck: !s.duck }));
 
@@ -306,5 +349,8 @@ export const actions: ConsoleActions = {
   phraseMenu,
   phraseDragStart,
   retryPhrases,
+  micOn: () => void micOn(),
+  setKnob,
+  toggleRecord: () => toggleRecord(),
 };
 

@@ -40,6 +40,13 @@ export interface Saved {
   /** Phrase keys show their meaning and how to say it (the phrase board's toggles). */
   meanings: boolean;
   sayIt: boolean;
+  /** Mic Gain and Monitor knobs (0..100); the Clean-up knob is per context. */
+  gain: number;
+  monitor: number;
+  /** The mic was on last time, so it comes back on with the first press. */
+  micOn: boolean;
+  /** The Monitor hint has been shown once. */
+  monitorHintSeen: boolean;
   pads: PadMeta[];
   devices: { headphones: string; call: string; mic: string; camera: string };
 }
@@ -80,6 +87,10 @@ export function defaults(): Saved {
     duck: true,
     meanings: true,
     sayIt: true,
+    gain: 33,
+    monitor: 0,
+    micOn: false,
+    monitorHintSeen: false,
     pads: factoryPads(),
     devices: { headphones: '', call: '', mic: '', camera: '' },
   };
@@ -89,6 +100,8 @@ const CONTEXT_IDS: ContextId[] = ['standup', 'client', 'podcast', 'stream'];
 const FINISH_IDS: Finish[] = ['cobalt', 'graphite', 'putty'];
 const LANG_IDS: LangCode[] = ['ar', 'fr', 'es', 'zh', 'ms'];
 const CATEGORY_IDS: CategoryId[] = ['idioms', 'proverbs', 'reactions', 'words'];
+
+const knob = (v: unknown, fallback: number) => (typeof v === 'number' && v >= 0 && v <= 100 ? v : fallback);
 
 /** Reads `cue.v1`, keeping anything valid and filling the rest from the defaults. */
 export function load(): Saved {
@@ -121,6 +134,10 @@ export function load(): Saved {
     duck: typeof r.duck === 'boolean' ? r.duck : d.duck,
     meanings: typeof r.meanings === 'boolean' ? r.meanings : d.meanings,
     sayIt: typeof r.sayIt === 'boolean' ? r.sayIt : d.sayIt,
+    gain: knob(r.gain, d.gain),
+    monitor: knob(r.monitor, d.monitor),
+    micOn: typeof r.micOn === 'boolean' ? r.micOn : d.micOn,
+    monitorHintSeen: typeof r.monitorHintSeen === 'boolean' ? r.monitorHintSeen : d.monitorHintSeen,
     pads: Array.isArray(r.pads) ? r.pads.filter((p) => p && typeof p.slot === 'number' && typeof p.bank === 'number') : d.pads,
     devices: { ...d.devices, ...r.devices },
   };

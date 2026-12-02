@@ -11,9 +11,29 @@ import { PhraseMenu } from '../views/PhraseMenu';
 import { Pill } from '../views/Pill';
 import { Settings } from '../views/Settings';
 import { WordmarkMenu } from '../views/WordmarkMenu';
-import { actions, closeSheet, copyPhrase, loadSound, openSheet, removeSound, renamePad, saveClip, setFinish, setPadAllow, setPadMode, setPadVolume, setSize } from './actions';
+import { canRecord } from '../engine/audio/recorder';
+import {
+  actions,
+  closeSheet,
+  copyPhrase,
+  loadSound,
+  micOff,
+  micOn,
+  openSheet,
+  removeSound,
+  renamePad,
+  saveClip,
+  setFinish,
+  setKnob,
+  setMicDevice,
+  setPadAllow,
+  setPadMode,
+  setPadVolume,
+  setSize,
+  toggleRecord,
+} from './actions';
 import { consoleData } from './data';
-import { outputDevices, refreshOutputs } from './devices';
+import { inputDevices, outputDevices, refreshOutputs } from './devices';
 import { CONSOLE_SIZE, fitFloat, float } from './float';
 
 declare const __APP_VERSION__: string;
@@ -101,11 +121,19 @@ function SheetView({ s }: { s: Sheet }) {
           installPrompt.value = null;
           await p.prompt();
         }}
+        recording={canRecord() ? consoleData.value.recording : undefined}
+        onRecord={toggleRecord}
       />
     );
   const devices = saved.value.devices;
+  const d = consoleData.value;
   return (
     <Settings
+      mic={{ value: devices.mic, options: inputDevices.value, state: d.mic, knobs: d.knobs, monitorHint: d.monitorHint, tooLoud: d.tooLoud }}
+      onMic={setMicDevice}
+      onMicOn={() => void micOn()}
+      onMicOff={micOff}
+      onKnob={setKnob}
       version={__APP_VERSION__}
       base={import.meta.env.BASE_URL}
       headphones={{ value: devices.headphones, options: outputDevices.value, available: canPickHeadphones() }}

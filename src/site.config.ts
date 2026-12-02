@@ -3,7 +3,7 @@
 export const site = {
   consoleReady: true, // M2
   phrasesReady: true, // M3
-  micReady: false, // M4
+  micReady: true, // M4
   deskReady: false, // M5
   extensionReleased: false, // M6: the zip is on a GitHub release and /install/ explains it
   extensionReady: false, // M6, once the store listing is live
