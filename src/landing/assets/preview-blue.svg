@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="180" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Video tile">
+<g clip-path="url(#clip0_0_471)">
+<rect width="320" height="180" rx="12" fill="#C9CFEA"/>
+<circle id="Head" cx="160" cy="76" r="32" fill="#98A2D4"/>
+<ellipse id="Shoulders" cx="160" cy="195" rx="92" ry="75" fill="#98A2D4"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_471">
+<rect width="320" height="180" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

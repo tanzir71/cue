@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { brand } from './src/brand.ts';
+import { site } from './src/site.config.ts';
 
 const root = import.meta.dirname;
 const base = process.env.BASE_PATH ?? '/cue/';
@@ -14,20 +15,37 @@ const input = Object.fromEntries(
   pages.filter((p) => existsSync(resolve(root, p))).map((p) => [p.replace(/\/?index\.html$/, '') || 'main', resolve(root, p)]),
 );
 
-/** Replaces %BRAND_NAME% and friends in HTML, so a rename is one edit in src/brand.ts. */
+/** The hero's small note while features are still on the way (docs/milestones.md). */
+function statusNote(): string {
+  if (site.deskReady) return 'Free. Runs in Chrome and Edge. Nothing to install.';
+  if (site.micReady) return 'Pads, phrases and voice tools are live. The full desk and camera are on the way.';
+  if (site.phrasesReady) return 'Pads and phrases are live. Voice and camera tools are on the way.';
+  if (site.consoleReady) return 'Sound pads are live. Phrases, voice and camera tools are on the way.';
+  return 'Being built in public. The console opens here in the next update.';
+}
+
+/** Replaces %BRAND_NAME% and friends in HTML, so a rename is one edit in src/brand.ts and the flags drive the buttons. */
 function brandHtml(): Plugin {
+  const chromeHref = site.extensionReady && site.storeUrl ? site.storeUrl : 'install/';
   const values: Record<string, string> = {
     BRAND_NAME: brand.name,
     REPO_URL: brand.repoUrl,
     SITE_URL: brand.siteUrl,
     OWNER_URL: brand.ownerUrl,
     OWNER_SITE: brand.ownerSite,
+    OPEN_LABEL: site.consoleReady ? 'Open the console' : 'Follow the build',
+    OPEN_HREF: site.consoleReady ? 'app/' : brand.repoUrl,
+    STATUS_NOTE: statusNote(),
+    // The phrase line joins the credits page in M3, with the phrase board.
+    PHRASE_CREDIT: site.phrasesReady ? ' Every phrase is spoken in Tanzir’s own voice, cloned and generated with Speechify.' : '',
+    CHROME_BUTTON: site.extensionReleased ? `
+              <a class="button button--secondary" href="${chromeHref}">Add to Chrome</a>` : '',
   };
   return {
     name: 'cue:brand-html',
     transformIndexHtml: {
       order: 'pre',
-      handler: (html) => html.replace(/%(BRAND_NAME|REPO_URL|SITE_URL|OWNER_URL|OWNER_SITE)%/g, (_, k: string) => values[k] ?? ''),
+      handler: (html) => html.replace(/%([A-Z_]+)%/g, (m, k: string) => values[k] ?? m),
     },
   };
 }

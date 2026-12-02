@@ -3,20 +3,225 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>%BRAND_NAME%</title>
-    <meta name="description" content="A pocket console for shows and stand-ups. Being built in public." />
+    <title>%BRAND_NAME%: a pocket console for shows and stand-ups</title>
+    <meta name="description" content="Sound pads, a bleep key, voice effects, phrases in Arabic and four more languages, mic clean-up and camera extras. Runs in Chrome and Edge. Nothing is uploaded." />
     <meta name="theme-color" content="#eceef4" />
-    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%BRAND_NAME%" />
+    <meta property="og:title" content="%BRAND_NAME%: a pocket console for shows and stand-ups" />
+    <meta property="og:description" content="Sound pads, a bleep key, voice effects, phrases in Arabic and four more languages, mic clean-up and camera extras. Runs in the browser." />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The %BRAND_NAME% Pill: a cobalt console bar with Mute, a bleep key and four sound pads." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+    <script type="module" src="/src/landing/main.tsx"></script>
   </head>
-  <body>
-    <div class="placeholder">
-      <header class="placeholder__nav">
-        <span class="wordmark wordmark--paper"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></span>
-      </header>
-      <main class="placeholder__body">
-        <p class="t-display-l">%BRAND_NAME% is being built in public.</p>
-        <p class="t-body-l"><a href="%REPO_URL%">Follow the build on GitHub</a></p>
-      </main>
-    </div>
+  <body class="landing">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="wrap nav">
+      <a class="wordmark wordmark--paper" href="./" aria-label="%BRAND_NAME% home"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></a>
+      <nav class="nav__right" aria-label="Main">
+        <ul class="nav__links t-ui-key">
+          <li><a href="#deck">Tools</a></li>
+          <li><a href="#phrases">Phrases</a></li>
+          <li><a href="#calls">In calls</a></li>
+          <li><a href="#where">With OBS</a></li>
+          <li><a href="%REPO_URL%">Source</a></li>
+        </ul>
+        <a class="button button--secondary button--nav" href="%OPEN_HREF%">%OPEN_LABEL%</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="t-display-xl">A pocket console for<br class="br" /> shows and stand-ups.</h1>
+        <div class="hero__row">
+          <figure class="hero__pill">
+            <div class="exhibit exhibit--pill" data-exhibit="hero-pill"></div>
+            <figcaption class="t-ui-label hero__caption">Actual size. It floats over whatever you have open.</figcaption>
+          </figure>
+          <div class="hero__side">
+            <p class="t-body-l">%BRAND_NAME% is a sound-pad console that shrinks to the size of a toolbar: mute, a bleep key and four sounds, always on top. Open it up for voice effects, phrases in Arabic and four more languages, mic clean-up and camera extras.</p>
+            <div class="buttons">
+              <a class="button button--primary" href="%OPEN_HREF%">%OPEN_LABEL%</a>%CHROME_BUTTON%
+            </div>
+            <p class="t-body-s soft-ink">%STATUS_NOTE%</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section deck-section" id="deck" aria-labelledby="deck-title">
+        <div class="heading-row">
+          <h2 id="deck-title" class="t-display-l">It grows when<br class="br" /> you need it.</h2>
+          <p class="t-body-l soft-ink lead">Open the Deck for sixteen pads, your voices and the live switch. Everything on it works from the keyboard.</p>
+        </div>
+        <div class="deck-row">
+          <div class="exhibit exhibit--deck" data-exhibit="deck"></div>
+          <div class="notes">
+            <div class="note">
+              <div class="demo chassis" data-exhibit="demo-bleep"></div>
+              <h3 class="t-body-m-strong">A bleep key</h3>
+              <p class="t-body-m soft-ink">Hold it to cover what you just said. It stops when you let go.</p>
+            </div>
+            <div class="note">
+              <div class="demo chassis" data-exhibit="demo-pads"></div>
+              <h3 class="t-body-m-strong">Pads that show their time</h3>
+              <p class="t-body-m soft-ink">The dark fill drains as a sound plays, so you can see when it ends. Loops stay full.</p>
+            </div>
+            <div class="note">
+              <div class="demo chassis" data-exhibit="demo-voices"></div>
+              <h3 class="t-body-m-strong">Tap to keep, hold to borrow</h3>
+              <p class="t-body-m soft-ink">Tap a voice to stay in it. Hold one to use it for a single sentence, then drop back.</p>
+            </div>
+            <div class="note">
+              <div class="demo chassis" data-exhibit="demo-knob"></div>
+              <h3 class="t-body-m-strong">One knob for a better mic</h3>
+              <p class="t-body-m soft-ink">Clean-up runs a rumble filter, noise removal, a compressor and a limiter, in that order.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap desk-section" aria-labelledby="desk-title">
+        <h2 id="desk-title" class="t-display-m">Open the whole desk<br class="br" /> for a real session.</h2>
+        <div class="exhibit exhibit--desk" data-exhibit="desk"></div>
+        <div class="captions">
+          <div class="caption caption--voice">
+            <h3 class="t-body-m-strong">Your voice</h3>
+            <p class="t-body-m soft-ink">Meter, clean-up, gain and six voices. Music ducks under you while you talk.</p>
+          </div>
+          <div class="caption caption--pads">
+            <h3 class="t-body-m-strong">Pads and phrases</h3>
+            <p class="t-body-m soft-ink">Sixteen pads in three banks, and a phrase board one tap away. One key stops every sound.</p>
+          </div>
+          <div class="caption caption--camera">
+            <h3 class="t-body-m-strong">Your camera</h3>
+            <p class="t-body-m soft-ink">Soft light, blur or a backdrop, plus a name tag, a be-right-back card, a timer and confetti.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section phrases-section" id="phrases" aria-labelledby="phrases-title">
+        <div class="heading-row">
+          <h2 id="phrases-title" class="t-display-l">A phrase board,<br class="br" /> Arabic first.</h2>
+          <p class="t-body-l soft-ink lead">Idioms, proverbs, reactions and words English has no word for. Each key shows the phrase, how to say it and what it means. French, Spanish, Chinese, and Malay and Indonesian are one tap away.</p>
+        </div>
+        <div class="board-panel chassis" data-exhibit="phrase-board"></div>
+        <div class="five-ways">
+          <div class="five-ways__text">
+            <h3 class="t-body-m-strong">When pigs fly, five ways</h3>
+            <p class="t-body-m soft-ink">Every language has its own way to say never. Switch languages and the board follows, with the meaning in English.</p>
+          </div>
+          <div class="five-ways__keys" data-exhibit="five-ways"></div>
+        </div>
+        <div class="notes-row">
+          <div>
+            <h3 class="t-body-m-strong">Literal meanings too</h3>
+            <p class="t-body-m soft-ink">Hover or long-press a key for the literal translation and a note on when to say it.</p>
+          </div>
+          <div>
+            <h3 class="t-body-m-strong">Plays like any pad</h3>
+            <p class="t-body-m soft-ink">Phrases stay in your headphones until you go live. Then the call hears them too.</p>
+          </div>
+          <div>
+            <h3 class="t-body-m-strong">Works offline</h3>
+            <p class="t-body-m soft-ink">Every phrase is a short recording that ships with the app, so it plays without a connection.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="calls" id="calls" aria-labelledby="calls-title">
+        <div class="wrap calls__inner">
+          <h2 id="calls-title" class="t-display-l">Nobody hears the airhorn<br class="br" /> until you say so.</h2>
+          <div class="calls__row">
+            <p class="t-body-l lead">Pads play in your headphones only. Flip the switch to Live to call and the lamp turns red: now the room hears them too.</p>
+            <div class="calls__states">
+              <div class="calls__state">
+                <div class="plate chassis" data-exhibit="switch-me"></div>
+                <p class="t-body-m">Try a sound, check a level, line up a music bed.</p>
+              </div>
+              <div class="calls__state">
+                <div class="plate chassis" data-exhibit="switch-live"></div>
+                <p class="t-body-m">Pads, the bleep key and voice effects go out with your mic.</p>
+              </div>
+            </div>
+          </div>
+          <div class="exhibit exhibit--meeting" data-exhibit="meeting"></div>
+        </div>
+      </section>
+
+      <section class="wrap where" id="where" aria-labelledby="where-title">
+        <h2 id="where-title" class="t-display-l">It goes where you<br class="br" /> already work.</h2>
+        <div class="where__table">
+          <div class="where__row">
+            <h3 class="t-display-xs">Meet, Teams, Zoom and<br class="br" /> Slack in a browser</h3>
+            <p class="t-body-l soft-ink">A Chrome and Edge extension adds Cue Camera and Cue Mic to the call’s device list. Pick them once. No driver, no admin rights.</p>
+          </div>
+          <div class="where__row">
+            <h3 class="t-display-xs">OBS and anything<br class="br" /> that streams</h3>
+            <p class="t-body-l soft-ink">Add %BRAND_NAME% as a browser source and it lands in your mix. Pads can switch scenes, mute sources and start a recording over OBS WebSocket.</p>
+          </div>
+          <div class="where__row">
+            <h3 class="t-display-xs">Slack, Zoom and Teams<br class="br" /> on the desktop</h3>
+            <p class="t-body-l soft-ink">Send your voice through VB-CABLE and video through OBS Virtual Camera. The Pill floats above any app, and Ctrl+Shift+1 to 9 fire pads while Slack has focus.</p>
+          </div>
+          <div class="where__row">
+            <h3 class="t-display-xs">Messages in Slack<br class="br" /> and other chats</h3>
+            <p class="t-body-l soft-ink">Copy a phrase with its meaning, or drag its key into a message to send the clip. Your team gets the joke and the translation.</p>
+          </div>
+        </div>
+        <p class="t-body-m">Sound and video are processed on your computer. Nothing is uploaded.</p>
+      </section>
+
+      <section class="wrap finishes" aria-labelledby="finishes-title">
+        <div class="finishes__text">
+          <h2 id="finishes-title" class="t-display-m">Pick a finish.</h2>
+          <p class="t-body-m soft-ink">Cobalt is the default. Graphite suits late sessions, Putty suits bright rooms.</p>
+        </div>
+        <ul class="finishes__list">
+          <li class="finish" data-finish-row="cobalt">
+            <div class="exhibit exhibit--pill" data-exhibit="finish" data-finish="cobalt"></div>
+            <span class="t-body-m-strong finish__name">Cobalt</span>
+          </li>
+          <li class="finish" data-finish-row="graphite">
+            <div class="exhibit exhibit--pill" data-exhibit="finish" data-finish="graphite"></div>
+            <span class="t-body-m-strong finish__name">Graphite</span>
+          </li>
+          <li class="finish" data-finish-row="putty">
+            <div class="exhibit exhibit--pill" data-exhibit="finish" data-finish="putty"></div>
+            <span class="t-body-m-strong finish__name">Putty</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cta chassis" aria-labelledby="cta-title">
+        <div class="wrap cta__inner">
+          <h2 id="cta-title" class="t-display-xl">Try it before<br class="br" /> your next call.</h2>
+          <div class="cta__row">
+            <div class="buttons">
+              <a class="button button--secondary" href="%OPEN_HREF%">%OPEN_LABEL%</a>%CHROME_BUTTON%
+            </div>
+            <p class="t-body-m cta__note">Free and open source. Chrome and Edge, on Windows and Mac.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <div class="footer__left">
+        <a class="wordmark wordmark--paper" href="./" aria-label="%BRAND_NAME% home"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></a>
+        <a class="t-body-s soft-ink" href="%OWNER_URL%">A %OWNER_SITE% tool</a>
+      </div>
+      <ul class="footer__links t-ui-key">
+        <li><a href="%REPO_URL%">Source</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+        <li><a href="credits/">Sound credits</a></li>
+      </ul>
+    </footer>
   </body>
 </html>
