@@ -1,0 +1,16 @@
+/* The OBS overlay: a transparent 1920 × 1080 browser source. Only the moments show. */
+@import './tokens.css';
+@import './fonts.css';
+
+html,
+body.overlay-body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+#overlay {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
