@@ -139,7 +139,7 @@ Placeholders:
 - If the CLI only writes to stdout, wrap the command in a small Node script that pipes stdout to `{out}`, and point `command` at that script.
 - Windows: if the command is a `.cmd` or `.ps1` shim (common for npm-installed tools), either set `"shell": true` or use the full path of the real executable.
 - Set `"configured": true`.
-- The model stays `simba-3.5`. If the CLI has no model option, drop `{model}`, but confirm from `--help` or the CLI's defaults that it doesn't fall back to an English-only model.
+- The model is `simba-3.0`: the owner's CLI (0.0.2) doesn't accept `simba-3.5` yet, and the owner approved the samples made with `simba-3.0` (2026-12-02). Switch to `simba-3.5` once the CLI offers it, re-run the samples and ask again. If the CLI has no model option, drop `{model}`, but confirm from `--help` or the CLI's defaults that it doesn't fall back to an English-only model.
 - The CLI keeps its own key. Never write a key into the config, the repo or a log.
 
 ### Step 3: find the owner's cloned voice

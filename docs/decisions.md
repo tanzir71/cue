@@ -10,7 +10,7 @@
 | Stack | Vite, TypeScript (strict), Preact with `@preact/signals`. The landing page is static HTML with small Preact islands for the live exhibits. | Small runtime (about 10 KB), with components shared between landing and app. |
 | Browsers | Chrome and Edge on desktop first. Firefox 151 and later as best effort. The Safari landing page must work; the Safari console is best effort. | Document Picture-in-Picture, `setSinkId`, Web MIDI and WebHID are Chromium-first. |
 | Factory sounds | Synthesised in code at startup (Web Audio `OfflineAudioContext`). No third-party sound files in the repo. Users can load their own sound onto any pad. | No licensing risk, nothing to download. |
-| Phrase voices | The owner's own cloned voice for every language, generated with the owner's Speechify CLI (model `simba-3.5`, locale passed per language) and committed as MP3 in `public/phrases/`. The clone's ID stays in the gitignored `voices.local.json`. No stock voices unless the owner asks. | The owner asked for it. Files can be sent to calls and recordings and work offline. Browser speech synthesis can't be routed into Web Audio. |
+| Phrase voices | The owner's own cloned voice for every language, generated with the owner's Speechify CLI (model `simba-3.0`, because CLI 0.0.2 doesn't offer `simba-3.5`; owner approved 2026-12-02; locale passed per language) and committed as MP3 in `public/phrases/`. The clone's ID stays in the gitignored `voices.local.json`. No stock voices unless the owner asks. | The owner asked for it. Files can be sent to calls and recordings and work offline. Browser speech synthesis can't be routed into Web Audio. |
 | Phrase languages | Arabic (primary, listed first, opens by default), then French, Spanish, Chinese (Mandarin, simplified), and Malay and Indonesian. Meanings are in English. | The owner asked for these. |
 | Malay and Indonesian | One pack (code `ms`, the ISO macrolanguage that includes Indonesian), labelled "Bahasa" in the switch. Each item has `where`: MY, ID or both. Indonesia-only items are voiced with `id-ID`, the rest with `ms-MY`. | The two share most idioms and proverbs. One pack serves anyone working with either, and the region tag shows which phrases belong to which country. |
 | Phrase content | Idioms, proverbs, reactions and rare words. No textbook basics (hello, thank you, yes, no). Each item has a literal translation where there is one. | The owner: "the basic ones anyone can memorize and say". |
@@ -28,8 +28,8 @@
 | 1 | Final product name | Before M2 (it appears on the installed app) | Keep "Cue" |
 | 2 | Licence | Before M1 push | MIT |
 | 3 | Speechify CLI command and the cloned voice | M3 start | Claude Code has access: it finds both itself and asks only if the clone is missing or ambiguous |
-| 4 | Does the Speechify plan allow publishing generated audio in a public, free app? | Before M3 push | Don't push the audio; keep the phrase board on device voices in "Me only" |
-| 5 | Approve the six samples in the cloned voice (accent included; Malay and Indonesian get one each) | M3 | No default: generation waits for approval |
+| 4 | Does the Speechify plan allow publishing generated audio in a public, free app? | Before M3 push | Answered 2026-12-02: yes, publish it |
+| 5 | Approve the six samples in the cloned voice (accent included; Malay and Indonesian get one each) | M3 | Answered 2026-12-02: all six approved, with `simba-3.0` |
 | 6 | A native speaker's review of each language pack (`"reviewed": true` once done) | Before announcing the phrase board | Ship with `reviewed: false`, nothing shown to users |
 | 7 | Chrome Web Store and Edge Add-ons accounts and listings | M6 | Install from a GitHub release zip |
 | 8 | Analytics on the landing page only (for example PostHog) | Any time | None |

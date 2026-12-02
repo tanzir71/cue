@@ -13,7 +13,9 @@ Live: https://tanzir71.github.io/cue/ (console: https://tanzir71.github.io/cue/a
 - Float the Pill or the Deck above other windows (Document Picture-in-Picture, or a popup elsewhere). Contexts, finishes and pads are saved in your browser.
 - Installable, and works offline after the first visit.
 - The landing page's hero Pill plays, and picking a finish there sets the console's default.
-- Still to come: phrases, the mic and voice tools, the Desk and camera, and the browser extension (see `docs/milestones.md`).
+- Phrase board in the Deck (the Phrases key, or `B`): 160 idioms, proverbs, reactions and rare words in Arabic, French, Spanish, Chinese, and Malay and Indonesian, spoken in Tanzir's cloned voice. Keys `1`–`8` play, `[` and `]` change category, Meanings and Say it hide or show those lines. Right-click or long-press a phrase for Copy for chat, Save clip and Copy text, or drag a key into a chat to send the clip. A language plays offline once opened.
+- The landing page's phrase board and "When pigs fly" keys play.
+- Still to come: the mic and voice tools, the Desk and camera, and the browser extension (see `docs/milestones.md`).
 
 ## Develop
 

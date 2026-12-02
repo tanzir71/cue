@@ -1,5 +1,13 @@
 # Changelog
 
+## M3: phrase board (2026-12-02)
+
+- 160 phrases in five language packs, voiced in the owner's cloned voice with the Speechify CLI (`simba-3.0`).
+- Deck phrase board: language switch, categories, eight keys, Meanings and Say it, keys 1 to 8, `[` `]` and `B`.
+- Engine: phrases bus, one phrase at a time, silence trimmed and loudness evened out at decode, clips cached for offline use.
+- Phrase menu with Copy for chat, Save clip and Copy text; drag a key out to drop its MP3.
+- Landing page phrase board and "When pigs fly" keys play; credits name the voice.
+
 ## M2: sound pads, Pill and Deck (2026-12-02)
 
 - The console at `/app/`: Deck sounds board and Pill, wordmark menu, pad editor and settings.
