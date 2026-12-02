@@ -133,10 +133,10 @@ export default defineConfig({
       injectRegister: false,
       manifest: false,
       workbox: {
-        // The app shell, its fonts and code work offline after the first visit. Chinese font
-        // subsets (5 MB) and phrase audio are cached when first used instead.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
-        globIgnores: ['**/noto-sans-sc-*.woff2', 'phrases/**', 'og.png'],
+        // The app shell, its fonts, code and the phrase index work offline after the first visit.
+        // Chinese font subsets (5 MB) and phrase clips are cached when first used instead.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}', 'phrases/index.json'],
+        globIgnores: ['**/noto-sans-sc-*.woff2', 'phrases/**/*.mp3', 'og.png'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
@@ -144,6 +144,12 @@ export default defineConfig({
             urlPattern: ({ url }) => url.pathname.endsWith('.woff2'),
             handler: 'CacheFirst',
             options: { cacheName: 'fonts-v1', expiration: { maxEntries: 200 } },
+          },
+          {
+            // A language's clips are cached as it is opened, so it plays offline from then on.
+            urlPattern: ({ url }) => url.pathname.includes('/phrases/') && url.pathname.endsWith('.mp3'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'phrases-v1', expiration: { maxEntries: 400 }, cacheableResponse: { statuses: [200] } },
           },
         ],
       },

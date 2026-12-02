@@ -5,7 +5,7 @@ export type PadEvent = 'down' | 'up';
 export type PadAction = { do: 'start' } | { do: 'restart'; fade: number } | { do: 'stop'; fade: number } | { do: 'none' };
 
 /** Fades in seconds. */
-export const FADE = { restart: 0.01, loopStop: 0.04, holdRelease: 0.03, toggleStop: 0.02, stopAll: 0.04 } as const;
+export const FADE = { restart: 0.01, loopStop: 0.04, holdRelease: 0.03, toggleStop: 0.02, stopAll: 0.04, phrase: 0.02 } as const;
 
 export function padAction(mode: PadMode, playing: boolean, ev: PadEvent): PadAction {
   switch (mode) {

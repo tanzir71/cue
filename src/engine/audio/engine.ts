@@ -5,7 +5,7 @@ import type { PadMode } from '../../content/factory';
 import { sounds } from '../../state/idb';
 import { factoryBuffer, isFactoryId } from './factory';
 import { SR } from './factory/tools';
-import { Graph } from './graph';
+import { Graph, type EffectBus } from './graph';
 import { FADE, padAction, padBus, volumeGain } from './padModes';
 import type { Sum } from './routing';
 
@@ -26,6 +26,7 @@ interface Voice {
   duration: number;
   loop: boolean;
   oneshot: boolean;
+  phrase: boolean;
   stopping: boolean;
   state: 'playing' | 'looping';
 }
@@ -144,7 +145,7 @@ function fadeOut(v: Voice, fade: number) {
   if (current.get(v.padId) === v) current.delete(v.padId);
 }
 
-function startVoice(pad: PadPlay, buffer: AudioBuffer) {
+function startVoice(pad: PadPlay, buffer: AudioBuffer, bus: EffectBus = padBus(pad.mode, pad.allowInCalls)) {
   const { ctx, graph } = ensure();
   // Polyphony: the oldest one-shot gives way first.
   const live = [...voices].filter((v) => !v.stopping);
@@ -158,8 +159,19 @@ function startVoice(pad: PadPlay, buffer: AudioBuffer) {
   src.loop = loop;
   const gain = ctx.createGain();
   gain.gain.value = volumeGain(pad.volume);
-  src.connect(gain).connect(graph.buses[padBus(pad.mode, pad.allowInCalls)]);
-  const v: Voice = { padId: pad.id, src, gain, start: ctx.currentTime, duration: buffer.duration, loop, oneshot: pad.mode === 'oneshot', stopping: false, state: pad.mode === 'loop' ? 'looping' : 'playing' };
+  src.connect(gain).connect(graph.buses[bus]);
+  const v: Voice = {
+    padId: pad.id,
+    src,
+    gain,
+    start: ctx.currentTime,
+    duration: buffer.duration,
+    loop,
+    oneshot: pad.mode === 'oneshot',
+    phrase: bus === 'phrases',
+    stopping: false,
+    state: pad.mode === 'loop' ? 'looping' : 'playing',
+  };
   src.onended = () => {
     voices.delete(v);
     if (current.get(v.padId) === v) current.delete(v.padId);
@@ -215,6 +227,15 @@ export function stopAll() {
   for (const v of voices) fadeOut(v, FADE.stopAll);
   held.clear();
   publish();
+}
+
+/* ---------- Phrases ---------- */
+
+/** Plays a phrase clip on the phrases bus. One phrase at a time: a new one fades the last out over 20 ms. */
+export function playPhrase(id: string, buffer: AudioBuffer) {
+  ensure();
+  for (const v of voices) if (v.phrase) fadeOut(v, FADE.phrase);
+  startVoice({ id, source: `phrase:${id}`, mode: 'oneshot', volume: 100, allowInCalls: true }, buffer, 'phrases');
 }
 
 /* ---------- Bleep ---------- */
