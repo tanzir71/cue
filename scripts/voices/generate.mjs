@@ -95,8 +95,10 @@ function run(job) {
   }
   let last;
   for (let attempt = 1; attempt <= 3; attempt++) {
-    const spawnArgs = config.cli.shell ? args.map(quoteForShell) : args;
-    last = spawnSync(config.cli.command, spawnArgs, {
+    // With a shell (Windows .cmd shims), pass one quoted command line rather than an args array,
+    // which Node deprecates for shell spawns.
+    const line = config.cli.shell ? [config.cli.command, ...args.map(quoteForShell)].join(' ') : null;
+    last = spawnSync(line ?? config.cli.command, line ? [] : args, {
       shell: !!config.cli.shell,
       input: config.cli.textVia === 'stdin' ? job.text : undefined,
       encoding: 'utf8',

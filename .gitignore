@@ -5,3 +5,4 @@ dist
 *.log
 public/phrases/_samples
 content/phrases/voices.local.json
+.claude/launch.json
