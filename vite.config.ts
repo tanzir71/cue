@@ -164,7 +164,9 @@ export default defineConfig({
     appManifest(),
     mediapipeWasm(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new version waits until every console tab is closed, so a deploy never reloads one mid-show.
+      // src/app/main.tsx takes it straight away when the page has only just opened.
+      registerType: 'prompt',
       injectRegister: false,
       manifest: false,
       workbox: {

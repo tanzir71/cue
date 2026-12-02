@@ -136,4 +136,13 @@ addEventListener('beforeinstallprompt', (e) => {
 });
 addEventListener('appinstalled', () => (installPrompt.value = null));
 
-if (import.meta.env.PROD) registerSW({ immediate: true });
+if (import.meta.env.PROD) {
+  // A new version waits for every console tab to close (see vite.config.ts). If it's already waiting
+  // when this page has just opened and nothing has been pressed yet, take it now: one quick reload.
+  const update = registerSW({
+    immediate: true,
+    onNeedRefresh() {
+      if (!navigator.userActivation?.hasBeenActive && performance.now() < 15_000) void update(true);
+    },
+  });
+}
