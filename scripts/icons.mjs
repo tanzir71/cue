@@ -24,4 +24,8 @@ const shoot = async (markup, size, file) => {
 await shoot(svg, 192, 'icon-192.png');
 await shoot(svg, 512, 'icon-512.png');
 await shoot(maskable, 512, 'icon-maskable-512.png');
+// The call extension's icons (extension/icons/).
+const EXT = join(ROOT, 'extension', 'icons');
+mkdirSync(EXT, { recursive: true });
+for (const size of [16, 32, 48, 128]) await shoot(svg, size, `../../extension/icons/icon-${size}.png`);
 await browser.close();

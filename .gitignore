@@ -6,3 +6,6 @@ dist
 public/phrases/_samples
 content/phrases/voices.local.json
 .claude/launch.json
+dist-extension
+dist-extension-dev
+release

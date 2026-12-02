@@ -13,6 +13,7 @@ import { site } from '../site.config';
 import { installPrompt, live, muted, prefs, saved, size } from '../state/store';
 import { micOn } from './actions';
 import { App } from './App';
+import { bridgeVideo, startBridge } from './bridge';
 import { board } from './data';
 import { watchDevices } from './devices';
 import { attachKeyboard } from './keyboard';
@@ -86,18 +87,24 @@ if (site.deskReady) {
   configureCamera({ moments: momentsFrame, colors: () => colors, backdrop: () => backdrop });
   void loadMomentFonts();
   effect(() => setLook(prefs.value.look));
-  // The camera runs only while the Desk is on screen. If it was on last time and the browser
-  // still allows it, it comes back by itself (a camera needs no press, unlike audio).
+  // The camera runs while the Desk is on screen, or while a meeting uses Cue Camera (the call
+  // extension). If it was on last time and the browser still allows it, it comes back by itself
+  // (a camera needs no press, unlike audio). A meeting picking Cue Camera turns it on once.
+  let meetingBefore = false;
   effect(() => {
     const desk = size.value === 'desk';
+    const meeting = bridgeVideo.value > 0;
     const want = wantCamera.value;
-    if (!desk) {
+    const picked = meeting && !meetingBefore;
+    meetingBefore = meeting;
+    if (!desk && !meeting) {
       if (cameraState.peek() !== 'off') stopCamera();
       return;
     }
-    if (want && cameraState.peek() === 'off') void resumeCamera();
+    if ((want || picked) && cameraState.peek() === 'off') void resumeCamera();
   });
   startObsLink();
+  startBridge();
 }
 
 async function resumeCamera() {
@@ -107,7 +114,7 @@ async function resumeCamera() {
   } catch {
     return;
   }
-  if (size.peek() === 'desk' && cameraState.peek() === 'off') void startCamera(saved.peek().devices.camera);
+  if ((size.peek() === 'desk' || bridgeVideo.peek() > 0) && cameraState.peek() === 'off') void startCamera(saved.peek().devices.camera);
 }
 
 // Render the factory sounds while the page is idle, so the first press plays at once.

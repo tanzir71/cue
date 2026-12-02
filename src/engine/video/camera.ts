@@ -292,3 +292,14 @@ export function cameraStream(): MediaStream {
   }
   return out.stream;
 }
+
+/** While the camera is off, the output still carries frames for the call (Cue Camera): the finish's
+ * colour and the moments. The bridge calls this a few times a second while a meeting uses it. */
+export function paintIdle() {
+  if (!out || !inputs || cameraState.value === 'on') return;
+  const m = inputs.moments();
+  const colors = inputs.colors();
+  out.g.fillStyle = colors.chassisBase;
+  out.g.fillRect(0, 0, OUT_W, OUT_H);
+  if (hasMoments(m)) drawMoments(out.g, OUT_W, OUT_H, m, colors);
+}

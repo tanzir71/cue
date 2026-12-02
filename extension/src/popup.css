@@ -1,0 +1,41 @@
+/* The extension popup: the Pill and the Me only / Live switch on the page paper. Fonts come in
+   through popup.tsx, Latin faces only (scripts/extension.mjs drops the others from this build). */
+@import '../../src/styles/tokens.css';
+@import '../../src/styles/base.css';
+@import '../../src/styles/console.css';
+
+body {
+  margin: 0;
+  background: var(--page-paper);
+  color: var(--page-ink);
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: max-content;
+  padding: 12px;
+}
+
+.popup__row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.popup--empty {
+  align-items: flex-start;
+  width: 280px;
+}
+
+.popup__note {
+  margin: 0;
+}
+
+/* The floating window centres the Pill in whatever size the window has. */
+body.float {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
