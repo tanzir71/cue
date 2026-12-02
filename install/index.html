@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add to Chrome · %BRAND_NAME%</title>
+    <meta name="description" content="Install the %BRAND_NAME% extension in Chrome or Edge to add %BRAND_NAME% Camera and %BRAND_NAME% Mic to Meet, Teams, Zoom and Slack in the browser." />
+    <meta name="theme-color" content="#eceef4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+  </head>
+  <body class="landing">
+    <header class="wrap nav">
+      <a class="wordmark wordmark--paper" href="../" aria-label="%BRAND_NAME% home"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></a>
+    </header>
+    <main class="wrap page">
+      <h1 class="t-display-l">Add to Chrome</h1>
+      <p class="t-body-m">The %BRAND_NAME% extension adds %BRAND_NAME% Camera and %BRAND_NAME% Mic to the device lists in Google Meet, Microsoft Teams, Zoom and Slack in the browser. Pick them once, and the call gets the console’s camera and sound. No driver, no admin rights. It isn’t in the Chrome Web Store yet, so for now you load it yourself. It takes a minute.</p>
+
+      <section class="steps" aria-labelledby="chrome">
+        <h2 class="t-display-xs" id="chrome">Chrome</h2>
+        <ol class="t-body-m">
+          <li>Download <a href="%EXTENSION_ZIP_URL%">%EXTENSION_ZIP%</a> and unzip it.</li>
+          <li>Go to <code>chrome://extensions</code> and turn on Developer mode, top right.</li>
+          <li>Press Load unpacked and choose the unzipped folder.</li>
+          <li>Pin %BRAND_NAME% in the Extensions menu, so the Pill is one press away.</li>
+        </ol>
+      </section>
+
+      <section class="steps" aria-labelledby="edge">
+        <h2 class="t-display-xs" id="edge">Edge</h2>
+        <ol class="t-body-m">
+          <li>Download <a href="%EXTENSION_ZIP_URL%">%EXTENSION_ZIP%</a> and unzip it.</li>
+          <li>Go to <code>edge://extensions</code> and turn on Developer mode, on the left.</li>
+          <li>Press Load unpacked and choose the unzipped folder.</li>
+        </ol>
+      </section>
+
+      <section class="steps" aria-labelledby="call">
+        <h2 class="t-display-xs" id="call">In a call</h2>
+        <ol class="t-body-m">
+          <li><a href="../app/">Open the console</a> and turn on the mic. Keep its tab open; pinning it helps. If it’s closed when a call needs it, the extension opens it.</li>
+          <li>In the meeting’s settings, choose %BRAND_NAME% Mic as the microphone and %BRAND_NAME% Camera as the camera.</li>
+          <li>Your cleaned-up voice always reaches the call. Pads, phrases and voice effects join it when you switch to Live to call.</li>
+        </ol>
+      </section>
+
+      <section class="steps" aria-labelledby="shortcuts">
+        <h2 class="t-display-xs" id="shortcuts">Shortcuts in any app</h2>
+        <p class="t-body-m">These work while Slack, Zoom or another app has focus. Chrome sets the first four. Set the others at <code>chrome://extensions/shortcuts</code> (<code>edge://extensions/shortcuts</code> in Edge) and choose Global for each.</p>
+        <table class="key-table t-body-m">
+          <tbody>
+            <tr><th scope="row">Ctrl+Shift+1 to 4</th><td>Pads 1 to 4, or phrases 1 to 4 when the Phrases board is open</td></tr>
+            <tr><th scope="row">Ctrl+Shift+5</th><td>Bleep for 1 second</td></tr>
+            <tr><th scope="row">Ctrl+Shift+6</th><td>Stop all sounds</td></tr>
+            <tr><th scope="row">Ctrl+Shift+7</th><td>Mute or unmute</td></tr>
+            <tr><th scope="row">Ctrl+Shift+8</th><td>Next phrase category</td></tr>
+            <tr><th scope="row">Ctrl+Shift+9</th><td>Me only or Live to call</td></tr>
+            <tr><th scope="row">Ctrl+Shift+0</th><td>Show or hide the floating Pill</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="steps" aria-labelledby="updates">
+        <h2 class="t-display-xs" id="updates">Updates</h2>
+        <p class="t-body-m">An extension you load yourself doesn’t update itself. When a new version is out, download it, replace the folder and press Reload on the extension’s card.</p>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <div class="footer__left">
+        <a class="wordmark wordmark--paper" href="../" aria-label="%BRAND_NAME% home"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></a>
+        <a class="t-body-s soft-ink" href="%OWNER_URL%">A %OWNER_SITE% tool</a>
+      </div>
+      <ul class="footer__links t-ui-key">
+        <li><a href="%REPO_URL%">Source</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="../credits/">Sound credits</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

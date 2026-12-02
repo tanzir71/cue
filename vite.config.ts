@@ -10,6 +10,8 @@ import { WASM_BINARY, WASM_LOADER } from './src/engine/video/models.ts';
 
 const root = import.meta.dirname;
 const base = process.env.BASE_PATH ?? '/cue/';
+const version: string = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version;
+const extensionZip = `cue-extension-${version}.zip`;
 
 // Every HTML entry. Pages that don't exist yet (later milestones) are skipped.
 const pages = ['index.html', 'privacy/index.html', 'credits/index.html', 'app/index.html', 'app/obs/index.html', 'install/index.html'];
@@ -44,6 +46,12 @@ function brandHtml(): Plugin {
     MIC_CREDIT: site.micReady ? ' Mic clean-up uses RNNoise (BSD licence) through web-noise-suppressor by sapphi-red (MIT licence).' : '',
     // Camera looks and the OBS link arrive with the Desk in M5.
     CAMERA_CREDIT: site.deskReady ? ' Blur and Backdrop use MediaPipe and its selfie segmenter model by Google (Apache License 2.0). The OBS link uses obs-websocket-js (MIT licence).' : '',
+    // The call extension, from M6: the zip on the GitHub release, and a line on the privacy page.
+    EXTENSION_ZIP: extensionZip,
+    EXTENSION_ZIP_URL: `${brand.repoUrl}/releases/download/${site.extensionRelease}/${extensionZip}`,
+    EXTENSION_PRIVACY: site.extensionReleased
+      ? ` The call extension only touches meeting pages (Meet, Teams, Zoom and Slack in the browser) and the console. It connects them over a link that stays on your computer, and sends nothing anywhere else.`
+      : '',
     CHROME_BUTTON: site.extensionReleased ? `
               <a class="button button--secondary" href="${chromeHref}">Add to Chrome</a>` : '',
   };
@@ -106,8 +114,6 @@ function mediapipeWasm(): Plugin {
     },
   };
 }
-
-const version: string = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version;
 
 /** The app's web manifest, built from src/brand.ts. Only /app/ links it. */
 function appManifest(): Plugin {

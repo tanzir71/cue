@@ -33,6 +33,7 @@ const shots = [
 ];
 if (existsSync(join(ROOT, 'privacy', 'index.html'))) shots.push({ name: 'privacy-1440', path: 'privacy/', width: 1440, full: true });
 if (existsSync(join(ROOT, 'credits', 'index.html'))) shots.push({ name: 'credits-390', path: 'credits/', width: 390, full: true });
+if (existsSync(join(ROOT, 'install', 'index.html'))) shots.push({ name: 'install-1440', path: 'install/', width: 1440, full: true }, { name: 'install-390', path: 'install/', width: 390, full: true });
 if (existsSync(join(ROOT, 'app', 'index.html'))) {
   shots.push(
     { name: 'app-1440', path: 'app/', width: 1440, full: true },
@@ -42,10 +43,12 @@ if (existsSync(join(ROOT, 'app', 'index.html'))) {
     { name: 'deck-phrases', path: 'app/?size=deck&board=phrases', width: 1440, selector: '.console' },
     { name: 'desk', path: 'app/?size=desk', width: 1440, selector: '.console' },
     { name: 'desk-phrases', path: 'app/?size=desk&board=phrases', width: 1440, selector: '.console' },
+    // Store listing screenshots for the call extension (1280 x 800, docs/build/store-listing.md).
+    { name: 'store-deck', path: 'app/?size=deck', width: 1280, height: 800 },
+    { name: 'store-desk', path: 'app/?size=desk', width: 1280, height: 800 },
   );
 }
 if (existsSync(join(ROOT, 'app', 'obs', 'index.html'))) shots.push({ name: 'obs', path: 'app/obs/', width: 1920 });
-if (existsSync(join(ROOT, 'install', 'index.html'))) shots.push({ name: 'install-1440', path: 'install/', width: 1440, full: true });
 
 /** Runs in the page: static text blocks and exhibits (with everything they draw) must not overlap. */
 function findOverlaps() {
@@ -83,7 +86,7 @@ const browser = await chromium.launch();
 const failures = [];
 try {
   for (const shot of shots) {
-    const page = await browser.newPage({ viewport: { width: shot.width, height: shot.width === 1920 ? 1080 : 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: shot.width, height: shot.height ?? (shot.width === 1920 ? 1080 : 900) }, deviceScaleFactor: 1 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     // The OBS overlay keeps trying to reach OBS, which isn't running here; the browser logs each try.
