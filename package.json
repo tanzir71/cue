@@ -1,6 +1,6 @@
 {
   "name": "cue",
-  "version": "0.0.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A pocket console for shows and stand-ups: sound pads, a bleep key, phrases in five language packs, voice and camera tools. Runs in the browser.",
   "license": "MIT",
@@ -32,6 +32,8 @@
     "playwright": "^1.65.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
   }
 }

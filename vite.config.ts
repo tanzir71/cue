@@ -1,8 +1,9 @@
 /// <reference types="vitest/config" />
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import { brand } from './src/brand.ts';
 import { site } from './src/site.config.ts';
 
@@ -50,9 +51,12 @@ function brandHtml(): Plugin {
   };
 }
 
-/** Preloads the two Latin faces used above the fold: Sofia Sans Condensed 800 and Sofia Sans 400. */
+/** Preloads the Latin faces used first: the wordmark's Sofia Sans Condensed 800, plus body text
+ * (Sofia Sans 400) on the site or key labels (Semi Condensed 600) in the app. */
 function preloadFonts(): Plugin {
-  const wanted = [/sofia-sans-condensed-latin-800-normal[-\w]*\.woff2$/, /(?<!condensed-)sofia-sans-latin-400-normal[-\w]*\.woff2$/];
+  const wordmark = /sofia-sans-condensed-latin-800-normal[-\w]*\.woff2$/;
+  const body = /(?<!condensed-)sofia-sans-latin-400-normal[-\w]*\.woff2$/;
+  const keys = /sofia-sans-semi-condensed-latin-600-normal[-\w]*\.woff2$/;
   return {
     name: 'cue:preload-fonts',
     apply: 'build',
@@ -61,6 +65,7 @@ function preloadFonts(): Plugin {
       handler: (_html, ctx) => {
         if (!ctx.bundle) return [];
         const files = Object.keys(ctx.bundle);
+        const wanted = ctx.path.includes('/app/') ? [wordmark, keys] : [wordmark, body];
         return wanted
           .map((re) => files.find((f) => re.test(f)))
           .filter((f): f is string => !!f)
@@ -74,9 +79,76 @@ function preloadFonts(): Plugin {
   };
 }
 
+const version: string = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version;
+
+/** The app's web manifest, built from src/brand.ts. Only /app/ links it. */
+function appManifest(): Plugin {
+  const json = () =>
+    JSON.stringify(
+      {
+        name: brand.name,
+        short_name: brand.name,
+        description: 'Sound pads, a bleep key and a live switch for calls, streams and recordings.',
+        id: `${base}app/`,
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        background_color: '#eceef4',
+        theme_color: '#eceef4',
+        icons: [
+          { src: '../icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '../icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '../icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      null,
+      2,
+    );
+  return {
+    name: 'cue:app-manifest',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0]?.endsWith('/app/manifest.webmanifest')) {
+          res.setHeader('Content-Type', 'application/manifest+json');
+          res.end(json());
+        } else next();
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'app/manifest.webmanifest', source: json() });
+    },
+  };
+}
+
 export default defineConfig({
   base,
-  plugins: [preact(), brandHtml(), preloadFonts()],
+  define: { __APP_VERSION__: JSON.stringify(version) },
+  plugins: [
+    preact(),
+    brandHtml(),
+    preloadFonts(),
+    appManifest(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: false,
+      manifest: false,
+      workbox: {
+        // The app shell, its fonts and code work offline after the first visit. Chinese font
+        // subsets (5 MB) and phrase audio are cached when first used instead.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globIgnores: ['**/noto-sans-sc-*.woff2', 'phrases/**', 'og.png'],
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('.woff2'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'fonts-v1', expiration: { maxEntries: 200 } },
+          },
+        ],
+      },
+    }),
+  ],
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
