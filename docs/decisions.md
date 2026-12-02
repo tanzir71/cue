@@ -20,6 +20,7 @@
 | Safety | Everything plays "Me only" until switched to "Live to call". Switching context always returns to "Me only". | Avoids an accidental airhorn in a board meeting. |
 | Default finish | Cobalt. | Graphite and Putty are options. |
 | Licence | MIT, unless the owner says otherwise before M1 goes live. | The landing page says "Free and open source". |
+| Call extension bridge | Bridge A, WebRTC loopback (decided in the M6 spike, 2026-12-02). The console tab keeps the only engine; a meeting page gets track-generator tracks fed by an `RTCPeerConnection` with no ICE servers, so they survive a console reload. Measured in a stand-in meeting page in Chromium: about 50 ms added to audio (10 ms Opus packets), 1280 × 720 video, back within 2 s of a console reload and 3 s of the console tab closing. | Bridge B would run a second engine in every meeting page; A needed no copy of the engine and met the latency target. |
 
 ## The owner decides (Claude Code asks when the milestone needs it)
 
