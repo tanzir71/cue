@@ -24,6 +24,8 @@ export class Graph {
   readonly callDest: MediaStreamAudioDestinationNode;
   readonly recDest: MediaStreamAudioDestinationNode;
   readonly analyser: AnalyserNode;
+  /** The music bus after ducking (the Desk's Music bed meter). */
+  readonly musicAnalyser: AnalyserNode;
   /** The voice after its effect: mute and bleep cut it (section 11). */
   readonly micCut: GainNode;
   /** The cleaned-up natural voice for the call in Me only: cut by mute and bleep too. */
@@ -56,6 +58,9 @@ export class Graph {
     this.analyser = ctx.createAnalyser();
     this.analyser.fftSize = 1024;
     hpLimit.connect(this.analyser);
+    this.musicAnalyser = ctx.createAnalyser();
+    this.musicAnalyser.fftSize = 1024;
+    this.duckGain.connect(this.musicAnalyser);
 
     // The mic (section 2): its effect goes to every sum (the headphones through the monitor,
     // the call only when live); the clean voice goes to the call only in Me only.

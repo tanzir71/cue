@@ -20,6 +20,7 @@ export interface PadPlay {
 
 interface Voice {
   padId: string;
+  source: string;
   src: AudioBufferSourceNode;
   gain: GainNode;
   start: number;
@@ -38,6 +39,24 @@ const BLEEP_LEVEL = Math.pow(10, -14 / 20);
 export const playing = signal<Record<string, 'playing' | 'looping'>>({});
 /** Output level of the headphones mix, 0..1 (-60 to 0 dBFS). */
 export const level = signal(0);
+/** Level of the music bus after ducking, 0..1 (the Desk's Music bed meter). */
+export const musicLevel = signal(0);
+
+/** A pad's sound started (`on`) or was stopped before its end. Phrases aren't included. */
+export interface PadEvent {
+  padId: string;
+  source: string;
+  on: boolean;
+}
+const padListeners = new Set<(e: PadEvent) => void>();
+/** Listens for pads starting and stopping (the OBS link forwards them). Returns a function that stops listening. */
+export function onPadEvent(fn: (e: PadEvent) => void): () => void {
+  padListeners.add(fn);
+  return () => padListeners.delete(fn);
+}
+const emitPad = (e: PadEvent) => {
+  for (const fn of padListeners) fn(e);
+};
 
 let ctx: AudioContext | null = null;
 let graph: Graph | null = null;
@@ -134,6 +153,7 @@ function publish() {
 function fadeOut(v: Voice, fade: number) {
   if (!ctx || v.stopping) return;
   v.stopping = true;
+  if (!v.phrase) emitPad({ padId: v.padId, source: v.source, on: false });
   const t = ctx.currentTime;
   v.gain.gain.cancelScheduledValues(t);
   v.gain.gain.setValueAtTime(v.gain.gain.value, t);
@@ -163,6 +183,7 @@ function startVoice(pad: PadPlay, buffer: AudioBuffer, bus: EffectBus = padBus(p
   src.connect(gain).connect(graph.buses[bus]);
   const v: Voice = {
     padId: pad.id,
+    source: pad.source,
     src,
     gain,
     start: ctx.currentTime,
@@ -183,6 +204,7 @@ function startVoice(pad: PadPlay, buffer: AudioBuffer, bus: EffectBus = padBus(p
   current.set(pad.id, v);
   publish();
   frames();
+  if (!v.phrase) emitPad({ padId: pad.id, source: pad.source, on: true });
 }
 
 function isPlaying(id: string) {
@@ -346,16 +368,21 @@ export function setFrameWindow(w: Window) {
   frames();
 }
 
-function measure(dt: number) {
-  if (!graph) return;
-  graph.analyser.getFloatTimeDomainData(scratch);
+function meterStep(analyser: AnalyserNode, meter: typeof level, dt: number) {
+  analyser.getFloatTimeDomainData(scratch);
   let sum = 0;
   for (let i = 0; i < scratch.length; i++) sum += scratch[i]! * scratch[i]!;
   const rms = Math.sqrt(sum / scratch.length);
   const db = rms > 0 ? 20 * Math.log10(rms) : -100;
   const target = Math.max(0, Math.min(1, (db + 60) / 60));
-  const next = Math.max(target, level.value - dt / 0.3);
-  if (Math.abs(next - level.value) > 0.002) level.value = next;
+  const next = Math.max(target, meter.value - dt / 0.3);
+  if (Math.abs(next - meter.value) > 0.002) meter.value = next;
+}
+
+function measure(dt: number) {
+  if (!graph) return;
+  meterStep(graph.analyser, level, dt);
+  meterStep(graph.musicAnalyser, musicLevel, dt);
 }
 
 function tick(now: number) {
@@ -370,7 +397,7 @@ function tick(now: number) {
     }
     measure(dt);
   }
-  if (current.size > 0 || level.value > 0) frames();
+  if (current.size > 0 || level.value > 0 || musicLevel.value > 0) frames();
   else lastFrame = 0;
 }
 
