@@ -20,6 +20,10 @@
 | Safety | Everything plays "Me only" until switched to "Live to call". Switching context always returns to "Me only". | Avoids an accidental airhorn in a board meeting. |
 | Default finish | Cobalt. | Graphite and Putty are options. |
 | Licence | MIT, unless the owner says otherwise before M1 goes live. | The landing page says "Free and open source". |
+| Desktop app | Cue for Windows (M7, 2026-12-06): a Tauri 2 shell around the same web console in WebView2, Windows only. The console keeps the only engine; the shell adds the tray, Start with Windows, a low-level keyboard hook for global shortcuts with key-up, and an always-on-top Pill window. | Small, and WebView2 is Chromium, so the console runs unchanged. The spike passed every check, so Electron wasn't needed. |
+| Desktop mic | VB-CABLE, installed by the user from vb-audio.com; Cue picks CABLE Input as its Call output. Not bundled. | Windows can't add a microphone without a signed kernel driver. VB-CABLE's redistribution terms aren't confirmed, so the download page links to VB-Audio. |
+| Desktop installer | NSIS, per user (no admin rights), unsigned for now: SmartScreen warns on first run and `/download/` explains More info, then Run anyway. | A code-signing certificate costs money; the owner decides later (question 10). |
+| Desktop updates | Once a day the app reads `desktop/version.json` from this site and says "Version x is out" in Settings and the tray. No auto-updater and no updater key. | The only network request the app makes, to the project's own site. |
 | Call extension bridge | Bridge A, WebRTC loopback (decided in the M6 spike, 2026-12-02). The console tab keeps the only engine; a meeting page gets track-generator tracks fed by an `RTCPeerConnection` with no ICE servers, so they survive a console reload. Measured in a stand-in meeting page in Chromium: about 50 ms added to audio (10 ms Opus packets), 1280 × 720 video, back within 2 s of a console reload and 3 s of the console tab closing. | Bridge B would run a second engine in every meeting page; A needed no copy of the engine and met the latency target. |
 
 ## The owner decides (Claude Code asks when the milestone needs it)
@@ -35,3 +39,4 @@
 | 7 | Chrome Web Store and Edge Add-ons accounts and listings | M6 | Install from a GitHub release zip |
 | 8 | Analytics on the landing page only (for example PostHog) | Any time | None |
 | 9 | Move to tanziro.com hosting or list Cue in the tanziro.com tools index | Any time | Stay on GitHub Pages |
+| 10 | A code-signing certificate for Cue for Windows (removes the SmartScreen warning) | Any time | Ship unsigned (answered 2026-12-06 for M7) |

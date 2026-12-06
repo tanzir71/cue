@@ -63,11 +63,16 @@ The same extension adds Slack in the browser (`https://app.slack.com/*`) to the 
 
 Later, not in this handover: a Slack app with a `/cue` command that posts a phrase card with its clip, and setting your Slack status to "Be right back" when that moment is on. Both need a Slack app and a small server for OAuth and posting, which a static GitHub Pages site can't host. Revisit if the owner adds a backend.
 
-## Layer 5, later: the native helper (after M6)
+## Layer 5: Cue for Windows (M7)
 
-A small Windows tray app (Tauri) that hosts the same web console in WebView2:
-- **Cue Camera**: a system-wide virtual camera through the Windows 11 Media Foundation virtual camera API. It needs a one-time admin step to register the media source. Windows 10 would need a DirectShow filter.
-- **Cue Mic**: install the standard VB-CABLE package with the app. VB-Audio allows bundling it unmodified with credit to vb-cable.com. The device name stays "CABLE Output".
-- True global hotkeys, including hold-to-bleep, without Chrome.
-- Starts at login, and lives in the tray as the Pill.
-- Needs a code-signing certificate. Rough effort: 6 to 12 weeks for Windows alone. Start only if M2 to M6 show people using Cue in desktop apps.
+A Windows tray app (Tauri 2, `desktop/src-tauri/`) that hosts the same console in WebView2. Download it from `/download/`.
+
+- **Sound into call apps.** The console plays its call mix into VB-CABLE's "CABLE Input"; Slack, Zoom and Teams use "CABLE Output" as their microphone. Cue picks CABLE Input as the Call output when none is set, and "System default" never opens CABLE Output as Cue's own mic, so the call can't hear itself. VB-CABLE is installed by the user (free, from vb-audio.com); its redistribution terms aren't confirmed, so it isn't bundled.
+- **Global shortcuts with key-up.** A low-level keyboard hook (`hotkeys.rs`) takes Ctrl+Shift+0 to 9 while any app is in front and swallows them. Ctrl+Shift+5 bleeps for as long as it's held (letting go of Ctrl or Shift ends it too). The others match the extension's shortcuts; Ctrl+Shift+0 shows or hides the Pill.
+- **The Pill on top.** A frameless, always-on-top window with the Pill and the Me only / Live switch (`desktop/pill.html`), a remote like the extension's popup. Drag it by anything that isn't a key.
+- **The tray.** Show Cue, Pill on top, Live to call, Start with Windows and Quit. Closing a window hides it; sound and shortcuts carry on. Start with Windows starts Cue hidden in the tray, with the mic back on if it was on.
+- **How it talks.** Shortcuts, tray entries and the Pill window send `cue:to-console` events; the console checks them with the extension's reader (`readToConsole`) and accepts only shortcuts, Pill keys and the state watch, then answers with its state on `cue:from-console`. Only the app's own pages load in its windows; links open in the default browser; mic and camera are allowed for the console window alone. Responses are sent `no-store`, so an update never opens last version's files.
+- **Updates.** Once a day the app reads `desktop/version.json` from the site and says when a newer version is out. No auto-updater.
+- **Testing it.** Synthetic key presses (SendInput) don't reach the keyboard hook while Cue's own window is in front; put another window in front first, as Slack would be. Real keys aren't affected. `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333` lets Playwright drive the app over CDP; repeat the app's own switches (in `main.rs`) in that variable.
+
+Next, **Cue Camera** (M8): a system-wide virtual camera through the Windows 11 Media Foundation virtual camera API, with a one-time admin step to register the media source. Windows 10 would need a DirectShow filter.

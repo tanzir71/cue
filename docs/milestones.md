@@ -159,6 +159,25 @@ While flags are off, the hero's small note (Body/S, under the buttons) shows a s
 
 ---
 
-## After M6 (not in this handover)
+## M7: Cue for Windows, sound
 
-The native Windows helper with a system-wide Cue Camera (`desktop-apps.md`, layer 5); a Slack app for `/cue` and status; live captions and a clip catcher; phone as remote; MIDI and Stream Deck pads; a native helper with a system-wide virtual camera; packs of your own phrases; more languages; meanings in other languages.
+**Docs:** `docs/build/desktop-apps.md`, layer 5. Owner decisions (2026-12-06): Windows only, sound first, VB-CABLE as the mic, the installer unsigned for now.
+
+1. Spike: the built console in a Tauri 2 window (WebView2). Secure context, AudioWorklet, RNNoise WASM, the camera model, the mic without a prompt, `setSinkId` to CABLE Input from the AudioContext and an `<audio>` element.
+2. Shell (`desktop/src-tauri/`): tray menu in words, close hides to the tray, one instance, Start with Windows (starts hidden), the window fits the console, a frameless always-on-top Pill window, links open in the default browser, mic and camera allowed for the app's own pages only.
+3. Desktop link: the console takes shortcuts, tray entries and the Pill window's keys over Tauri events, through the same checks as the extension (`src/app/desktop.ts`). The Pill UI is shared with the extension popup (`src/views/RemotePill.tsx`).
+4. Global shortcuts: a low-level keyboard hook for Ctrl+Shift+0 to 9, with hold-to-bleep on Ctrl+Shift+5. Matched keys are swallowed. Rust unit tests for the matching.
+5. VB-CABLE: CABLE Input becomes the Call output when none is set; "System default" never opens CABLE Output as Cue's mic; a first-run sheet; Settings gets Start with Windows, the shortcuts and the VB-CABLE state.
+6. Release: `npm run desktop` builds `release/Cue-Setup-<version>.exe` (NSIS, per user). Attach it to the `m7` GitHub release. `/download/` has the steps, the site serves `desktop/version.json` for the update note, and the landing's desktop row links to it.
+
+**Live check:** install from `/download/`; with a window of another app in front, Ctrl+Shift+1 plays a pad, Ctrl+Shift+5 bleeps while held and Ctrl+Shift+0 shows the Pill; a page listening to CABLE Output hears pads only in Live; the same with the main window hidden in the tray. Owner, batched: a Slack desktop huddle with a second person (voice in Me only; pads, phrases and the bleep in Live), then Zoom and Teams desktop.
+
+## M8: Cue Camera on Windows (planned)
+
+A system-wide Cue Camera through the Windows 11 virtual camera API (`MFCreateVirtualCamera`, build 22000 and later): a COM media source registered by an optional installer step (one admin prompt), the camera created for the current user while Cue runs, and frames from the console's camera output to the media source through shared memory. The spike is that last step. It gets its own plan when M7 is live.
+
+---
+
+## After M8 (not in this handover)
+
+A Slack app for `/cue` and status; live captions and a clip catcher; phone as remote; MIDI and Stream Deck pads; a native helper with a system-wide virtual camera; packs of your own phrases; more languages; meanings in other languages.

@@ -30,6 +30,7 @@ How it reaches other apps, without installing a driver:
 | OBS | Browser source plus OBS WebSocket | M5 |
 | Meet, Teams, Zoom and Slack huddles in a browser | Chrome/Edge extension adds "Cue Camera" and "Cue Mic" | M6 |
 | Slack, Zoom and Teams desktop apps | VB-CABLE for voice, OBS Virtual Camera for video, the Pill floating on top, and global Ctrl+Shift shortcuts from the extension | M4, M5, M6 |
+| Slack, Zoom and Teams desktop apps, without Chrome | Cue for Windows: a tray app that sends the call mix to VB-CABLE by itself, global shortcuts with hold-to-bleep, the Pill always on top | M7 |
 | Slack messages | Copy for chat (phrase, romanisation, meaning, literal) or drag a phrase key in as an audio clip | M3 |
 
 ## Milestones at a glance
@@ -45,6 +46,8 @@ Each milestone ends live on `https://tanzir71.github.io/cue/` (the URL changes i
 | M4 | Microphone and voice | Clean up their mic, use voices, bleep their mic, duck music, record | None |
 | M5 | Desk, camera and OBS | Use the full Desk, camera looks and moments, OBS overlay and scene pads | None |
 | M6 | Call extension | Add Cue Camera and Cue Mic to Meet, Teams, Zoom and Slack in the browser; fire pads with Ctrl+Shift shortcuts while Slack or Zoom has focus | Chrome Web Store listing (owner submits) |
+| M7 | Cue for Windows, sound | Install Cue from `/download/`; Slack, Zoom and Teams on the desktop hear it through VB-CABLE; shortcuts and the Pill work while the call app is in front | A desktop huddle with a second person (owner) |
+| M8 | Cue Camera on Windows (planned) | Pick Cue Camera in any desktop call app | Its own plan |
 
 Details, tasks and checks: `docs/milestones.md`.
 
@@ -53,7 +56,7 @@ Details, tasks and checks: `docs/milestones.md`.
 | Path | What it is |
 |---|---|
 | `CLAUDE.md` | Rules and the milestone loop for Claude Code |
-| `docs/milestones.md` | M0 to M6, each with tasks, gates and a live check |
+| `docs/milestones.md` | M0 to M8, each with tasks, gates and a live check |
 | `docs/decisions.md` | Decisions already made, and the ones the owner still has to make |
 | `docs/design/system.md` | Tokens, type, fonts, every component and its states |
 | `docs/design/tokens.css` | The tokens as CSS, with the three finishes |
@@ -65,6 +68,7 @@ Details, tasks and checks: `docs/milestones.md`.
 | `docs/build/camera-and-obs.md` | Camera looks, moments, OBS overlay and WebSocket control |
 | `docs/build/extension.md` | The Chrome/Edge call extension |
 | `docs/build/desktop-apps.md` | How Cue works with Slack and other desktop apps, in five layers |
+| `desktop/` | Cue for Windows: the Tauri shell (`src-tauri/`) and the Pill window; `npm run desktop` builds the installer |
 | `docs/build/deploy.md` | Repo creation, GitHub Pages workflow, project layout |
 | `docs/phrases/README.md` | Phrase board content model and voice generation with the Speechify CLI |
 | `content/phrases/*.json` | 160 idioms, proverbs, reactions and rare words: 5 packs × 4 categories × 8. Malay and Indonesian share one pack, and each item says where it's used |

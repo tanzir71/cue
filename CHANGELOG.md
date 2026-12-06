@@ -1,5 +1,14 @@
 # Changelog
 
+## M7: Cue for Windows, sound (2026-12-06)
+
+- A Tauri 2 tray app around the same console (WebView2): one instance, close hides to the tray, Start with Windows starts hidden, links open in the browser, mic and camera allowed for its own pages only.
+- The call mix goes to VB-CABLE's CABLE Input by itself; "System default" never opens CABLE Output as Cue's mic (on any Cue, web included); a first-run sheet explains the setup.
+- Global shortcuts from a keyboard hook: Ctrl+Shift+1 to 9 while the call app is in front, hold-to-bleep on Ctrl+Shift+5, the Pill window on Ctrl+Shift+0. The Pill window shares its UI with the extension popup.
+- Settings in the app: Start with Windows, the shortcuts in any app, the VB-CABLE state and "Version x is out", read once a day from the site's `desktop/version.json`.
+- `/download/` with the installer, the SmartScreen note and the VB-CABLE steps for Slack, Zoom and Teams; the landing's desktop row links to it; privacy and credits name the app.
+- The site's version is now 0.7.0; the extension zip on the `m6` release keeps 0.6.0 (`extensionVersion` in `src/site.config.ts`).
+
 ## Fix: phrase clips (2026-12-02)
 
 - 57 phrase clips ran on after the phrase: a pause, then a burst of unrelated syllables, mostly after short Arabic phrases. Each is now cut just after the phrase, with no re-encode. Real two-part proverbs keep both halves.

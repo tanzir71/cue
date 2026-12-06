@@ -2,7 +2,7 @@
 
 A pocket console for shows and stand-ups: sound pads, a bleep key, phrases in five language packs, voice and camera tools. Runs in the browser. Nothing is uploaded.
 
-Live: https://tanzir71.github.io/cue/ (console: https://tanzir71.github.io/cue/app/)
+Live: https://tanzir71.github.io/cue/ (console: https://tanzir71.github.io/cue/app/, Cue for Windows: https://tanzir71.github.io/cue/download/)
 
 ## What works now
 
@@ -24,6 +24,7 @@ Live: https://tanzir71.github.io/cue/ (console: https://tanzir71.github.io/cue/a
 - OBS: in Settings, enter the OBS WebSocket address and password and press Connect. The Banks control gains an OBS bank (scenes on the first 14 pads, `1` to `X`; Record in OBS on `C`; Save replay on `V`). Copy the browser source URL into an OBS Browser source (1920 × 1080) to show moments and play pads and phrases in OBS's mix; the overlay lives at `/app/obs/`.
 - Call extension for Chrome and Edge: adds Cue Camera and Cue Mic to Google Meet, Microsoft Teams, Zoom and Slack in the browser. Pick them in the meeting and the call gets the console's camera output and call mix, over a WebRTC link that stays on your computer. The toolbar popup is the Pill with the Me only / Live switch. Ctrl+Shift+1 to 4 fire pads while another app has focus; more shortcuts can be set. Install it from the zip on the GitHub release: https://tanzir71.github.io/cue/install/
 - Not in the Chrome Web Store or Edge Add-ons yet (the listings are the owner's; see `docs/build/store-listing.md`).
+- Cue for Windows: the same console as a tray app for Slack, Zoom and Teams on the desktop. It sends the call mix to VB-CABLE's CABLE Input by itself (the call app picks CABLE Output as its mic) and never uses CABLE Output as its own mic. Ctrl+Shift+1 to 9 work while the call app is in front, with Ctrl+Shift+5 bleeping for as long as it's held; Ctrl+Shift+0 shows the Pill in an always-on-top window. Close hides it to the tray; Start with Windows starts it there. A first-run sheet explains VB-CABLE, and Settings says when a newer version is out. The installer is per user and not signed yet: https://tanzir71.github.io/cue/download/
 
 ## Develop
 
@@ -37,6 +38,9 @@ npm test
 npm run build        # BASE_PATH defaults to /cue/
 npm run shots        # screenshots of the built site in .shots/ (needs: npx playwright install chromium)
 npm run extension    # the call extension: dist-extension/ and release/cue-extension-<version>.zip
+npm run desktop      # Cue for Windows: release/Cue-Setup-<version>.exe (needs Rust and the VS C++ build tools)
+npm run desktop:dev  # a debug build of Cue for Windows, then run it
+cargo test --manifest-path desktop/src-tauri/Cargo.toml   # the shortcut matching
 npm run voices       # phrase voices, see docs/phrases/README.md
 npm run voices:cuts  # cut the extra sound after a phrase clip (needs ffmpeg); --scan lists candidates
 node scripts/fonts.mjs   # regenerate src/styles/fonts.css after a font package update
