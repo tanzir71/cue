@@ -1,0 +1,47 @@
+/* The Pill as a remote (src/views/RemotePill.tsx): the extension's popup and floating window, and the
+   desktop app's Pill window. The Pill and the Me only / Live switch on the page paper. */
+@import './tokens.css';
+@import './base.css';
+@import './console.css';
+
+body {
+  margin: 0;
+  background: var(--page-paper);
+  color: var(--page-ink);
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: max-content;
+  padding: 12px;
+}
+
+.popup__row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.popup--empty {
+  align-items: flex-start;
+  width: 280px;
+}
+
+.popup__note {
+  margin: 0;
+}
+
+/* The floating window centres the Pill in whatever size the window has. */
+body.float {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* The desktop Pill window is exactly the popup: the window fits it (desktop/src/pill.tsx). */
+body.pill-window {
+  overflow: hidden;
+  user-select: none;
+}

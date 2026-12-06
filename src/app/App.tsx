@@ -1,5 +1,6 @@
 // The app tab: the console (Pill, Deck or Desk) centred on the page, with any open sheet beside it.
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { brand } from '../brand';
 import { findItem } from '../content/phrases';
 import { bufferFor, canPickCall, canPickHeadphones } from '../engine/audio/engine';
 import { recorded } from '../engine/audio/phrases';
@@ -11,6 +12,7 @@ import { PadEditor } from '../views/PadEditor';
 import { PhraseMenu } from '../views/PhraseMenu';
 import { Pill } from '../views/Pill';
 import { Settings } from '../views/Settings';
+import { Welcome } from '../views/Welcome';
 import { WordmarkMenu } from '../views/WordmarkMenu';
 import { canRecord } from '../engine/audio/recorder';
 import { obsError, obsState } from '../engine/obs/obs';
@@ -46,6 +48,7 @@ import {
 import { consoleData } from './data';
 import { cameraDevices, inputDevices, outputDevices, refreshCameras, refreshOutputs } from './devices';
 import { CONSOLE_SIZE, fitFloat, float } from './float';
+import { cableHere, desktop, DOWNLOAD_URL, GLOBAL_SHORTCUTS, newVersion, openOutside, shell, startWithWindows, VB_CABLE_URL } from './shell';
 
 declare const __APP_VERSION__: string;
 
@@ -92,6 +95,7 @@ function PadSheet({ s }: { s: Extract<Sheet, { kind: 'pad' }> }) {
 
 function SheetView({ s }: { s: Sheet }) {
   if (s.kind === 'pad') return <PadSheet s={s} />;
+  if (s.kind === 'welcome') return <Welcome cable={cableHere.value} onGetCable={() => openOutside(VB_CABLE_URL)} onDone={closeSheet} />;
   if (s.kind === 'phrase') {
     const found = findItem(s.id);
     if (!found) return null;
@@ -116,14 +120,16 @@ function SheetView({ s }: { s: Sheet }) {
         finish={saved.value.finish}
         deskAvailable={site.deskReady}
         canInstall={!!installPrompt.value}
-        installed={installed()}
+        installed={desktop || installed()}
         onDone={closeSheet}
         onSize={setSize}
         onFinish={setFinish}
         onFloat={() => {
           const size = CONSOLE_SIZE[consoleData.value.size];
           closeSheet();
-          void float(() => <Stage />, size);
+          // Cue for Windows floats the Pill in a window of its own, on top of every app.
+          if (desktop) shell.showPill();
+          else void float(() => <Stage />, size);
         }}
         onSettings={() => openSheet({ kind: 'settings' })}
         onInstall={async () => {
@@ -158,7 +164,20 @@ function SheetView({ s }: { s: Sheet }) {
       onObsConnect={(c) => void toggleObs(c)}
       onCopySource={copyBrowserSource}
       version={__APP_VERSION__}
-      base={import.meta.env.BASE_URL}
+      base={desktop ? brand.siteUrl : import.meta.env.BASE_URL}
+      desktop={
+        desktop
+          ? {
+              startWithWindows: startWithWindows.value,
+              onStartWithWindows: shell.setStartWithWindows,
+              cable: cableHere.value,
+              onGetCable: () => openOutside(VB_CABLE_URL),
+              newVersion: newVersion.value,
+              onDownload: () => openOutside(DOWNLOAD_URL),
+            }
+          : undefined
+      }
+      globalShortcuts={desktop ? GLOBAL_SHORTCUTS : undefined}
       headphones={{ value: devices.headphones, options: outputDevices.value, available: canPickHeadphones() }}
       call={{ value: devices.call, options: outputDevices.value, available: canPickCall() }}
       onDone={closeSheet}
@@ -194,6 +213,9 @@ export function Stage() {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (floating.value && ref.current?.ownerDocument !== document) fitFloat();
+    // Cue for Windows: the window is exactly the console (and any sheet beside it).
+    const r = desktop ? ref.current?.getBoundingClientRect() : undefined;
+    if (r) shell.fit(Math.ceil(r.width), Math.ceil(r.height));
   });
   return (
     <div ref={ref} class={`stage stage--${d.size}${s ? ' has-sheet' : ''}`} data-finish={saved.value.finish}>
@@ -231,6 +253,7 @@ function Fit() {
 }
 
 export function App() {
+  if (desktop) return <Stage />;
   if (floating.value)
     return (
       <p class="app__floating" role="status">

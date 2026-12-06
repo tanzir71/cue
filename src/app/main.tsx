@@ -41,6 +41,8 @@ effect(() => {
 // (audio can only start from a press or a key).
 async function resumeMic() {
   if (!saved.value.micOn || !site.micReady) return;
+  // Cue for Windows may start sound by itself (it often starts hidden, with Windows).
+  if (__DESKTOP__) return void micOn();
   try {
     const p = await navigator.permissions?.query({ name: 'microphone' as PermissionName });
     if (p?.state !== 'granted') return;
@@ -136,7 +138,11 @@ addEventListener('beforeinstallprompt', (e) => {
 });
 addEventListener('appinstalled', () => (installPrompt.value = null));
 
-if (import.meta.env.PROD) {
+// Cue for Windows: the shell's shortcuts, tray and Pill window (src/app/desktop.ts).
+if (__DESKTOP__) void import('./desktop').then((d) => d.startDesktop());
+
+// The desktop app has no service worker: its files are on the computer already.
+if (import.meta.env.PROD && !__DESKTOP__) {
   // A new version waits for every console tab to close (see vite.config.ts). If it's already waiting
   // when this page has just opened and nothing has been pressed yet, take it now: one quick reload.
   const update = registerSW({

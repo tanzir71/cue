@@ -11,10 +11,17 @@ import { WASM_BINARY, WASM_LOADER } from './src/engine/video/models.ts';
 const root = import.meta.dirname;
 const base = process.env.BASE_PATH ?? '/cue/';
 const version: string = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version;
-const extensionZip = `cue-extension-${version}.zip`;
+// The zip on the extension's release keeps its own version (the app's moves on with the desktop app).
+const extensionZip = `cue-extension-${site.extensionVersion}.zip`;
+/** Cue for Windows' installer on its GitHub release (scripts/desktop.mjs names it the same way). */
+const desktopSetup = `Cue-Setup-${version}.exe`;
+/** Cue for Windows (scripts/desktop.mjs): the console and the Pill window, served from the app's root. */
+const desktop = process.env.VITE_TARGET === 'desktop';
 
 // Every HTML entry. Pages that don't exist yet (later milestones) are skipped.
-const pages = ['index.html', 'privacy/index.html', 'credits/index.html', 'app/index.html', 'app/obs/index.html', 'install/index.html'];
+const pages = desktop
+  ? ['app/index.html', 'desktop/pill.html']
+  : ['index.html', 'privacy/index.html', 'credits/index.html', 'app/index.html', 'app/obs/index.html', 'install/index.html', 'download/index.html'];
 const input = Object.fromEntries(
   pages.filter((p) => existsSync(resolve(root, p))).map((p) => [p.replace(/\/?index\.html$/, '') || 'main', resolve(root, p)]),
 );
@@ -52,6 +59,14 @@ function brandHtml(): Plugin {
     EXTENSION_PRIVACY: site.extensionReleased
       ? ` The call extension only touches meeting pages (Meet, Teams, Zoom and Slack in the browser) and the console. It connects them over a link that stays on your computer, and sends nothing anywhere else.`
       : '',
+    // Cue for Windows, from M7: the installer on its GitHub release, and lines on the landing, privacy and credits pages.
+    DESKTOP_SETUP: desktopSetup,
+    DESKTOP_SETUP_URL: `${brand.repoUrl}/releases/download/${site.desktopRelease}/${desktopSetup}`,
+    DESKTOP_LINE: site.desktopReleased ? ` <a href="download/">${brand.name} for Windows</a> sets this up for you.` : '',
+    DESKTOP_PRIVACY: site.desktopReleased
+      ? ` ${brand.name} for Windows works the same way and keeps everything on your computer. Once a day it asks this site which version is current, and sends nothing else.`
+      : '',
+    DESKTOP_CREDIT: site.desktopReleased ? ` ${brand.name} for Windows is built with Tauri (MIT licence or Apache License 2.0). VB-CABLE is made by VB-Audio and installed separately.` : '',
     CHROME_BUTTON: site.extensionReleased ? `
               <a class="button button--secondary" href="${chromeHref}">Add to Chrome</a>` : '',
   };
@@ -115,6 +130,17 @@ function mediapipeWasm(): Plugin {
   };
 }
 
+/** `desktop/version.json` on the site: Cue for Windows reads it to say when a newer version is out. */
+function desktopVersion(): Plugin {
+  return {
+    name: 'cue:desktop-version',
+    apply: 'build',
+    generateBundle() {
+      if (!desktop) this.emitFile({ type: 'asset', fileName: 'desktop/version.json', source: `${JSON.stringify({ version })}\n` });
+    },
+  };
+}
+
 /** The app's web manifest, built from src/brand.ts. Only /app/ links it. */
 function appManifest(): Plugin {
   const json = () =>
@@ -156,14 +182,17 @@ function appManifest(): Plugin {
 
 export default defineConfig({
   base,
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(version), __DESKTOP__: JSON.stringify(desktop) },
   plugins: [
     preact(),
     brandHtml(),
     preloadFonts(),
     appManifest(),
     mediapipeWasm(),
+    desktopVersion(),
     VitePWA({
+      // The desktop app's files are on the computer already.
+      disable: desktop,
       // A new version waits until every console tab is closed, so a deploy never reloads one mid-show.
       // src/app/main.tsx takes it straight away when the page has only just opened.
       registerType: 'prompt',

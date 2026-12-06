@@ -159,10 +159,12 @@ export function pillState(): PillState {
   };
 }
 
-let stopWatch: (() => void) | null = null;
-function watch(on: boolean) {
-  stopWatch?.();
-  stopWatch = null;
+type Send = (msg: FromConsole) => void;
+/** One state watch per remote (the extension's popup, or the desktop shell and its Pill window). */
+const watches = new Map<Send, () => void>();
+function watch(on: boolean, send: Send) {
+  watches.get(send)?.();
+  watches.delete(send);
   if (!on) return;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const dispose = effect(() => {
@@ -170,13 +172,25 @@ function watch(on: boolean) {
     if (timer) return;
     timer = setTimeout(() => {
       timer = undefined;
-      post({ type: 'state', state: pillState() });
+      send({ type: 'state', state: pillState() });
     }, STATE_MS);
   });
-  stopWatch = () => {
+  watches.set(send, () => {
     dispose();
     clearTimeout(timer);
-  };
+  });
+}
+
+/** What a remote may ask of the console: shortcuts, the Pill's keys, and a state watch. */
+export function remote(m: ToConsole, send: Send) {
+  switch (m.type) {
+    case 'command':
+      return command(m.name);
+    case 'action':
+      return action(m);
+    case 'watch':
+      return watch(m.on, send);
+  }
 }
 
 function receive(m: ToConsole) {
@@ -193,12 +207,8 @@ function receive(m: ToConsole) {
     }
     case 'close':
       return close(m.id);
-    case 'command':
-      return command(m.name);
-    case 'action':
-      return action(m);
-    case 'watch':
-      return watch(m.on);
+    default:
+      return remote(m, post);
   }
 }
 
