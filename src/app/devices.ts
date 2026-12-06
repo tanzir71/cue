@@ -1,6 +1,7 @@
 // Device lists for Settings (mics, cameras and outputs). Permission is asked only when a picker is opened.
 import { signal } from '@preact/signals';
 import type { DeviceOption } from '../views/Settings';
+import { micFor } from './cable';
 
 export const outputDevices = signal<DeviceOption[]>([]);
 export const inputDevices = signal<DeviceOption[]>([]);
@@ -57,6 +58,24 @@ export async function refreshCameras() {
     }
   }
   await refreshOutputs();
+}
+
+/** The mic to open for a saved choice: "System default" never means VB-CABLE's output (cable.ts). */
+export async function safeMic(saved: string): Promise<string> {
+  if (saved || !navigator.mediaDevices?.enumerateDevices) return saved;
+  const inputs = async () => (await list()).filter((d) => d.kind === 'audioinput');
+  let all = await inputs();
+  if (all.length && all.every((d) => !d.label)) {
+    // Names are hidden until the page may use the mic: ask once, let go at once, then look again.
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      for (const t of s.getTracks()) t.stop();
+      all = await inputs();
+    } catch {
+      return saved;
+    }
+  }
+  return micFor(saved, all);
 }
 
 export function watchDevices() {

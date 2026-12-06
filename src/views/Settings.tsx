@@ -32,6 +32,18 @@ export interface ObsSettings {
   error: '' | 'auth' | 'unreachable';
 }
 
+/** Cue for Windows only. */
+export interface DesktopSettings {
+  startWithWindows: boolean;
+  onStartWithWindows: (on: boolean) => void;
+  /** VB-CABLE is installed. */
+  cable: boolean;
+  onGetCable: () => void;
+  /** A newer version on the site, or ''. */
+  newVersion: string;
+  onDownload: () => void;
+}
+
 export interface SettingsProps {
   version: string;
   mic: MicSettings;
@@ -60,6 +72,9 @@ export interface SettingsProps {
   onHeadphones: (id: string) => void;
   onCall: (id: string) => void;
   base: string;
+  desktop?: DesktopSettings;
+  /** Shortcuts that work from any app (Cue for Windows). */
+  globalShortcuts?: [string, string][];
 }
 
 export const SHORTCUTS: [string, string][] = [
@@ -196,9 +211,19 @@ function ObsField({ p, o }: { p: SettingsProps; o: ObsSettings }) {
           {copied === 'yes' ? 'Copied.' : 'Can’t copy here. Select the text and copy it instead.'}
         </p>
       ) : null}
-      <p class="field__hint">Sounds you added yourself reach OBS through your browser’s audio. On Windows, add an Application Audio Capture source for Chrome or Edge.</p>
+      <p class="field__hint">
+        {p.desktop
+          ? 'Sounds you added yourself reach OBS through your desktop audio.'
+          : 'Sounds you added yourself reach OBS through your browser’s audio. On Windows, add an Application Audio Capture source for Chrome or Edge.'}
+      </p>
     </Field>
   );
+}
+
+function callHint(d: DesktopSettings | undefined): string {
+  if (!d) return `To use ${brand.name} in desktop Zoom, Teams or Discord, install VB-CABLE (free, vb-cable.com), pick "CABLE Input" here, then choose "CABLE Output" as the microphone in your call app.`;
+  if (d.cable) return `Slack, Zoom and Teams hear this through VB-CABLE. Keep "CABLE Input" here, and choose "CABLE Output" as the microphone in your call app.`;
+  return `Slack, Zoom and Teams hear ${brand.name} through VB-CABLE, a free virtual cable. Install it, then choose "CABLE Output" as the microphone in your call app.`;
 }
 
 export function Settings(p: SettingsProps) {
@@ -242,15 +267,30 @@ export function Settings(p: SettingsProps) {
         </Field>
       ) : null}
       {p.call.available ? (
-        <Field
-          label="Call"
-          id="set-call"
-          hint={`To use ${brand.name} in desktop Zoom, Teams or Discord, install VB-CABLE (free, vb-cable.com), pick "CABLE Input" here, then choose "CABLE Output" as the microphone in your call app.`}
-        >
+        <Field label="Call" id="set-call" hint={callHint(p.desktop)}>
           <DevicePicker id="set-call" value={p.call.value} options={p.call.options} onChange={p.onCall} onOpen={p.onOpenPicker} emptyLabel="Not set" />
+          {p.desktop && !p.desktop.cable ? <Key label="Get VB-CABLE" wide onClick={p.desktop.onGetCable} /> : null}
+        </Field>
+      ) : null}
+      {p.desktop ? (
+        <Field label="Windows">
+          <Key label="Start with Windows" wide toggle on={p.desktop.startWithWindows} onClick={() => p.desktop?.onStartWithWindows(!p.desktop.startWithWindows)} />
+          <p class="field__hint">{brand.name} starts in the tray, ready for the first call.</p>
         </Field>
       ) : null}
       {p.obs ? <ObsField p={p} o={p.obs} /> : null}
+      {p.globalShortcuts ? (
+        <Field label="In any app">
+          <dl class="shortcuts">
+            {p.globalShortcuts.map(([k, v]) => (
+              <div class="shortcuts__row" key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Field>
+      ) : null}
       <Field label="Keyboard">
         <dl class="shortcuts">
           {SHORTCUTS.map(([k, v]) => (
@@ -273,6 +313,14 @@ export function Settings(p: SettingsProps) {
             Sound credits
           </a>
         </p>
+        {p.desktop?.newVersion ? (
+          <div class="sheet__mic-note">
+            <p class="field__hint field__hint--ink" role="status">
+              Version {p.desktop.newVersion} is out.
+            </p>
+            <Key label="Download" onClick={p.desktop.onDownload} />
+          </div>
+        ) : null}
       </Field>
     </Sheet>
   );

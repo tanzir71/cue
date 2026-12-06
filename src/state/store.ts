@@ -28,7 +28,9 @@ export type Sheet =
   | { kind: 'menu' }
   | { kind: 'settings' }
   | { kind: 'pad'; bank: number; slot: number; error?: string; busy?: boolean }
-  | { kind: 'phrase'; id: string; note?: string };
+  | { kind: 'phrase'; id: string; note?: string }
+  /** Cue for Windows, the first time it opens: how calls hear it. */
+  | { kind: 'welcome' };
 export const sheet = signal<Sheet | null>(null);
 /** Where the console is shown: in this tab, or a floating window. */
 export const floating = signal<null | 'pip' | 'popup'>(null);

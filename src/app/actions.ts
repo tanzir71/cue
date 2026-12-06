@@ -1,4 +1,5 @@
 // What the console's controls do in the app.
+import { brand } from '../brand';
 import type { PadMode } from '../content/factory';
 import { CATEGORIES, copyForChat, findItem, items, type CategoryId, type LangCode } from '../content/phrases';
 import * as engine from '../engine/audio/engine';
@@ -13,6 +14,7 @@ import { FACTORY_VOLUME, OBS_BANK, type PadMeta } from '../state/persist';
 import { site } from '../site.config';
 import { bleeping, boardOverride, editing, live, muted, padAt, padId, prefs, removePad, saved, setPad, sheet, size, sizeOverride, update, updatePrefs, type Sheet } from '../state/store';
 import { board, monitorHint } from './data';
+import { safeMic } from './devices';
 import { toggleMoment } from './moments';
 import { activeBank, bankCount, forward, obsPadDown } from './obsLink';
 import { VOICES, type Board, type ConsoleActions, type ContextId, type Finish, type LookId, type OutputId, type Size, type VoiceId } from '../views/types';
@@ -289,7 +291,7 @@ export function saveClip(id: string, from: HTMLElement) {
 
 /** "Turn on mic" (and "Try again"). Call from a press: it also unlocks audio. */
 export async function micOn() {
-  const state = await startMic(saved.value.devices.mic);
+  const state = await startMic(await safeMic(saved.value.devices.mic));
   if (state === 'on') update((s) => (s.micOn ? s : { ...s, micOn: true }));
 }
 
@@ -300,7 +302,7 @@ export function micOff() {
 
 export function setMicDevice(id: string) {
   update((x) => ({ ...x, devices: { ...x.devices, mic: id } }));
-  if (micState.value === 'on') void startMic(id);
+  if (micState.value === 'on') void safeMic(id).then(startMic);
 }
 
 let hintTimer: ReturnType<typeof setTimeout> | undefined;
@@ -388,7 +390,8 @@ export async function toggleObs(connectedNow: boolean) {
 /** The overlay's address for an OBS browser source. The connection rides in the hash, never in storage. */
 export function browserSourceUrl(): string {
   const { address, password } = saved.value.obs;
-  const page = new URL(`${import.meta.env.BASE_URL}app/obs/`, location.origin).href;
+  // Cue for Windows serves its pages to itself alone, so OBS loads the overlay from the site.
+  const page = __DESKTOP__ ? `${brand.siteUrl}app/obs/` : new URL(`${import.meta.env.BASE_URL}app/obs/`, location.origin).href;
   const hash = new URLSearchParams({ ws: address.trim() });
   if (password) hash.set('pw', password);
   return `${page}#${hash.toString()}`;
