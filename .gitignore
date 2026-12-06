@@ -9,3 +9,6 @@ content/phrases/voices.local.json
 dist-extension
 dist-extension-dev
 release
+dist-desktop
+desktop/src-tauri/target
+desktop/src-tauri/gen

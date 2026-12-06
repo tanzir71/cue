@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The console and the Pill window talk to the shell through events and its own commands. The Pill window can be dragged.",
+  "windows": [
+    "main",
+    "pill"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "cue",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "A pocket console for shows and stand-ups: sound pads, a bleep key, phrases in five language packs, voice and camera tools. Runs in the browser.",
   "license": "MIT",
@@ -12,12 +12,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p extension",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p extension && tsc --noEmit -p desktop",
     "extension": "node scripts/extension.mjs",
     "test": "vitest run",
     "shots": "node scripts/shots.mjs",
     "voices": "node scripts/voices/generate.mjs",
-    "voices:cuts": "node scripts/voices/cuts.mjs"
+    "voices:cuts": "node scripts/voices/cuts.mjs",
+    "desktop": "node scripts/desktop.mjs",
+    "desktop:dev": "node scripts/desktop.mjs --dev"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-arabic": "^5.3.0",
@@ -33,6 +35,8 @@
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.0",
     "@types/chrome": "^0.3.9",
     "@types/node": "^26.6.11",
     "playwright": "^1.65.2",
