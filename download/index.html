@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%BRAND_NAME% for Windows</title>
+    <meta name="description" content="%BRAND_NAME% for Windows sits in your tray and plays into Slack, Zoom and Teams on the desktop through VB-CABLE, with shortcuts that work while your call app is in front." />
+    <meta name="theme-color" content="#eceef4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+  </head>
+  <body class="landing">
+    <header class="wrap nav">
+      <a class="wordmark wordmark--paper" href="../" aria-label="%BRAND_NAME% home"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></a>
+    </header>
+    <main class="wrap page">
+      <h1 class="t-display-l">%BRAND_NAME% for Windows</h1>
+      <p class="t-body-m">The same console in a window of its own, for Slack, Zoom and Teams on the desktop. It sits in the tray, its shortcuts work while your call app is in front, and the Pill stays on top of everything. Sound is processed on your computer, as on this site. Windows 10 and 11.</p>
+      <div class="buttons">
+        <a class="button button--primary" href="%DESKTOP_SETUP_URL%">Download for Windows</a>
+      </div>
+
+      <section class="steps" aria-labelledby="install">
+        <h2 class="t-display-xs" id="install">Install</h2>
+        <ol class="t-body-m">
+          <li>Download <a href="%DESKTOP_SETUP_URL%">%DESKTOP_SETUP%</a> and open it.</li>
+          <li>Windows may say it protected your PC, because the installer isn’t signed yet. Press More info, then Run anyway.</li>
+          <li>%BRAND_NAME% installs for you alone, so it needs no admin rights, and opens when it’s done.</li>
+        </ol>
+      </section>
+
+      <section class="steps" aria-labelledby="cable">
+        <h2 class="t-display-xs" id="cable">VB-CABLE</h2>
+        <p class="t-body-m">Call apps hear %BRAND_NAME% through VB-CABLE, a free virtual cable from VB-Audio. You install it once.</p>
+        <ol class="t-body-m">
+          <li>Download VB-CABLE from <a href="https://vb-audio.com/Cable/">vb-audio.com/Cable</a> and unzip it.</li>
+          <li>Right-click VBCABLE_Setup_x64.exe, choose Run as administrator, then press Install Driver.</li>
+          <li>Restart your computer. %BRAND_NAME% then sends to CABLE Input by itself.</li>
+        </ol>
+      </section>
+
+      <section class="steps" aria-labelledby="call">
+        <h2 class="t-display-xs" id="call">In a call</h2>
+        <ol class="t-body-m">
+          <li>In your call app, choose CABLE Output as the microphone. Slack: Preferences, then Audio &amp; video. Zoom: Settings, then Audio. Teams: Settings, then Devices.</li>
+          <li>In %BRAND_NAME%, turn on the mic. It listens to your real mic, never to CABLE Output.</li>
+          <li>Your cleaned-up voice always reaches the call. Pads, phrases and voice effects join it when you switch to Live to call.</li>
+        </ol>
+      </section>
+
+      <section class="steps" aria-labelledby="shortcuts">
+        <h2 class="t-display-xs" id="shortcuts">Shortcuts in any app</h2>
+        <p class="t-body-m">These work while Slack, Zoom or another app is in front.</p>
+        <table class="key-table t-body-m">
+          <tbody>
+            <tr><th scope="row">Ctrl+Shift+1 to 4</th><td>Pads 1 to 4, or phrases 1 to 4 when the Phrases board is open</td></tr>
+            <tr><th scope="row">Ctrl+Shift+5</th><td>Bleep for as long as you hold it</td></tr>
+            <tr><th scope="row">Ctrl+Shift+6</th><td>Stop all sounds</td></tr>
+            <tr><th scope="row">Ctrl+Shift+7</th><td>Mute or unmute</td></tr>
+            <tr><th scope="row">Ctrl+Shift+8</th><td>Next phrase category</td></tr>
+            <tr><th scope="row">Ctrl+Shift+9</th><td>Me only or Live to call</td></tr>
+            <tr><th scope="row">Ctrl+Shift+0</th><td>Show or hide the Pill on top</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="steps" aria-labelledby="tray">
+        <h2 class="t-display-xs" id="tray">The tray</h2>
+        <p class="t-body-m">Closing the window keeps %BRAND_NAME% running in the tray, so shortcuts and sound carry on. The tray menu has Show %BRAND_NAME%, Pill on top, Live to call, Start with Windows and Quit. With Start with Windows on, %BRAND_NAME% starts in the tray, ready for the first call.</p>
+      </section>
+
+      <section class="steps" aria-labelledby="updates">
+        <h2 class="t-display-xs" id="updates">Updates</h2>
+        <p class="t-body-m">Once a day %BRAND_NAME% asks this site which version is current, and says so in Settings and the tray when there’s a new one. Download it and run it over the old one; your pads and settings stay.</p>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <div class="footer__left">
+        <a class="wordmark wordmark--paper" href="../" aria-label="%BRAND_NAME% home"><span class="wordmark__text">%BRAND_NAME%</span><span class="wordmark__lamp" aria-hidden="true"></span></a>
+        <a class="t-body-s soft-ink" href="%OWNER_URL%">A %OWNER_SITE% tool</a>
+      </div>
+      <ul class="footer__links t-ui-key">
+        <li><a href="%REPO_URL%">Source</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="../credits/">Sound credits</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

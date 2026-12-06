@@ -501,6 +501,12 @@
   flex: 1 1 0;
   min-width: 0;
 }
+/* A link inside a row's text (Cue for Windows) reads as one, like the steps on /install/. */
+.where__row p a {
+  color: var(--page-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* 8. Finishes */
 .finishes {

@@ -34,6 +34,7 @@ const shots = [
 if (existsSync(join(ROOT, 'privacy', 'index.html'))) shots.push({ name: 'privacy-1440', path: 'privacy/', width: 1440, full: true });
 if (existsSync(join(ROOT, 'credits', 'index.html'))) shots.push({ name: 'credits-390', path: 'credits/', width: 390, full: true });
 if (existsSync(join(ROOT, 'install', 'index.html'))) shots.push({ name: 'install-1440', path: 'install/', width: 1440, full: true }, { name: 'install-390', path: 'install/', width: 390, full: true });
+if (existsSync(join(ROOT, 'download', 'index.html'))) shots.push({ name: 'download-1440', path: 'download/', width: 1440, full: true }, { name: 'download-390', path: 'download/', width: 390, full: true });
 if (existsSync(join(ROOT, 'app', 'index.html'))) {
   shots.push(
     { name: 'app-1440', path: 'app/', width: 1440, full: true },
